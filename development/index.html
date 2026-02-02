@@ -1,0 +1,987 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="../architecture/" rel="prev"/>
+<link href="../api-reference/" rel="next"/>
+<link href="../assets/images/favicon.png" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.7.1" name="generator"/>
+<title>Development - GitTinkerer Documentation</title>
+<link href="../assets/stylesheets/main.484c7ddc.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/palette.ab4e12ef.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#development-guide">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<header class="md-header" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="GitTinkerer Documentation" class="md-header__button md-logo" data-md-component="logo" href=".." title="GitTinkerer Documentation">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            GitTinkerer Documentation
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Development
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="" data-md-color-primary="indigo" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+<input aria-label="Switch to light mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="" data-md-color-primary="indigo" data-md-color-scheme="slate" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+<div class="md-search__suggest" data-md-component="search-suggest"></div>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<nav aria-label="Tabs" class="md-tabs" data-md-component="tabs">
+<div class="md-grid">
+<ul class="md-tabs__list">
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="..">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../architecture/">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+</li>
+<li class="md-tabs__item md-tabs__item--active">
+<a class="md-tabs__link" href="./">
+        
+  
+  
+    
+  
+  Development
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../api-reference/">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../operations/">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../coverage/index.html">
+        
+  
+  
+    
+  
+  Coverage Report
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../observability/">
+        
+  
+  
+    
+  
+  Observability
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../github-app-setup/">
+        
+  
+  
+    
+  
+  GitHub App Setup
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../bash-modules/">
+        
+  
+  
+    
+  
+  Bash Modules
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../building/">
+        
+  
+  
+    
+  
+  Building
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../service/">
+          
+  
+  
+  Service
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../web/">
+          
+  
+  
+  Web
+
+        </a>
+</li>
+</ul>
+</div>
+</nav>
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary md-nav--lifted" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="GitTinkerer Documentation" class="md-nav__button md-logo" data-md-component="logo" href=".." title="GitTinkerer Documentation">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+    GitTinkerer Documentation
+  </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="..">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../architecture/">
+<span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#prerequisites">
+<span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#local-setup">
+<span class="md-ellipsis">
+      
+        Local setup
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#development-workflow">
+<span class="md-ellipsis">
+      
+        Development workflow
+      
+    </span>
+</a>
+<nav aria-label="Development workflow" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#test-architecture">
+<span class="md-ellipsis">
+      
+        Test architecture
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#integration-coverage">
+<span class="md-ellipsis">
+      
+        Integration Coverage
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#code-organization-service">
+<span class="md-ellipsis">
+      
+        Code organization (service)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#docker-compose-workflow">
+<span class="md-ellipsis">
+      
+        Docker Compose workflow
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#manual-setup-without-compose">
+<span class="md-ellipsis">
+      
+        Manual setup (without Compose)
+      
+    </span>
+</a>
+<nav aria-label="Manual setup (without Compose)" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#service-dependencies-flowchart">
+<span class="md-ellipsis">
+      
+        Service dependencies (flowchart)
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#debugging-with-tmux-observing-the-runner">
+<span class="md-ellipsis">
+      
+        Debugging with tmux (observing the runner)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#testing-patterns-and-helpers">
+<span class="md-ellipsis">
+      
+        Testing patterns and helpers
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#reference-commands">
+<span class="md-ellipsis">
+      
+        Reference commands
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#notes">
+<span class="md-ellipsis">
+      
+        Notes
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../api-reference/">
+<span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../operations/">
+<span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../coverage/index.html">
+<span class="md-ellipsis">
+    
+  
+    Coverage Report
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../observability/">
+<span class="md-ellipsis">
+    
+  
+    Observability
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../github-app-setup/">
+<span class="md-ellipsis">
+    
+  
+    GitHub App Setup
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../bash-modules/">
+<span class="md-ellipsis">
+    
+  
+    Bash Modules
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../building/">
+<span class="md-ellipsis">
+    
+  
+    Building
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_11" type="checkbox"/>
+<label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Service
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_11_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_11">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Service
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../service/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_12" type="checkbox"/>
+<label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_12_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_12">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Web
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../web/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#prerequisites">
+<span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#local-setup">
+<span class="md-ellipsis">
+      
+        Local setup
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#development-workflow">
+<span class="md-ellipsis">
+      
+        Development workflow
+      
+    </span>
+</a>
+<nav aria-label="Development workflow" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#test-architecture">
+<span class="md-ellipsis">
+      
+        Test architecture
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#integration-coverage">
+<span class="md-ellipsis">
+      
+        Integration Coverage
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#code-organization-service">
+<span class="md-ellipsis">
+      
+        Code organization (service)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#docker-compose-workflow">
+<span class="md-ellipsis">
+      
+        Docker Compose workflow
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#manual-setup-without-compose">
+<span class="md-ellipsis">
+      
+        Manual setup (without Compose)
+      
+    </span>
+</a>
+<nav aria-label="Manual setup (without Compose)" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#service-dependencies-flowchart">
+<span class="md-ellipsis">
+      
+        Service dependencies (flowchart)
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#debugging-with-tmux-observing-the-runner">
+<span class="md-ellipsis">
+      
+        Debugging with tmux (observing the runner)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#testing-patterns-and-helpers">
+<span class="md-ellipsis">
+      
+        Testing patterns and helpers
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#reference-commands">
+<span class="md-ellipsis">
+      
+        Reference commands
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#notes">
+<span class="md-ellipsis">
+      
+        Notes
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<h1 id="development-guide">Development Guide<a class="headerlink" href="#development-guide" title="Permanent link">¶</a></h1>
+<p>This guide covers local setup, day-to-day workflows, testing, Docker Compose, debugging, and how the codebase is organized.</p>
+<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Node.js 24</strong> (service enforces <code>&gt;=24 &lt;25</code>). Use a version manager (e.g., <code>nvm install 24 &amp;&amp; nvm use 24</code>).</li>
+<li><strong>PostgreSQL 16+</strong> reachable at <code>DATABASE_URL</code> (placeholder: <code>postgres://USER:PASSWORD@localhost:5432/gittinkerer</code>).</li>
+<li><strong>Redis 7+</strong> reachable at <code>REDIS_URL</code> (placeholder: <code>redis://localhost:6379</code>).</li>
+<li><strong>Codex CLI</strong> installed and on PATH (host: <code>/usr/local/bin/codex</code>). Authenticate it before running the runner.</li>
+<li><strong>GitHub App creds</strong> in <code>service/.env</code> (see <code>.env.example</code>): <code>GH_APP_ID</code>, <code>GH_APP_PRIVATE_KEY</code> or file <code>service/private-key.pem</code>, and optional <code>GH_APP_INSTALLATION_ID</code>.</li>
+<li><strong>Admin token</strong> for the web app: set <code>ADMIN_API_TOKEN</code> (used by web build args) and <code>VITE_ADMIN_API_TOKEN</code> (frontend runtime).</li>
+</ul>
+<h2 id="local-setup">Local setup<a class="headerlink" href="#local-setup" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>service
+<a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>npm<span class="w"> </span>install
+<a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="c1"># copy and fill env</span>
+<a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a>cp<span class="w"> </span>../.env.example<span class="w"> </span>.env
+<a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="c1"># point DB/Redis to local instances or Docker ports</span>
+</code></pre></div>
+<p>To run the API locally with hot reload:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>npm<span class="w"> </span>run<span class="w"> </span>dev
+</code></pre></div>
+<h2 id="development-workflow">Development workflow<a class="headerlink" href="#development-workflow" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Type checking</strong>: <code>npm run type-check</code></li>
+<li><strong>Lint</strong>: <code>npm run lint</code> (auto-fix with <code>npm run lint:fix</code>)</li>
+<li><strong>Format check</strong>: <code>npm run format:check</code> (write with <code>npm run format</code>)</li>
+<li><strong>Unit tests</strong>: <code>npm run test:unit</code></li>
+<li><strong>Integration tests</strong>: <code>npm run test:integration</code></li>
+<li>For DB-backed tests, set <code>DATABASE_URL_TEST</code> to a reachable Postgres instance.</li>
+<li><strong>Full/coverage</strong>: <code>npm run test</code> or <code>npm run test:coverage</code></li>
+<li><strong>UI test runner</strong>: <code>npm run test:ui</code></li>
+</ul>
+<h3 id="test-architecture">Test architecture<a class="headerlink" href="#test-architecture" title="Permanent link">¶</a></h3>
+<pre class="mermaid"><code>graph TD
+    subgraph "Unit Tests (Fast, Isolated)"
+        UT1[Domain Models
+        Run, RepoRef, Instruction]
+        UT2[Use Cases
+        createRun, startRun]
+        UT3[Utilities
+        Zod schemas, helpers]
+    end
+
+    subgraph "Integration Tests (Real Infra)"
+        IT1[Database Repos
+        runsRepo, metricsRepo]
+        IT2[Redis Operations
+        cache, rateLimit]
+        IT3[API Endpoints
+        POST /api/runs, webhooks]
+    end
+
+    subgraph "Test Helpers &amp; Mocks"
+        TH1[Mock Database
+        PoolClient, Pool]
+        TH2[Mock Redis
+        RedisClient]
+        TH3[Mock GitHub API
+        fetch, webhooks]
+        TH4[Mock Process
+        spawnGittinkerer]
+        TH5[Test Factories
+        createTestRun, createTestPayload]
+    end
+
+    UT2 --&gt; TH1
+    UT2 --&gt; TH2
+    UT2 --&gt; TH3
+    UT2 --&gt; TH4
+    UT2 --&gt; TH5
+
+    IT3 --&gt; TH1
+    IT3 --&gt; TH2
+    IT3 --&gt; TH4
+
+    IT1 -.-&gt;|Test DB| DB[(Test PostgreSQL)]
+    IT2 -.-&gt;|Test Redis| RD[(Test Redis)]</code></pre>
+<pre class="mermaid"><code>graph TD
+    A[Test Suite] --&gt; B[Redis Tests]
+    A --&gt; C[Filesystem Tests]
+    A --&gt; D[Process Tests]
+
+    B --&gt; B1[index.test.ts\\nConnection &amp; Lifecycle]
+    B --&gt; B2[rateLimit.test.ts\\nEnhanced Error Paths]
+    B --&gt; B3[cache.test.ts\\nEnhanced Error Paths]
+    B --&gt; B4[integration.test.ts\\nFull Lifecycle]
+
+    C --&gt; C1[artifacts.test.ts\\nAll Functions]
+    C --&gt; C2[artifacts.snapshot.test.ts\\nFile Formats]
+
+    D --&gt; D1[spawnGittinkerer.test.ts\\nCLI Spawning]
+    D --&gt; D2[workspacePaths.test.ts\\nPath Utils]
+
+    B1 -.-&gt;|uses| M1[mockRedis.ts]
+    B2 -.-&gt;|uses| M1
+    B3 -.-&gt;|uses| M1
+    C1 -.-&gt;|uses| M2[mockFs.ts]
+    C2 -.-&gt;|uses| M2
+    D1 -.-&gt;|uses| M3[mockProcess.ts]
+
+    style B1 fill:#e1f5ff
+    style B2 fill:#e1f5ff
+    style B3 fill:#e1f5ff
+    style B4 fill:#e1f5ff
+    style C1 fill:#fff4e1
+    style C2 fill:#fff4e1
+    style D1 fill:#f0ffe1
+    style D2 fill:#f0ffe1</code></pre>
+<p>Key patterns:
+- Dependency injection: use cases accept collaborators as arguments.
+- Factories: helpers build domain objects, payloads, and DB rows with sane defaults.
+- Mock isolation: unit tests mock external services; integration uses real infra or dedicated test containers.
+- Snapshot testing: apply to complex responses where helpful.</p>
+<p>Helper implementations live in <code>service/src/__tests__/helpers/</code> (e.g., <code>factories.ts</code>, <code>mockDb.ts</code>, <code>mockRedis.ts</code>, <code>mockProcess.ts</code>, <code>mockGithub.ts</code>, <code>mockReply.ts</code>, <code>mockSentry.ts</code>).</p>
+<h3 id="integration-coverage">Integration Coverage<a class="headerlink" href="#integration-coverage" title="Permanent link">¶</a></h3>
+<ul>
+<li><code>src/__tests__/integration/server.test.ts</code> exercises server startup, health probes, signal-driven shutdown, and failure reporting paths.</li>
+<li><code>src/__tests__/integration/app.test.ts</code> validates Fastify wiring: middleware (request IDs, rate limits), route registration, Sentry hooks, and error handling.</li>
+<li>Helpers added for lifecycle-heavy tests:</li>
+<li><code>src/__tests__/helpers/mockSentry.ts</code> for Sentry initialization and capture spies</li>
+<li><code>src/__tests__/helpers/mockProcess.ts</code> for signal/exit interception</li>
+<li><code>src/__tests__/helpers/mockDb.ts</code> and <code>mockRedis.ts</code> module factories to short-circuit bootstrap work</li>
+</ul>
+<h2 id="code-organization-service">Code organization (service)<a class="headerlink" href="#code-organization-service" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>domain/</strong>: Pure entities and validation (run lifecycle, repo refs, instructions).</li>
+<li><strong>usecases/</strong>: Application services orchestrating domain rules and side effects (e.g., <code>createRun</code>, <code>startRun</code>).</li>
+<li><strong>infra/</strong>: Adapters for Postgres, Redis, filesystem artifacts, process spawning, Sentry, GitHub App auth.</li>
+<li><strong>controllers/</strong>: HTTP handlers wiring Fastify routes to use cases and adapters.</li>
+<li><strong>routes/</strong>, <strong>middleware/</strong>, <strong>utils/</strong>, <strong>types/</strong>: API surface, cross-cutting helpers, and shared typings.</li>
+</ul>
+<p>Imports use TS path aliases (see <code>tsconfig.json</code>) to keep module boundaries clear.</p>
+<h2 id="docker-compose-workflow">Docker Compose workflow<a class="headerlink" href="#docker-compose-workflow" title="Permanent link">¶</a></h2>
+<p>What it provides:
+- Postgres 16-alpine with default creds (<code>gittinkerer</code>/<code>gittinkerer</code>).
+- Redis 7-alpine.
+- Service container (builds from repo) mounting host SSH keys, Codex binary, and the repo for runner access.
+- Web container (Svelte) built against the service URL; requires <code>ADMIN_API_TOKEN</code>/<code>VITE_ADMIN_API_TOKEN</code> placeholders.</p>
+<p>Quick start:
+1. Ensure Docker is running.
+2. Copy <code>.env.example</code> to <code>service/.env</code> and fill required values (GitHub auth, optional Sentry).
+3. Export <code>ADMIN_API_TOKEN</code>/<code>VITE_ADMIN_API_TOKEN</code>, <code>DATABASE_URL</code>, and <code>REDIS_URL</code> as shown below.
+4. Run <code>docker compose up --build</code>.
+  - Services: Postgres (<code>postgres:5432</code>), Redis (<code>redis:6379</code>), service API (<code>service:3000</code>), web UI (<code>web:5173</code>).
+  - <code>VITE_SERVICE_URL</code> in the web container points to <code>http://service:3000</code>; host access via <code>http://localhost:5173</code>.
+5. Migrations run automatically on service start.</p>
+<p>Run it:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="c1"># from repo root</span>
+<a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">ADMIN_API_TOKEN</span><span class="o">=</span>changeme
+<a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="nb">export</span><span class="w"> </span><span class="nv">VITE_ADMIN_API_TOKEN</span><span class="o">=</span><span class="nv">$ADMIN_API_TOKEN</span>
+<a href="#__codelineno-2-4" id="__codelineno-2-4" name="__codelineno-2-4"></a><span class="nb">export</span><span class="w"> </span><span class="nv">DATABASE_URL</span><span class="o">=</span>postgres://gittinkerer:gittinkerer@localhost:5432/gittinkerer
+<a href="#__codelineno-2-5" id="__codelineno-2-5" name="__codelineno-2-5"></a><span class="nb">export</span><span class="w"> </span><span class="nv">REDIS_URL</span><span class="o">=</span>redis://localhost:6379
+<a href="#__codelineno-2-6" id="__codelineno-2-6" name="__codelineno-2-6"></a><span class="nb">export</span><span class="w"> </span><span class="nv">GH_APP_ID</span><span class="o">=</span>...
+<a href="#__codelineno-2-7" id="__codelineno-2-7" name="__codelineno-2-7"></a><span class="nb">export</span><span class="w"> </span><span class="nv">GH_APP_PRIVATE_KEY</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>cat<span class="w"> </span>/path/to/private-key.pem<span class="k">)</span><span class="s2">"</span>
+<a href="#__codelineno-2-8" id="__codelineno-2-8" name="__codelineno-2-8"></a>
+<a href="#__codelineno-2-9" id="__codelineno-2-9" name="__codelineno-2-9"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>--build
+</code></pre></div>
+<p>Service ports: 3000 (API), 5173 (web). Postgres and Redis are exposed on 5432/6379.</p>
+<h2 id="manual-setup-without-compose">Manual setup (without Compose)<a class="headerlink" href="#manual-setup-without-compose" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>PostgreSQL</strong></li>
+<li>Set <code>DATABASE_URL=postgres://user:pass@host:5432/gittinkerer</code> or individual <code>PGHOST</code>/<code>PGPORT</code>/<code>PGUSER</code>/<code>PGPASSWORD</code>/<code>PGDATABASE</code>.</li>
+<li>Optional pool tuning: <code>PGPOOL_MAX</code> (default 10).</li>
+<li>Migrations auto-run and create <code>runs</code>, <code>run_metrics</code>, <code>paused_repos</code>; adds <code>user_id</code>/<code>installation_id</code> columns.</li>
+<li><strong>Redis</strong></li>
+<li>Set <code>REDIS_URL=redis://localhost:6379</code> or <code>REDIS_HOST</code>/<code>REDIS_PORT</code>.</li>
+<li>Optional: <code>REPO_RATE_LIMIT_MAX_REQUESTS</code> (default 5), <code>REPO_RATE_LIMIT_WINDOW_SECONDS</code> (default 60), <code>RUN_STATUS_CACHE_TTL_SECONDS</code> (default 86400).</li>
+<li><strong>Sentry observability</strong></li>
+<li>Set <code>SENTRY_DSN</code>; optional <code>SENTRY_ENVIRONMENT</code>, <code>SENTRY_TRACES_SAMPLE_RATE</code> (0–1).</li>
+<li>Captures service errors (migrations, Redis init, GitHub auth, run spawn, request crashes) and bash failures with context (<code>run_id</code>, <code>repo</code>, <code>stage</code>, <code>user/installation</code>).</li>
+<li><strong>Analytics &amp; billing</strong></li>
+<li>Set <code>COST_PER_1K_TOKENS</code> for cost estimates.</li>
+<li>APIs: <code>GET /api/analytics/usage?group_by=repo,user,day&amp;from=...&amp;to=...</code> and <code>GET /api/analytics/export</code> (CSV).</li>
+<li><strong>Web UI</strong></li>
+<li>Set <code>VITE_SERVICE_URL</code> (defaults to <code>http://localhost:3000</code>).</li>
+<li>Install deps in <code>/web</code>, then <code>npm run dev -- --host</code> or <code>npm run build</code>.</li>
+<li><strong>Service</strong></li>
+<li>Install deps in <code>/service</code>.</li>
+<li>Start with <code>npm run dev</code> (hot reload) or <code>npm start</code> (built). Requires Node 24.x.</li>
+</ul>
+<h3 id="service-dependencies-flowchart">Service dependencies (flowchart)<a class="headerlink" href="#service-dependencies-flowchart" title="Permanent link">¶</a></h3>
+<pre class="mermaid"><code>flowchart LR
+    PG[(Postgres 16)] --&gt; SVC[Service]
+    RD[(Redis 7)] --&gt; SVC
+    SVC --&gt; WEB[Web UI]
+    SVC --&gt; Runner["CLI Runner (Codex + git)"]
+    Runner --&gt; Repo[(Mounted repo + SSH)]</code></pre>
+<h2 id="debugging-with-tmux-observing-the-runner">Debugging with tmux (observing the runner)<a class="headerlink" href="#debugging-with-tmux-observing-the-runner" title="Permanent link">¶</a></h2>
+<p>To watch the spawned bash runner without blocking the API:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="c1"># inside the container or host where runner executes</span>
+<a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a><span class="nv">session</span><span class="o">=</span>debug_<span class="k">$(</span>date<span class="w"> </span>+%s<span class="k">)</span>
+<a href="#__codelineno-3-3" id="__codelineno-3-3" name="__codelineno-3-3"></a>tmux<span class="w"> </span>new-session<span class="w"> </span>-d<span class="w"> </span>-s<span class="w"> </span><span class="s2">"</span><span class="nv">$session</span><span class="s2">"</span><span class="w"> </span><span class="s2">"bash /path/to/bin/gittinkerer run --payload-file &lt;path&gt; --timestamp &lt;ts&gt; --artifacts-dir &lt;dir&gt;"</span>
+<a href="#__codelineno-3-4" id="__codelineno-3-4" name="__codelineno-3-4"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Process in tmux session: </span><span class="nv">$session</span><span class="s2">"</span>
+<a href="#__codelineno-3-5" id="__codelineno-3-5" name="__codelineno-3-5"></a><span class="c1"># attach later (read-only)</span>
+<a href="#__codelineno-3-6" id="__codelineno-3-6" name="__codelineno-3-6"></a>tmux<span class="w"> </span>attach-session<span class="w"> </span>-t<span class="w"> </span><span class="s2">"</span><span class="nv">$session</span><span class="s2">"</span><span class="w"> </span>-r
+</code></pre></div>
+<p>Container tips:
+- Ensure tmux is installed in the container.
+- Mount a tmux socket for host attachment (compose example):
+  - Add <code>tmpfs: - /tmp/tmux</code> and run tmux with <code>-S /tmp/tmux/default</code>.
+  - From host: <code>tmux -S /tmp/tmux-&lt;container-id&gt;/default attach -t &lt;session&gt;</code>.</p>
+<h2 id="testing-patterns-and-helpers">Testing patterns and helpers<a class="headerlink" href="#testing-patterns-and-helpers" title="Permanent link">¶</a></h2>
+<ul>
+<li>Use dependency injection to pass mocks/stubs into use cases and infra.</li>
+<li>Prefer factories from <code>service/src/__tests__/helpers/factories.ts</code> for domain objects, payloads, and DB rows.</li>
+<li>Mocks:</li>
+<li><code>mockDb.ts</code>: captures queries, returns queued rows/results.</li>
+<li><code>mockRedis.ts</code>: TTL/incr behavior with controllable time.</li>
+<li><code>mockProcess.ts</code>: simulates process spawning, signals, and payload file lifecycle.</li>
+<li><code>mockGithub.ts</code> / <code>mockReply.ts</code>: stub external HTTP interactions.</li>
+<li><code>mockSentry.ts</code>: captures telemetry calls without network.</li>
+<li>Arrange-Act-Assert: keep tests structured; isolate side effects; prefer explicit expectations over broad snapshots.</li>
+</ul>
+<h2 id="reference-commands">Reference commands<a class="headerlink" href="#reference-commands" title="Permanent link">¶</a></h2>
+<ul>
+<li>Start service (hot reload): <code>npm run dev</code></li>
+<li>Start built server: <code>npm run build &amp;&amp; npm start</code></li>
+<li>Format code: <code>npm run format</code></li>
+<li>Clean test cache (Vitest): <code>npx vitest --clearCache</code></li>
+</ul>
+<h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">¶</a></h2>
+<ul>
+<li>Keep secrets in <code>.env</code>; never commit them.</li>
+<li>DB/Redis credentials in this doc are placeholders; update to match your environment.</li>
+<li>The runner expects SSH keys and Codex CLI accessible in the environment (Compose mounts <code>~/.ssh</code> and <code>/usr/local/bin/codex</code>).</li>
+<li>Operational behaviors (pauses, retries, rate limits) are documented in <a href="../operations/">operations.md</a>.</li>
+</ul>
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,1109 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="architecture/" rel="next"/>
+<link href="assets/images/favicon.png" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.7.1" name="generator"/>
+<title>GitTinkerer Documentation</title>
+<link href="assets/stylesheets/main.484c7ddc.min.css" rel="stylesheet"/>
+<link href="assets/stylesheets/palette.ab4e12ef.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#gittinkerer-comment-to-code-automation">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<header class="md-header" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="GitTinkerer Documentation" class="md-header__button md-logo" data-md-component="logo" href="." title="GitTinkerer Documentation">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            GitTinkerer Documentation
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Home
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="" data-md-color-primary="indigo" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+<input aria-label="Switch to light mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="" data-md-color-primary="indigo" data-md-color-scheme="slate" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+<div class="md-search__suggest" data-md-component="search-suggest"></div>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<nav aria-label="Tabs" class="md-tabs" data-md-component="tabs">
+<div class="md-grid">
+<ul class="md-tabs__list">
+<li class="md-tabs__item md-tabs__item--active">
+<a class="md-tabs__link" href=".">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="architecture/">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="development/">
+        
+  
+  
+    
+  
+  Development
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="api-reference/">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="operations/">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="coverage/index.html">
+        
+  
+  
+    
+  
+  Coverage Report
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="observability/">
+        
+  
+  
+    
+  
+  Observability
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="github-app-setup/">
+        
+  
+  
+    
+  
+  GitHub App Setup
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="bash-modules/">
+        
+  
+  
+    
+  
+  Bash Modules
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="building/">
+        
+  
+  
+    
+  
+  Building
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="service/">
+          
+  
+  
+  Service
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="web/">
+          
+  
+  
+  Web
+
+        </a>
+</li>
+</ul>
+</div>
+</nav>
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary md-nav--lifted" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="GitTinkerer Documentation" class="md-nav__button md-logo" data-md-component="logo" href="." title="GitTinkerer Documentation">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+    GitTinkerer Documentation
+  </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href=".">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#what-this-repo-does">
+<span class="md-ellipsis">
+      
+        What this repo does
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#recent-capabilities">
+<span class="md-ellipsis">
+      
+        Recent capabilities
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#non-goals">
+<span class="md-ellipsis">
+      
+        Non-goals
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#prerequisites">
+<span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#local-webhook-testing">
+<span class="md-ellipsis">
+      
+        Local webhook testing
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#high-level-flow">
+<span class="md-ellipsis">
+      
+        High-level flow
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#bash-runner-layout">
+<span class="md-ellipsis">
+      
+        Bash runner layout
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#tech-stack">
+<span class="md-ellipsis">
+      
+        Tech stack
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#payload-schema-current-implementation-single-repo-per-run">
+<span class="md-ellipsis">
+      
+        Payload schema (current implementation; single repo per run)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#flow-diagrams">
+<span class="md-ellipsis">
+      
+        Flow diagrams
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#repo-sync-behavior">
+<span class="md-ellipsis">
+      
+        Repo sync behavior
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#codex-prompt-contract">
+<span class="md-ellipsis">
+      
+        Codex prompt contract
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#commit-push-behavior">
+<span class="md-ellipsis">
+      
+        Commit + push behavior
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#run-artifacts-audit-bundle">
+<span class="md-ellipsis">
+      
+        Run artifacts (audit bundle)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#service-architecture-domainusecasesinfra">
+<span class="md-ellipsis">
+      
+        Service architecture (domain/usecases/infra)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#web-ui-svelte">
+<span class="md-ellipsis">
+      
+        Web UI (Svelte)
+      
+    </span>
+</a>
+<nav aria-label="Web UI (Svelte)" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#traefik-compatibility">
+<span class="md-ellipsis">
+      
+        Traefik compatibility
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#http-api-node-24">
+<span class="md-ellipsis">
+      
+        HTTP API (Node 24)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#security-operational-notes">
+<span class="md-ellipsis">
+      
+        Security &amp; operational notes
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#status">
+<span class="md-ellipsis">
+      
+        Status
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="architecture/">
+<span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="development/">
+<span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="api-reference/">
+<span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="operations/">
+<span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="coverage/index.html">
+<span class="md-ellipsis">
+    
+  
+    Coverage Report
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="observability/">
+<span class="md-ellipsis">
+    
+  
+    Observability
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="github-app-setup/">
+<span class="md-ellipsis">
+    
+  
+    GitHub App Setup
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="bash-modules/">
+<span class="md-ellipsis">
+    
+  
+    Bash Modules
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="building/">
+<span class="md-ellipsis">
+    
+  
+    Building
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_11" type="checkbox"/>
+<label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Service
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_11_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_11">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Service
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="service/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_12" type="checkbox"/>
+<label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_12_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_12">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Web
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="web/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#what-this-repo-does">
+<span class="md-ellipsis">
+      
+        What this repo does
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#recent-capabilities">
+<span class="md-ellipsis">
+      
+        Recent capabilities
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#non-goals">
+<span class="md-ellipsis">
+      
+        Non-goals
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#prerequisites">
+<span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#local-webhook-testing">
+<span class="md-ellipsis">
+      
+        Local webhook testing
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#high-level-flow">
+<span class="md-ellipsis">
+      
+        High-level flow
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#bash-runner-layout">
+<span class="md-ellipsis">
+      
+        Bash runner layout
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#tech-stack">
+<span class="md-ellipsis">
+      
+        Tech stack
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#payload-schema-current-implementation-single-repo-per-run">
+<span class="md-ellipsis">
+      
+        Payload schema (current implementation; single repo per run)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#flow-diagrams">
+<span class="md-ellipsis">
+      
+        Flow diagrams
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#repo-sync-behavior">
+<span class="md-ellipsis">
+      
+        Repo sync behavior
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#codex-prompt-contract">
+<span class="md-ellipsis">
+      
+        Codex prompt contract
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#commit-push-behavior">
+<span class="md-ellipsis">
+      
+        Commit + push behavior
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#run-artifacts-audit-bundle">
+<span class="md-ellipsis">
+      
+        Run artifacts (audit bundle)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#service-architecture-domainusecasesinfra">
+<span class="md-ellipsis">
+      
+        Service architecture (domain/usecases/infra)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#web-ui-svelte">
+<span class="md-ellipsis">
+      
+        Web UI (Svelte)
+      
+    </span>
+</a>
+<nav aria-label="Web UI (Svelte)" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#traefik-compatibility">
+<span class="md-ellipsis">
+      
+        Traefik compatibility
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#http-api-node-24">
+<span class="md-ellipsis">
+      
+        HTTP API (Node 24)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#security-operational-notes">
+<span class="md-ellipsis">
+      
+        Security &amp; operational notes
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#status">
+<span class="md-ellipsis">
+      
+        Status
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<h1 id="gittinkerer-comment-to-code-automation">GitTinkerer — Comment-to-Code Automation<a class="headerlink" href="#gittinkerer-comment-to-code-automation" title="Permanent link">¶</a></h1>
+<p>GitTinkerer implements a <strong>non-interactive</strong>, <strong>comment-triggered</strong> automation flow that turns a PR comment (or a comment submitted via a Svelte web UI) into code changes using the <strong>Codex CLI</strong>, then <strong>commits and pushes</strong> the result back to the target branch.</p>
+<p>For a detailed setup definition with diagrams and runtime contracts, see <a href="architecture/">architecture.md</a>.</p>
+<p>This repository contains the code that runs on a VPS and is triggered by a GitHub App webhook (and also supports a web UI trigger).</p>
+<h2 id="what-this-repo-does">What this repo does<a class="headerlink" href="#what-this-repo-does" title="Permanent link">¶</a></h2>
+<ul>
+<li>Accepts an instruction comment (from GitHub PR comments or from the web UI)</li>
+<li>Syncs a single git repository workspace (clone / fetch / pull / checkout)</li>
+<li>Runs Codex CLI to implement the instruction</li>
+<li>Creates a commit and pushes it</li>
+<li>Posts a reply back to the originating channel (PR or web UI)</li>
+<li>Writes a full run audit bundle to <code>artifacts/&lt;timestamp&gt;/agent-run/</code></li>
+</ul>
+<h2 id="recent-capabilities">Recent capabilities<a class="headerlink" href="#recent-capabilities" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Sentry observability</strong> across service and bash wrappers with run/repo/stage/user tags</li>
+<li><strong>Database-backed analytics</strong> with per-repo/user/day token usage, CSV export endpoints</li>
+<li><strong>Admin controls</strong> to pause/resume repos, retry failed runs, and monitor usage</li>
+<li><strong>Run history UX</strong> with runs list, run detail, and analytics dashboards (live polling)</li>
+</ul>
+<h2 id="non-goals">Non-goals<a class="headerlink" href="#non-goals" title="Permanent link">¶</a></h2>
+<ul>
+<li>No interactive CLI</li>
+<li>No human-in-the-loop during execution</li>
+<li>No PR creation (the agent <strong>pushes commits</strong>; review happens after execution)</li>
+</ul>
+<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">¶</a></h2>
+<p>On the VPS that executes GitTinkerer:</p>
+<ul>
+<li><strong>Codex CLI</strong> installed and authenticated (other CLIs may be supported later)</li>
+<li><strong>PostgreSQL 16+</strong> accessible to the service (set <code>DATABASE_URL</code> or the <code>PG*</code> env vars; the HTTP service will fail fast if the DB is unreachable)</li>
+<li>A <code>.env</code> file present on the VPS with GitHub credentials available (see <a href=".env.example">.env.example</a>)</li>
+<li>A GitHub App installed on the target org/repo with the <code>issue_comment</code> webhook enabled (see <a href="github-app-setup/">github-app-setup.md</a>)</li>
+<li>Provide <code>GH_APP_ID</code> and <code>GH_APP_PRIVATE_KEY</code> so the service can mint an installation token and pass it to runs as <code>GITHUB_TOKEN</code> (required by the CLI). The installation ID is read from webhook payloads or looked up per-repo for web mode. Set <code>GH_APP_INSTALLATION_ID</code> only if you need to force a specific installation or provide a fallback for custom/non-webhook flows. Alternatively, set <code>GITHUB_TOKEN</code> directly.</li>
+<li>You can also drop the GitHub App private key file at <code>service/private-key.pem</code>; the service prefers this file and falls back to the env var.</li>
+</ul>
+<h2 id="local-webhook-testing">Local webhook testing<a class="headerlink" href="#local-webhook-testing" title="Permanent link">¶</a></h2>
+<p>For local debugging, run the service with a local <code>.env</code> (loaded via <code>dotenv</code>) and tunnel it to GitHub:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>service
+<a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>npm<span class="w"> </span>install
+<a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a>cp<span class="w"> </span>../.env.example<span class="w"> </span>.env<span class="w">  </span><span class="c1"># fill in your GitHub App values</span>
+<a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a>npm<span class="w"> </span>start
+</code></pre></div>
+<p>Expose the service port (default 3000) with a tunnel such as <code>ngrok http 3000</code> and configure the GitHub App webhook URL to the HTTPS tunnel (e.g., <code>https://&lt;ngrok&gt;/api/github/webhook</code>).</p>
+<h2 id="high-level-flow">High-level flow<a class="headerlink" href="#high-level-flow" title="Permanent link">¶</a></h2>
+<ol>
+<li>A user submits an instruction comment:</li>
+<li><strong>PR mode</strong>: a comment on a GitHub Pull Request</li>
+<li><strong>Web mode</strong>: a comment in the Svelte web UI (in <a href="web/">web/</a>)</li>
+<li>In PR mode, a GitHub App webhook delivers the comment to the VPS service.</li>
+<li>GitTinkerer:</li>
+<li>Parses a payload (single repo per run)</li>
+<li>Ensures a local workspace for that repo exists (clone if missing; otherwise fetch/pull)</li>
+<li>Checks out the target ref derived from PR metadata/ref</li>
+<li>Runs Codex CLI with a prompt that includes the comment</li>
+<li>Computes and saves a diff for audit</li>
+<li>Commits and pushes as the bot identity</li>
+<li>Posts the agent reply back to the same channel (PR reply or web UI reply)</li>
+<li>Review happens after execution by inspecting pushed commits and the run artifacts.</li>
+</ol>
+<h2 id="bash-runner-layout">Bash runner layout<a class="headerlink" href="#bash-runner-layout" title="Permanent link">¶</a></h2>
+<p>The automation is a non-interactive bash runner composed of small modules in <a href="lib">lib/</a>:</p>
+<ul>
+<li><a href="lib/args.sh">lib/args.sh</a>: parses CLI arguments (payload file, timestamps, workspace flags)</li>
+<li><a href="lib/payload.sh">lib/payload.sh</a>: loads/validates payload JSON and exports env vars</li>
+<li><a href="lib/workspace.sh">lib/workspace.sh</a> and <a href="lib/git.sh">lib/git.sh</a>: manage repo checkout/branch sync</li>
+<li><a href="lib/codex.sh">lib/codex.sh</a>: builds the Codex prompt and runs the CLI</li>
+<li><a href="lib/artifacts.sh">lib/artifacts.sh</a>: creates and maintains the audit bundle</li>
+<li><a href="lib/reply/github.sh">lib/reply/github.sh</a> and <a href="lib/reply/web.sh">lib/reply/web.sh</a>: post replies back to PR or web UI</li>
+<li><a href="lib/log.sh">lib/log.sh</a>, <a href="lib/metrics.sh">lib/metrics.sh</a>, <a href="lib/sentry.sh">lib/sentry.sh</a>, <a href="lib/env.sh">lib/env.sh</a>: shared logging/metrics/telemetry/env helpers</li>
+</ul>
+<p>A thin shim composes these modules for <code>run --payload-file &lt;path&gt;</code>; the HTTP service spawns it with the payload path.</p>
+<h2 id="tech-stack">Tech stack<a class="headerlink" href="#tech-stack" title="Permanent link">¶</a></h2>
+<ul>
+<li>Node.js 24 (service runtime; see <a href="service/package.json">service/package.json</a>)</li>
+<li>Fastify 5 with CORS/Helmet/RateLimit</li>
+<li>TypeScript (ts-node/tsx for dev, tsc for build)</li>
+<li>PostgreSQL 16+</li>
+<li>Redis 7+</li>
+<li>Vitest (unit/integration/coverage)</li>
+</ul>
+<h2 id="payload-schema-current-implementation-single-repo-per-run">Payload schema (current implementation; single repo per run)<a class="headerlink" href="#payload-schema-current-implementation-single-repo-per-run" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="p">{</span>
+<a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="w">  </span><span class="nt">"run_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-12-23T12:34:56Z-&lt;random&gt;"</span><span class="p">,</span>
+<a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="w">  </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pr"</span><span class="p">,</span>
+<a href="#__codelineno-1-4" id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="w">  </span><span class="nt">"repo"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-1-5" id="__codelineno-1-5" name="__codelineno-1-5"></a><span class="w">    </span><span class="nt">"clone_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.com/OWNER/REPO.git"</span><span class="p">,</span>
+<a href="#__codelineno-1-6" id="__codelineno-1-6" name="__codelineno-1-6"></a><span class="w">    </span><span class="nt">"full_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"OWNER/REPO"</span>
+<a href="#__codelineno-1-7" id="__codelineno-1-7" name="__codelineno-1-7"></a><span class="w">  </span><span class="p">},</span>
+<a href="#__codelineno-1-8" id="__codelineno-1-8" name="__codelineno-1-8"></a><span class="w">  </span><span class="nt">"comment_body"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Please rename Foo to Bar and update usages."</span><span class="p">,</span>
+<a href="#__codelineno-1-9" id="__codelineno-1-9" name="__codelineno-1-9"></a><span class="w">  </span><span class="nt">"comment_raw_body"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/tinker Please rename Foo to Bar and update usages."</span><span class="p">,</span>
+<a href="#__codelineno-1-10" id="__codelineno-1-10" name="__codelineno-1-10"></a><span class="w">  </span><span class="nt">"pr"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-1-11" id="__codelineno-1-11" name="__codelineno-1-11"></a><span class="w">    </span><span class="nt">"number"</span><span class="p">:</span><span class="w"> </span><span class="mi">123</span><span class="p">,</span>
+<a href="#__codelineno-1-12" id="__codelineno-1-12" name="__codelineno-1-12"></a><span class="w">    </span><span class="nt">"base_ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"main"</span><span class="p">,</span>
+<a href="#__codelineno-1-13" id="__codelineno-1-13" name="__codelineno-1-13"></a><span class="w">    </span><span class="nt">"head_ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"feature/branch-name"</span><span class="p">,</span>
+<a href="#__codelineno-1-14" id="__codelineno-1-14" name="__codelineno-1-14"></a><span class="w">    </span><span class="nt">"head_sha"</span><span class="p">:</span><span class="w"> </span><span class="s2">"abcdef123456..."</span><span class="p">,</span>
+<a href="#__codelineno-1-15" id="__codelineno-1-15" name="__codelineno-1-15"></a><span class="w">    </span><span class="nt">"comment_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">999999</span>
+<a href="#__codelineno-1-16" id="__codelineno-1-16" name="__codelineno-1-16"></a><span class="w">  </span><span class="p">},</span>
+<a href="#__codelineno-1-17" id="__codelineno-1-17" name="__codelineno-1-17"></a><span class="w">  </span><span class="nt">"web"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-1-18" id="__codelineno-1-18" name="__codelineno-1-18"></a><span class="w">    </span><span class="nt">"web_conversation_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"conv_01J..."</span><span class="p">,</span>
+<a href="#__codelineno-1-19" id="__codelineno-1-19" name="__codelineno-1-19"></a><span class="w">    </span><span class="nt">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"user_123"</span>
+<a href="#__codelineno-1-20" id="__codelineno-1-20" name="__codelineno-1-20"></a><span class="w">  </span><span class="p">}</span>
+<a href="#__codelineno-1-21" id="__codelineno-1-21" name="__codelineno-1-21"></a><span class="p">}</span>
+</code></pre></div>
+<p>Notes:</p>
+<ul>
+<li><code>source</code> is either <code>"pr"</code> or <code>"web"</code>.</li>
+<li><code>comment_body</code> and <code>comment_raw_body</code> are both required and kept for audit.</li>
+<li><code>pr</code> is required when <code>source == "pr"</code> and must include <code>number</code>, <code>comment_id</code>, <code>head_ref</code>, <code>head_sha</code>, and <code>base_ref</code> (all non-empty; numeric fields are integers). See <a href="service/src/types/payload.ts#L5-L60">service/src/types/payload.ts</a>.</li>
+<li><code>web</code> is required when <code>source == "web"</code> and must include <code>web_conversation_id</code> and <code>user_id</code>. See <a href="service/src/types/payload.ts#L13-L60">service/src/types/payload.ts</a>.</li>
+<li>Validation enforces the presence of the matching metadata object based on <code>source</code> (superRefine). Helpers <code>createPrPayload</code>/<code>createWebPayload</code> parse and validate typed inputs. See <a href="service/src/types/payload.ts#L51-L106">service/src/types/payload.ts</a>.</li>
+<li>The target branch/ref should be <strong>derived from PR metadata/ref</strong>.</li>
+</ul>
+<h2 id="flow-diagrams">Flow diagrams<a class="headerlink" href="#flow-diagrams" title="Permanent link">¶</a></h2>
+<p>Compact (flowchart):</p>
+<pre class="mermaid"><code>flowchart TD
+  A["Webhook (GitHub) or Web UI"] --&gt; B[Service: validate payload]
+  B --&gt; C[Service: persist run + enqueue]
+  C --&gt; D["Bash runner (lib/*.sh)"]
+  D --&gt; E[Codex CLI applies changes]
+  E --&gt; F[Git ops: commit/push]
+  F --&gt; G[Artifacts written]
+  G --&gt; H[Reply to PR or Web UI]</code></pre>
+<p>Detailed (sequence with alternate paths):</p>
+<pre class="mermaid"><code>sequenceDiagram
+  participant Webhook as GitHub Webhook
+  participant WebUI as Web UI
+  participant Service as Service (Fastify)
+  participant Runner as Bash Runner (lib/*.sh)
+  participant Git as Git Remote
+  participant Store as Artifacts
+
+  alt PR comment
+    Webhook-&gt;&gt;Service: issue_comment payload
+    Service-&gt;&gt;Service: validate payload (zod)
+  else Web UI
+    WebUI-&gt;&gt;Service: POST /api/runs payload
+    Service-&gt;&gt;Service: validate payload (zod)
+  end
+
+  Service-&gt;&gt;Service: persist run + cache
+  Service-&gt;&gt;Runner: spawn run --payload-file
+  Runner-&gt;&gt;Runner: parse args/env (lib/args.sh, env.sh)
+  Runner-&gt;&gt;Runner: load payload (payload.sh)
+  Runner-&gt;&gt;Runner: init artifacts (artifacts.sh)
+  Runner-&gt;&gt;Runner: sync workspace + checkout (workspace.sh, git.sh)
+  Runner-&gt;&gt;Runner: generate prompt + call Codex (codex.sh)
+  Runner-&gt;&gt;Git: commit + push
+  Runner-&gt;&gt;Store: write diff/prompt/reply/commit/summary
+  Runner--&gt;&gt;Service: exit code + status
+  Service--&gt;&gt;Webhook: reply comment (PR) or
+  Service--&gt;&gt;WebUI: reply message (web)</code></pre>
+<h2 id="repo-sync-behavior">Repo sync behavior<a class="headerlink" href="#repo-sync-behavior" title="Permanent link">¶</a></h2>
+<p>For the single target repo in the payload:</p>
+<ul>
+<li>If the repo workspace does not exist locally: <code>git clone</code></li>
+<li>If it exists:</li>
+<li><code>git fetch</code> (and/or <code>git pull</code> depending on strategy)</li>
+<li><code>git checkout</code> the target derived ref</li>
+<li>Ensure workspace is up to date before applying changes</li>
+</ul>
+<h2 id="codex-prompt-contract">Codex prompt contract<a class="headerlink" href="#codex-prompt-contract" title="Permanent link">¶</a></h2>
+<p>Part of the Codex prompt must include the instruction comment, plus this post-change reporting requirement:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a>After making changes, write a short rationale explaining:
+<a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a>- What was changed
+<a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a>- Why it was changed
+<a href="#__codelineno-2-4" id="__codelineno-2-4" name="__codelineno-2-4"></a>- Any assumptions made
+<a href="#__codelineno-2-5" id="__codelineno-2-5" name="__codelineno-2-5"></a>
+<a href="#__codelineno-2-6" id="__codelineno-2-6" name="__codelineno-2-6"></a>Do not include internal reasoning or deliberation.
+</code></pre></div>
+<p>The agent's response (including this rationale) must be:</p>
+<ul>
+<li>Logged to the run artifacts</li>
+<li>Posted back as a reply in the originating channel:</li>
+<li>PR mode → reply comment in the PR</li>
+<li>Web mode → reply message in the web UI conversation</li>
+</ul>
+<h2 id="commit-push-behavior">Commit + push behavior<a class="headerlink" href="#commit-push-behavior" title="Permanent link">¶</a></h2>
+<p>GitTinkerer should:</p>
+<ul>
+<li>Commit changes with the identity:</li>
+<li>Name: <code>nntin-bot</code></li>
+<li>Email: <code>48604375+nntin-bot@users.noreply.github.com</code></li>
+<li>Push commits back to the target branch derived from PR metadata/ref</li>
+</ul>
+<h2 id="run-artifacts-audit-bundle">Run artifacts (audit bundle)<a class="headerlink" href="#run-artifacts-audit-bundle" title="Permanent link">¶</a></h2>
+<p>Each run writes artifacts under <code>artifacts/&lt;timestamp&gt;/agent-run/</code> (timestamp defaults to UTC now or <code>TIMESTAMP_ARG</code> if provided). The folder is git-ignored and created by <a href="lib/artifacts.sh">lib/artifacts.sh</a>.</p>
+<p>Files created at start:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a>agent-run/
+<a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a>├── prompt.txt            # empty until Codex prompt is written
+<a href="#__codelineno-3-3" id="__codelineno-3-3" name="__codelineno-3-3"></a>├── pr_comment.txt        # populated from comment_raw_body (fallback to comment_body)
+<a href="#__codelineno-3-4" id="__codelineno-3-4" name="__codelineno-3-4"></a>├── diff.patch            # empty placeholder
+<a href="#__codelineno-3-5" id="__codelineno-3-5" name="__codelineno-3-5"></a>├── files_changed.json    # initialized to []
+<a href="#__codelineno-3-6" id="__codelineno-3-6" name="__codelineno-3-6"></a>├── commit_sha.txt        # empty until a commit is produced
+<a href="#__codelineno-3-7" id="__codelineno-3-7" name="__codelineno-3-7"></a>└── summary.md            # starts as "Status: running"
+</code></pre></div>
+<p>On failures, the runner ensures all files exist and rewrites <code>summary.md</code> with <code>Status: failed</code>, the failed stage, and a sanitized message (secrets redacted). See <a href="lib/artifacts.sh">lib/artifacts.sh</a>.</p>
+<p>On success, the runner fills <code>prompt.txt</code>, <code>diff.patch</code>, <code>files_changed.json</code>, <code>commit_sha.txt</code>, and <code>summary.md</code> with the Codex prompt, patch, file list, pushed commit, and final reply respectively.</p>
+<h2 id="service-architecture-domainusecasesinfra">Service architecture (domain/usecases/infra)<a class="headerlink" href="#service-architecture-domainusecasesinfra" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Domain</strong>: entities for run state, repo references, and instructions with guarded transitions (pending → running → success/failed/ignored), tracking timestamps and exit codes.</li>
+<li><strong>Usecases</strong>: create/list/get/start runs, plus GitHub webhook verification and metrics. <code>createRun</code> validates payloads, allocates artifact dirs, and persists runs; <code>startRun</code> loads a pending run, marks it running, writes payload to disk, spawns the bash runner, and records completion.</li>
+<li><strong>Infra</strong>: adapters for Postgres (runs persistence), Redis (status cache/rate limits), process spawning for the runner, artifacts filesystem helpers, GitHub App auth/signature verification, and Sentry telemetry. Controllers/routes compose these pieces behind the Fastify server.</li>
+</ul>
+<h2 id="web-ui-svelte">Web UI (Svelte)<a class="headerlink" href="#web-ui-svelte" title="Permanent link">¶</a></h2>
+<p>The Svelte web client lives in <a href="web/">web/</a>.</p>
+<ul>
+<li>Dev (VPS/internal):</li>
+<li><code>npm run dev -- --host 0.0.0.0 --port 5173</code></li>
+<li>Production-like preview (behind a reverse proxy):</li>
+<li><code>npm run preview -- --host 0.0.0.0 --port 4173</code></li>
+</ul>
+<h3 id="traefik-compatibility">Traefik compatibility<a class="headerlink" href="#traefik-compatibility" title="Permanent link">¶</a></h3>
+<p>GitTinkerer's web UI is compatible with Traefik by binding to <code>0.0.0.0</code> on a known port. Traefik configuration is handled elsewhere; place Traefik in front of the <code>web/</code> service and route HTTP traffic to the chosen port.</p>
+<h2 id="http-api-node-24">HTTP API (Node 24)<a class="headerlink" href="#http-api-node-24" title="Permanent link">¶</a></h2>
+<p>The web UI talks to a lightweight HTTP service running on the VPS (implemented in this repository). The UI submits runs and polls for results:</p>
+<ul>
+<li><code>POST /api/runs</code></li>
+<li><code>GET /api/runs/:run_id</code></li>
+</ul>
+<h2 id="security-operational-notes">Security &amp; operational notes<a class="headerlink" href="#security-operational-notes" title="Permanent link">¶</a></h2>
+<ul>
+<li>Treat instruction comments as untrusted input; the system should apply least privilege where possible.</li>
+<li>Store secrets only on the VPS (e.g., <code>.env</code> containing <code>GITHUB_TOKEN</code>). Never write secrets into artifacts.</li>
+<li>Prefer a dedicated GitHub App token with scoped permissions for:</li>
+<li>Reading PR metadata and comments</li>
+<li>See <a href="operations/">operations.md</a> for pause/retry/rate-limit behaviors and admin flows.</li>
+<li>Pushing commits to the repo</li>
+<li>Posting reply comments</li>
+</ul>
+<h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link">¶</a></h2>
+<p>This repository is currently scaffolding and evolving. Payload schema and operational details may change as the implementation lands.</p>
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "search.suggest", "search.highlight", "content.code.copy"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="assets/javascripts/bundle.79ae519e.min.js"></script>
+</body>
+</html>

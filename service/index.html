@@ -1,0 +1,1140 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="../building/" rel="prev"/>
+<link href="../web/" rel="next"/>
+<link href="../assets/images/favicon.png" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.7.1" name="generator"/>
+<title>Overview - GitTinkerer Documentation</title>
+<link href="../assets/stylesheets/main.484c7ddc.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/palette.ab4e12ef.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#gittinkerer-service-vps-http-api">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<header class="md-header" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="GitTinkerer Documentation" class="md-header__button md-logo" data-md-component="logo" href=".." title="GitTinkerer Documentation">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            GitTinkerer Documentation
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Overview
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="" data-md-color-primary="indigo" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+<input aria-label="Switch to light mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="" data-md-color-primary="indigo" data-md-color-scheme="slate" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+<div class="md-search__suggest" data-md-component="search-suggest"></div>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<nav aria-label="Tabs" class="md-tabs" data-md-component="tabs">
+<div class="md-grid">
+<ul class="md-tabs__list">
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="..">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../architecture/">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../development/">
+        
+  
+  
+    
+  
+  Development
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../api-reference/">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../operations/">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../coverage/index.html">
+        
+  
+  
+    
+  
+  Coverage Report
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../observability/">
+        
+  
+  
+    
+  
+  Observability
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../github-app-setup/">
+        
+  
+  
+    
+  
+  GitHub App Setup
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../bash-modules/">
+        
+  
+  
+    
+  
+  Bash Modules
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../building/">
+        
+  
+  
+    
+  
+  Building
+
+      </a>
+</li>
+<li class="md-tabs__item md-tabs__item--active">
+<a class="md-tabs__link" href="./">
+          
+  
+  
+  Service
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../web/">
+          
+  
+  
+  Web
+
+        </a>
+</li>
+</ul>
+</div>
+</nav>
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary md-nav--lifted" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="GitTinkerer Documentation" class="md-nav__button md-logo" data-md-component="logo" href=".." title="GitTinkerer Documentation">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+    GitTinkerer Documentation
+  </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="..">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../architecture/">
+<span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../development/">
+<span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../api-reference/">
+<span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../operations/">
+<span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../coverage/index.html">
+<span class="md-ellipsis">
+    
+  
+    Coverage Report
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../observability/">
+<span class="md-ellipsis">
+    
+  
+    Observability
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../github-app-setup/">
+<span class="md-ellipsis">
+    
+  
+    GitHub App Setup
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../bash-modules/">
+<span class="md-ellipsis">
+    
+  
+    Bash Modules
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../building/">
+<span class="md-ellipsis">
+    
+  
+    Building
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_11" type="checkbox"/>
+<label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Service
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_11_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_11">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Service
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#architecture">
+<span class="md-ellipsis">
+      
+        Architecture
+      
+    </span>
+</a>
+<nav aria-label="Architecture" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#layer-responsibilities">
+<span class="md-ellipsis">
+      
+        Layer Responsibilities
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#dependency-injection-pattern">
+<span class="md-ellipsis">
+      
+        Dependency Injection Pattern
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#database-architecture">
+<span class="md-ellipsis">
+      
+        Database Architecture
+      
+    </span>
+</a>
+<nav aria-label="Database Architecture" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#file-structure">
+<span class="md-ellipsis">
+      
+        File Structure
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#type-system-architecture">
+<span class="md-ellipsis">
+      
+        Type System Architecture
+      
+    </span>
+</a>
+<nav aria-label="Type System Architecture" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#file-structure_1">
+<span class="md-ellipsis">
+      
+        File Structure
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#api-quick-reference">
+<span class="md-ellipsis">
+      
+        API Quick Reference
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#testing">
+<span class="md-ellipsis">
+      
+        Testing
+      
+    </span>
+</a>
+<nav aria-label="Testing" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#test-suites">
+<span class="md-ellipsis">
+      
+        Test Suites
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#coverage-targets">
+<span class="md-ellipsis">
+      
+        Coverage Targets
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#test-helpers-mocks">
+<span class="md-ellipsis">
+      
+        Test Helpers &amp; Mocks
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#test-database-setup">
+<span class="md-ellipsis">
+      
+        Test Database Setup
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#local-development">
+<span class="md-ellipsis">
+      
+        Local Development
+      
+    </span>
+</a>
+<nav aria-label="Local Development" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#configuration">
+<span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#known-limitations">
+<span class="md-ellipsis">
+      
+        Known Limitations
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_12" type="checkbox"/>
+<label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_12_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_12">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Web
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../web/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#architecture">
+<span class="md-ellipsis">
+      
+        Architecture
+      
+    </span>
+</a>
+<nav aria-label="Architecture" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#layer-responsibilities">
+<span class="md-ellipsis">
+      
+        Layer Responsibilities
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#dependency-injection-pattern">
+<span class="md-ellipsis">
+      
+        Dependency Injection Pattern
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#database-architecture">
+<span class="md-ellipsis">
+      
+        Database Architecture
+      
+    </span>
+</a>
+<nav aria-label="Database Architecture" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#file-structure">
+<span class="md-ellipsis">
+      
+        File Structure
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#type-system-architecture">
+<span class="md-ellipsis">
+      
+        Type System Architecture
+      
+    </span>
+</a>
+<nav aria-label="Type System Architecture" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#file-structure_1">
+<span class="md-ellipsis">
+      
+        File Structure
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#api-quick-reference">
+<span class="md-ellipsis">
+      
+        API Quick Reference
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#testing">
+<span class="md-ellipsis">
+      
+        Testing
+      
+    </span>
+</a>
+<nav aria-label="Testing" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#test-suites">
+<span class="md-ellipsis">
+      
+        Test Suites
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#coverage-targets">
+<span class="md-ellipsis">
+      
+        Coverage Targets
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#test-helpers-mocks">
+<span class="md-ellipsis">
+      
+        Test Helpers &amp; Mocks
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#test-database-setup">
+<span class="md-ellipsis">
+      
+        Test Database Setup
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#local-development">
+<span class="md-ellipsis">
+      
+        Local Development
+      
+    </span>
+</a>
+<nav aria-label="Local Development" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#configuration">
+<span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#known-limitations">
+<span class="md-ellipsis">
+      
+        Known Limitations
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<h1 id="gittinkerer-service-vps-http-api">GitTinkerer Service (VPS HTTP API)<a class="headerlink" href="#gittinkerer-service-vps-http-api" title="Permanent link">¶</a></h1>
+<p>This folder contains a lightweight HTTP service (Node 24) used by the Svelte web UI. The service exposes REST endpoints for run creation, status polling, analytics aggregation, and admin operations.</p>
+<p><strong>Quick Links:</strong>
+- <a href="../api-reference/">API Reference</a> — Complete endpoint documentation with examples
+- <a href="../development/">Development Guide</a> — Setup, testing, and debugging instructions
+- <a href="../architecture/">Architecture Overview</a> — System context and data flow diagrams</p>
+<h2 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">¶</a></h2>
+<p>The service follows a <strong>Clean Architecture</strong> pattern with clear separation of concerns:</p>
+<pre class="mermaid"><code>graph TD
+    Controllers["🎯 Controllers"]
+    UseCases["⚙️ Use Cases"]
+    Domain["🔶 Domain"]
+    Infra["🔌 Infrastructure"]
+
+    Controllers --&gt;|orchestrate| UseCases
+    UseCases --&gt;|enforce rules| Domain
+    UseCases --&gt;|delegate to| Infra
+
+    Infra --&gt;|Postgres| DB["Database"]
+    Infra --&gt;|Redis| Cache["Cache &amp; Rate Limits"]
+    Infra --&gt;|GitHub API| GitHub["GitHub"]
+    Infra --&gt;|Spawn Process| Process["Bash Runner"]
+    Infra --&gt;|Filesystem| FS["Artifacts"]
+    Infra --&gt;|Sentry| Monitoring["Error Tracking"]
+
+    style Controllers fill:#4A90E2
+    style UseCases fill:#F5A623
+    style Domain fill:#7ED321
+    style Infra fill:#BD10E0</code></pre>
+<h3 id="layer-responsibilities">Layer Responsibilities<a class="headerlink" href="#layer-responsibilities" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Controllers</strong> (<code>src/controllers/</code>)</li>
+<li>HTTP request/response handling via Fastify</li>
+<li>Input validation and error translation</li>
+<li>
+<p>Dependency wiring (see Dependency Injection below)</p>
+</li>
+<li>
+<p><strong>Use Cases</strong> (<code>src/usecases/</code>)</p>
+</li>
+<li>Application logic orchestration</li>
+<li>Business rule enforcement (run creation, rate limiting, pause checks)</li>
+<li>
+<p>Coordination between domain and infrastructure</p>
+</li>
+<li>
+<p><strong>Domain</strong> (<code>src/domain/</code>)</p>
+</li>
+<li>Pure entities (<code>Run</code>, <code>RepoRef</code>, <code>Instruction</code>, etc.)</li>
+<li>Validation rules and value objects</li>
+<li>
+<p>No external dependencies</p>
+</li>
+<li>
+<p><strong>Infrastructure</strong> (<code>src/infra/</code>)</p>
+</li>
+<li>External service adapters (Postgres, Redis, GitHub, filesystem, process spawning)</li>
+<li>Database repositories and queries</li>
+<li>Cache and rate limit management</li>
+</ul>
+<h3 id="dependency-injection-pattern">Dependency Injection Pattern<a class="headerlink" href="#dependency-injection-pattern" title="Permanent link">¶</a></h3>
+<p>The service uses <strong>function-based dependency injection</strong> to wire dependencies between layers. Each controller creates a dependency object via factory functions in <code>src/controllers/dependencies.ts</code>:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="c1">// Example: Assembling RunController dependencies</span>
+<a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="kd">function</span><span class="w"> </span><span class="nx">createRunControllerDeps</span><span class="p">(</span><span class="nx">pool</span><span class="o">:</span><span class="w"> </span><span class="kt">Pool</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nx">RunControllerDependencies</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="w">    </span><span class="c1">// Injected use cases</span>
+<a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="w">    </span><span class="nx">createRun</span><span class="p">,</span>
+<a href="#__codelineno-0-6" id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="w">    </span><span class="nx">startRun</span><span class="p">,</span>
+<a href="#__codelineno-0-7" id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="w">    </span><span class="nx">getRun</span><span class="p">,</span>
+<a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a><span class="w">    </span><span class="nx">listRuns</span><span class="p">,</span>
+<a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a>
+<a href="#__codelineno-0-10" id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="w">    </span><span class="c1">// Injected repositories and external service adapters</span>
+<a href="#__codelineno-0-11" id="__codelineno-0-11" name="__codelineno-0-11"></a><span class="w">    </span><span class="nx">startRunDeps</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-0-12" id="__codelineno-0-12" name="__codelineno-0-12"></a><span class="w">      </span><span class="nx">getRun</span><span class="o">:</span><span class="w"> </span><span class="kt">getRunRepo</span><span class="p">,</span><span class="w">        </span><span class="c1">// Database adapter</span>
+<a href="#__codelineno-0-13" id="__codelineno-0-13" name="__codelineno-0-13"></a><span class="w">      </span><span class="nx">updateRunStatus</span><span class="p">,</span><span class="w">           </span><span class="c1">// Database adapter</span>
+<a href="#__codelineno-0-14" id="__codelineno-0-14" name="__codelineno-0-14"></a><span class="w">      </span><span class="nx">spawnGittinkerer</span><span class="p">,</span><span class="w">          </span><span class="c1">// Process spawning adapter</span>
+<a href="#__codelineno-0-15" id="__codelineno-0-15" name="__codelineno-0-15"></a><span class="w">      </span><span class="nx">cacheRunStatus</span><span class="o">:</span><span class="w"> </span><span class="p">(...)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">cacheRunStatus</span><span class="p">(...),</span><span class="w">  </span><span class="c1">// Redis adapter</span>
+<a href="#__codelineno-0-16" id="__codelineno-0-16" name="__codelineno-0-16"></a><span class="w">    </span><span class="p">},</span>
+<a href="#__codelineno-0-17" id="__codelineno-0-17" name="__codelineno-0-17"></a>
+<a href="#__codelineno-0-18" id="__codelineno-0-18" name="__codelineno-0-18"></a><span class="w">    </span><span class="c1">// Nested dependency objects follow a flat-then-nested pattern</span>
+<a href="#__codelineno-0-19" id="__codelineno-0-19" name="__codelineno-0-19"></a><span class="w">    </span><span class="nx">getRunDeps</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-0-20" id="__codelineno-0-20" name="__codelineno-0-20"></a><span class="w">      </span><span class="nx">getRun</span><span class="o">:</span><span class="w"> </span><span class="kt">getRunRepo</span><span class="p">,</span>
+<a href="#__codelineno-0-21" id="__codelineno-0-21" name="__codelineno-0-21"></a><span class="w">      </span><span class="nx">getCachedRunStatus</span><span class="p">,</span><span class="w">        </span><span class="c1">// Redis cache</span>
+<a href="#__codelineno-0-22" id="__codelineno-0-22" name="__codelineno-0-22"></a><span class="w">      </span><span class="nx">readArtifacts</span><span class="p">,</span><span class="w">             </span><span class="c1">// Filesystem adapter</span>
+<a href="#__codelineno-0-23" id="__codelineno-0-23" name="__codelineno-0-23"></a><span class="w">    </span><span class="p">},</span>
+<a href="#__codelineno-0-24" id="__codelineno-0-24" name="__codelineno-0-24"></a><span class="w">  </span><span class="p">};</span>
+<a href="#__codelineno-0-25" id="__codelineno-0-25" name="__codelineno-0-25"></a><span class="p">}</span>
+</code></pre></div>
+<p><strong>Benefits:</strong>
+- <strong>Testability:</strong> Swap real adapters for mocks in tests without touching business logic
+- <strong>Clarity:</strong> All dependencies explicit in one place per controller
+- <strong>Flexibility:</strong> Change implementations (e.g., Redis → in-memory cache) at the factory level</p>
+<h2 id="database-architecture">Database Architecture<a class="headerlink" href="#database-architecture" title="Permanent link">¶</a></h2>
+<pre class="mermaid"><code>graph TD
+  subgraph "Application Layer"
+    Server[server.ts]
+    UseCases[Use Cases]
+  end
+
+  subgraph "Infrastructure Layer - Database"
+    DBIndex[db/index.ts\\nPool + withClient]
+    Migrations[db/migrations.ts\\nSchema Versions]
+    Types[db/types.ts\\nInterfaces + Zod]
+
+    subgraph "Repositories"
+      RunsRepo[db/runsRepo.ts\\nCRUD for runs]
+      MetricsRepo[db/metricsRepo.ts\\nMetrics operations]
+      PausedRepo[db/pausedReposRepo.ts\\nPause management]
+      RateLimitRepo[db/rateLimitsRepo.ts\\nRate limiting]
+    end
+  end
+
+  subgraph "PostgreSQL"
+    DB[(Database\\nruns, run_metrics,\\nrate_limits, paused_repos,\\npaused_run_targets)]
+  end
+
+  Server --&gt;|initializeDatabase| DBIndex
+  UseCases --&gt;|withClient| DBIndex
+  DBIndex --&gt;|migrate| Migrations
+  DBIndex --&gt;|exports| RunsRepo
+  DBIndex --&gt;|exports| MetricsRepo
+  DBIndex --&gt;|exports| PausedRepo
+  DBIndex --&gt;|exports| RateLimitRepo
+
+  RunsRepo --&gt;|queries| DB
+  MetricsRepo --&gt;|queries| DB
+  PausedRepo --&gt;|queries| DB
+  RateLimitRepo --&gt;|queries| DB
+  Migrations --&gt;|DDL| DB
+
+  Types -.-&gt;|types| RunsRepo
+  Types -.-&gt;|types| MetricsRepo
+  Types -.-&gt;|types| PausedRepo
+  Types -.-&gt;|types| RateLimitRepo
+
+  style DBIndex fill:#f9f,stroke:#333,stroke-width:3px
+  style Types fill:#bbf,stroke:#333
+  style DB fill:#dfd,stroke:#333</code></pre>
+<h3 id="file-structure">File Structure<a class="headerlink" href="#file-structure" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>service/src/infra/db/
+<a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a>├──<span class="w"> </span>index.ts<span class="w">             </span><span class="c1"># Pool, withClient, exports</span>
+<a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a>├──<span class="w"> </span>types.ts<span class="w">             </span><span class="c1"># TypeScript interfaces + Zod schemas</span>
+<a href="#__codelineno-1-4" id="__codelineno-1-4" name="__codelineno-1-4"></a>├──<span class="w"> </span>migrations.ts<span class="w">        </span><span class="c1"># Migration definitions</span>
+<a href="#__codelineno-1-5" id="__codelineno-1-5" name="__codelineno-1-5"></a>├──<span class="w"> </span>runsRepo.ts<span class="w">          </span><span class="c1"># Runs table operations</span>
+<a href="#__codelineno-1-6" id="__codelineno-1-6" name="__codelineno-1-6"></a>├──<span class="w"> </span>metricsRepo.ts<span class="w">       </span><span class="c1"># Metrics table operations</span>
+<a href="#__codelineno-1-7" id="__codelineno-1-7" name="__codelineno-1-7"></a>├──<span class="w"> </span>pausedReposRepo.ts<span class="w">   </span><span class="c1"># Paused repos/targets operations</span>
+<a href="#__codelineno-1-8" id="__codelineno-1-8" name="__codelineno-1-8"></a>└──<span class="w"> </span>rateLimitsRepo.ts<span class="w">    </span><span class="c1"># Rate limits operations</span>
+</code></pre></div>
+<h2 id="type-system-architecture">Type System Architecture<a class="headerlink" href="#type-system-architecture" title="Permanent link">¶</a></h2>
+<pre class="mermaid"><code>graph TD
+  subgraph Domain["Domain Layer (src/domain/)"]
+    Run[Run Entity\\n- Immutable\\n- State transitions\\n- Business logic]
+    RunStatus[RunStatus Enum\\n- Type-safe statuses\\n- Converters]
+    RunErrors[RunErrors\\n- Typed exceptions\\n- Stage tracking]
+    RepoRef[RepoRef\\n- Repo identity\\n- Validation]
+    Instruction[Instruction\\n- Comment parsing\\n- Prompt building]
+  end
+
+  subgraph Types["Types Layer (src/types/)"]
+    GitHub[GitHub Types\\n- Webhook payloads\\n- Zod schemas]
+    Payload[Payload Types\\n- CLI payload\\n- Validation]
+    API[API Types\\n- Request/Response\\n- Zod schemas]
+  end
+
+  subgraph Infra["Infrastructure (src/infra/)"]
+    DB[(Database\\nRun, RunMetric)]
+    GitHubAPI[GitHub API\\nClient]
+    Process[Process\\nSpawner]
+  end
+
+  Run --&gt; RunStatus
+  Run --&gt; RunErrors
+  Run --&gt; RepoRef
+  Run --&gt; Instruction
+
+  Payload --&gt; RepoRef
+  Payload --&gt; Instruction
+
+  API --&gt; Run
+  API --&gt; Payload
+
+  GitHub --&gt; API
+
+  DB -.-&gt;|maps to| Run
+  GitHubAPI -.-&gt;|uses| GitHub
+  Process -.-&gt;|uses| Payload
+
+  style Domain fill:#e1f5e1
+  style Types fill:#e1e5f5
+  style Infra fill:#f5e1e1</code></pre>
+<h3 id="file-structure_1">File Structure<a class="headerlink" href="#file-structure_1" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a>service/src/
+<a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a>├──<span class="w"> </span>domain/
+<a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a>│<span class="w">   </span>├──<span class="w"> </span>run/
+<a href="#__codelineno-2-4" id="__codelineno-2-4" name="__codelineno-2-4"></a>│<span class="w">   </span>│<span class="w">   </span>├──<span class="w"> </span>Run.ts<span class="w">              </span><span class="c1"># Domain entity with business logic</span>
+<a href="#__codelineno-2-5" id="__codelineno-2-5" name="__codelineno-2-5"></a>│<span class="w">   </span>│<span class="w">   </span>├──<span class="w"> </span>RunStatus.ts<span class="w">        </span><span class="c1"># Enum and converters</span>
+<a href="#__codelineno-2-6" id="__codelineno-2-6" name="__codelineno-2-6"></a>│<span class="w">   </span>│<span class="w">   </span>├──<span class="w"> </span>RunErrors.ts<span class="w">        </span><span class="c1"># Typed error classes</span>
+<a href="#__codelineno-2-7" id="__codelineno-2-7" name="__codelineno-2-7"></a>│<span class="w">   </span>│<span class="w">   </span>└──<span class="w"> </span>index.ts<span class="w">            </span><span class="c1"># Re-exports</span>
+<a href="#__codelineno-2-8" id="__codelineno-2-8" name="__codelineno-2-8"></a>│<span class="w">   </span>├──<span class="w"> </span>repo/
+<a href="#__codelineno-2-9" id="__codelineno-2-9" name="__codelineno-2-9"></a>│<span class="w">   </span>│<span class="w">   </span>├──<span class="w"> </span>RepoRef.ts<span class="w">          </span><span class="c1"># Repository reference model</span>
+<a href="#__codelineno-2-10" id="__codelineno-2-10" name="__codelineno-2-10"></a>│<span class="w">   </span>│<span class="w">   </span>└──<span class="w"> </span>index.ts
+<a href="#__codelineno-2-11" id="__codelineno-2-11" name="__codelineno-2-11"></a>│<span class="w">   </span>└──<span class="w"> </span>instruction/
+<a href="#__codelineno-2-12" id="__codelineno-2-12" name="__codelineno-2-12"></a>│<span class="w">       </span>├──<span class="w"> </span>Instruction.ts<span class="w">      </span><span class="c1"># Instruction/comment model</span>
+<a href="#__codelineno-2-13" id="__codelineno-2-13" name="__codelineno-2-13"></a>│<span class="w">       </span>└──<span class="w"> </span>index.ts
+<a href="#__codelineno-2-14" id="__codelineno-2-14" name="__codelineno-2-14"></a>└──<span class="w"> </span>types/
+<a href="#__codelineno-2-15" id="__codelineno-2-15" name="__codelineno-2-15"></a><span class="w">  </span>├──<span class="w"> </span>github.ts<span class="w">               </span><span class="c1"># GitHub webhook types + Zod schemas</span>
+<a href="#__codelineno-2-16" id="__codelineno-2-16" name="__codelineno-2-16"></a><span class="w">  </span>├──<span class="w"> </span>payload.ts<span class="w">              </span><span class="c1"># CLI payload types + Zod schemas</span>
+<a href="#__codelineno-2-17" id="__codelineno-2-17" name="__codelineno-2-17"></a><span class="w">  </span>├──<span class="w"> </span>api.ts<span class="w">                  </span><span class="c1"># API request/response types + Zod schemas</span>
+<a href="#__codelineno-2-18" id="__codelineno-2-18" name="__codelineno-2-18"></a><span class="w">  </span>├──<span class="w"> </span>guards.ts<span class="w">               </span><span class="c1"># Type guard utilities</span>
+<a href="#__codelineno-2-19" id="__codelineno-2-19" name="__codelineno-2-19"></a><span class="w">  </span>└──<span class="w"> </span>index.ts<span class="w">                </span><span class="c1"># Re-exports</span>
+</code></pre></div>
+<h2 id="api-quick-reference">API Quick Reference<a class="headerlink" href="#api-quick-reference" title="Permanent link">¶</a></h2>
+<p>For complete API documentation with request/response examples, see <a href="../api-reference/">API_REFERENCE.md</a>.</p>
+<ul>
+<li><code>POST /api/runs</code> — Create a new run</li>
+<li><code>GET /api/runs/:run_id</code> — Get run status and artifacts</li>
+<li><code>GET /api/runs?page=1&amp;limit=20</code> — List runs with pagination</li>
+<li><code>POST /api/github/webhook</code> — GitHub webhook delivery handler</li>
+<li><code>GET /api/analytics</code> — Aggregate usage metrics</li>
+<li><code>POST /api/admin/pause-repo</code> — Admin: pause a repository</li>
+<li><code>GET /health</code> — Health check endpoint</li>
+</ul>
+<h2 id="testing">Testing<a class="headerlink" href="#testing" title="Permanent link">¶</a></h2>
+<h3 id="test-suites">Test Suites<a class="headerlink" href="#test-suites" title="Permanent link">¶</a></h3>
+<p>The test suite is organized into <strong>unit</strong> and <strong>integration</strong> layers:</p>
+<ul>
+<li><strong>Unit tests</strong> (<code>npm run test:unit</code>)</li>
+<li>Target domain entities and use cases</li>
+<li>Fast, isolated, no external dependencies</li>
+<li>
+<p>Mock repositories and external adapters</p>
+</li>
+<li>
+<p><strong>Integration tests</strong> (<code>npm run test:integration</code>)</p>
+</li>
+<li>Cover infrastructure adapters (Postgres/Redis) and HTTP routes</li>
+<li>Exercise end-to-end flows: request → controller → use case → repository</li>
+<li>Slower than unit tests; require real database/cache instances</li>
+<li>
+<p>Lifecycle tests in <code>src/__tests__/integration/</code> exercise server/app bootstrap, health checks, and shutdown paths</p>
+</li>
+<li>
+<p><strong>Full test run:</strong> <code>npm run test:coverage</code> (runs all tests + coverage report)</p>
+</li>
+<li><strong>Interactive UI:</strong> <code>npm run test:ui</code> (opens test explorer)</li>
+</ul>
+<h3 id="coverage-targets">Coverage Targets<a class="headerlink" href="#coverage-targets" title="Permanent link">¶</a></h3>
+<p>All tests must meet the following coverage thresholds (enforced by Vitest):</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Line Coverage</td>
+<td><strong>80%</strong></td>
+</tr>
+<tr>
+<td>Function Coverage</td>
+<td><strong>75%</strong></td>
+</tr>
+<tr>
+<td>Statement Coverage</td>
+<td><strong>80%</strong></td>
+</tr>
+<tr>
+<td>Branch Coverage</td>
+<td><strong>70%</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-helpers-mocks">Test Helpers &amp; Mocks<a class="headerlink" href="#test-helpers-mocks" title="Permanent link">¶</a></h3>
+<p>Reusable test utilities live in <code>src/__tests__/helpers/</code>:</p>
+<ul>
+<li><strong>Factories:</strong> Create test domain objects (<code>Run</code>, <code>RepoRef</code>, etc.)</li>
+<li><strong>Database mocks:</strong> In-memory pool and client for unit tests; real Postgres for integration tests</li>
+<li><strong>Redis mocks:</strong> Stub Redis client by default; set <code>REDIS_URL</code> to point at a real instance for integration testing</li>
+<li><strong>GitHub API mocks:</strong> Mock GitHub API client for webhook and PR fetch scenarios</li>
+<li><strong>Process spawning mocks:</strong> Mock <code>bin/gittinkerer</code> execution</li>
+<li><strong>Filesystem mocks:</strong> Mock artifact creation and reading</li>
+<li><strong>Sentry mock:</strong> Stub error tracking for tests</li>
+<li><strong>Signal handlers:</strong> Mock process signals for lifecycle tests</li>
+</ul>
+<h3 id="test-database-setup">Test Database Setup<a class="headerlink" href="#test-database-setup" title="Permanent link">¶</a></h3>
+<ul>
+<li>Set <code>DATABASE_URL_TEST</code> to a reachable Postgres instance</li>
+<li>Migrations run automatically in test helpers (see <code>src/__tests__/integration/setup.ts</code>)</li>
+<li>Database is cleaned between test suites</li>
+</ul>
+<h2 id="local-development">Local Development<a class="headerlink" href="#local-development" title="Permanent link">¶</a></h2>
+<p>For comprehensive setup instructions, see <a href="../development/">DEVELOPMENT.md</a>.</p>
+<h3 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>GitHub App private key:</strong> Store as <code>service/private-key.pem</code> (service prefers this, falls back to <code>GH_APP_PRIVATE_KEY</code> env var)</li>
+<li><strong>Environment variables:</strong> Automatically loaded from <code>service/.env</code> via <code>dotenv</code> (copy from root <code>.env.example</code>)</li>
+<li><strong>TypeScript compilation:</strong> Runtime entrypoint is <code>src/server.ts</code> (compiled to <code>dist/server.js</code>)</li>
+</ul>
+<h3 id="known-limitations">Known Limitations<a class="headerlink" href="#known-limitations" title="Permanent link">¶</a></h3>
+<p>These are tracked in <a href="../TODO.md">TODO.md</a>:</p>
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+</body>
+</html>

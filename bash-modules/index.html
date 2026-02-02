@@ -1,0 +1,808 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="../github-app-setup/" rel="prev"/>
+<link href="../building/" rel="next"/>
+<link href="../assets/images/favicon.png" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.7.1" name="generator"/>
+<title>Bash Modules - GitTinkerer Documentation</title>
+<link href="../assets/stylesheets/main.484c7ddc.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/palette.ab4e12ef.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#bash-runner-modules">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<header class="md-header" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="GitTinkerer Documentation" class="md-header__button md-logo" data-md-component="logo" href=".." title="GitTinkerer Documentation">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            GitTinkerer Documentation
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Bash Modules
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="" data-md-color-primary="indigo" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+<input aria-label="Switch to light mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="" data-md-color-primary="indigo" data-md-color-scheme="slate" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+<div class="md-search__suggest" data-md-component="search-suggest"></div>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<nav aria-label="Tabs" class="md-tabs" data-md-component="tabs">
+<div class="md-grid">
+<ul class="md-tabs__list">
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="..">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../architecture/">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../development/">
+        
+  
+  
+    
+  
+  Development
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../api-reference/">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../operations/">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../coverage/index.html">
+        
+  
+  
+    
+  
+  Coverage Report
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../observability/">
+        
+  
+  
+    
+  
+  Observability
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../github-app-setup/">
+        
+  
+  
+    
+  
+  GitHub App Setup
+
+      </a>
+</li>
+<li class="md-tabs__item md-tabs__item--active">
+<a class="md-tabs__link" href="./">
+        
+  
+  
+    
+  
+  Bash Modules
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../building/">
+        
+  
+  
+    
+  
+  Building
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../service/">
+          
+  
+  
+  Service
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../web/">
+          
+  
+  
+  Web
+
+        </a>
+</li>
+</ul>
+</div>
+</nav>
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary md-nav--lifted" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="GitTinkerer Documentation" class="md-nav__button md-logo" data-md-component="logo" href=".." title="GitTinkerer Documentation">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+    GitTinkerer Documentation
+  </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="..">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../architecture/">
+<span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../development/">
+<span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../api-reference/">
+<span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../operations/">
+<span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../coverage/index.html">
+<span class="md-ellipsis">
+    
+  
+    Coverage Report
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../observability/">
+<span class="md-ellipsis">
+    
+  
+    Observability
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../github-app-setup/">
+<span class="md-ellipsis">
+    
+  
+    GitHub App Setup
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Bash Modules
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    Bash Modules
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#flow-of-modules">
+<span class="md-ellipsis">
+      
+        Flow of Modules
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#run-lifecycle-sequence">
+<span class="md-ellipsis">
+      
+        Run Lifecycle (sequence)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#module-reference">
+<span class="md-ellipsis">
+      
+        Module Reference
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#environment-variables-concise">
+<span class="md-ellipsis">
+      
+        Environment Variables (concise)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#payload-parsing-examples">
+<span class="md-ellipsis">
+      
+        Payload Parsing Examples
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#failure-artifacts-and-error-handling">
+<span class="md-ellipsis">
+      
+        Failure Artifacts and Error Handling
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#notes-on-replies-and-metrics">
+<span class="md-ellipsis">
+      
+        Notes on Replies and Metrics
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../building/">
+<span class="md-ellipsis">
+    
+  
+    Building
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_11" type="checkbox"/>
+<label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Service
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_11_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_11">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Service
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../service/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_12" type="checkbox"/>
+<label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_12_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_12">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Web
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../web/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#flow-of-modules">
+<span class="md-ellipsis">
+      
+        Flow of Modules
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#run-lifecycle-sequence">
+<span class="md-ellipsis">
+      
+        Run Lifecycle (sequence)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#module-reference">
+<span class="md-ellipsis">
+      
+        Module Reference
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#environment-variables-concise">
+<span class="md-ellipsis">
+      
+        Environment Variables (concise)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#payload-parsing-examples">
+<span class="md-ellipsis">
+      
+        Payload Parsing Examples
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#failure-artifacts-and-error-handling">
+<span class="md-ellipsis">
+      
+        Failure Artifacts and Error Handling
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#notes-on-replies-and-metrics">
+<span class="md-ellipsis">
+      
+        Notes on Replies and Metrics
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<h1 id="bash-runner-modules">Bash Runner Modules<a class="headerlink" href="#bash-runner-modules" title="Permanent link">¶</a></h1>
+<p>This document describes the bash runner system that orchestrates GitTinkerer. It covers execution flow, module responsibilities, environment variables, payload parsing, and failure artifacts.</p>
+<h2 id="flow-of-modules">Flow of Modules<a class="headerlink" href="#flow-of-modules" title="Permanent link">¶</a></h2>
+<pre class="mermaid"><code>graph TD
+  A[CLI args
+  lib/args.sh] --&gt; B[Env + secrets
+  lib/env.sh]
+  B --&gt; C[Payload parse
+  lib/payload.sh]
+  C --&gt; D[Artifacts init
+  lib/artifacts.sh]
+  D --&gt; E[Workspace prep
+  lib/workspace.sh]
+  E --&gt; F[Codex run
+  lib/codex.sh]
+  F --&gt; G[Diff/commit/push
+  lib/git.sh]
+  F --&gt; H[Metrics
+  lib/metrics.sh]
+  G --&gt; H
+  F --&gt; I[Reply selector]
+  G --&gt; I
+  I --&gt; J[PR reply
+  lib/reply/github.sh]
+  I --&gt; K[Web reply
+  lib/reply/web.sh]
+  B --&gt; L[Logging
+  lib/log.sh]
+  B --&gt; M[Sentry
+  lib/sentry.sh]
+  L -. errors .-&gt; D
+  M -. optional alerts .-&gt; D</code></pre>
+<h2 id="run-lifecycle-sequence">Run Lifecycle (sequence)<a class="headerlink" href="#run-lifecycle-sequence" title="Permanent link">¶</a></h2>
+<pre class="mermaid"><code>sequenceDiagram
+  participant CLI as bin/gittinkerer
+  participant Args as args.sh
+  participant Env as env.sh
+  participant Payload as payload.sh
+  participant Art as artifacts.sh
+  participant WS as workspace.sh
+  participant Codex as codex.sh
+  participant Git as git.sh
+  participant Reply as reply (github/web)
+  participant Metrics as metrics.sh
+  participant Sentry as sentry.sh
+  participant Log as log.sh
+
+  CLI-&gt;&gt;Args: parse_args()
+  Args-&gt;&gt;Env: load_env()
+  Env--&gt;&gt;Log: logging configured
+  Env--&gt;&gt;Sentry: DSN (optional)
+  Env-&gt;&gt;Payload: parse_payload()
+  Payload--&gt;&gt;Metrics: PAYLOAD_RUN_ID
+  Payload-&gt;&gt;Art: init_artifacts()
+  Art-&gt;&gt;WS: workspace_dir prepared
+  WS-&gt;&gt;Codex: run_codex_operations()
+  Codex-&gt;&gt;Metrics: record_token/seconds
+  Codex-&gt;&gt;Git: run_git_operations()
+  Git-&gt;&gt;Reply: publish reply (PR/web)
+  Reply--&gt;&gt;Metrics: flush_metrics()
+  Git--&gt;&gt;Sentry: on push/commit failures
+  Note over Art,Reply: write_failure_artifacts on any stage error</code></pre>
+<h2 id="module-reference">Module Reference<a class="headerlink" href="#module-reference" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="lib/args.sh">lib/args.sh</a>: CLI entry; enforces <code>run</code> command, required <code>--payload-file</code>, optional <code>--workspaces-dir</code>, <code>--artifacts-dir</code>, <code>--timestamp</code>, <code>--dry-run</code>.</li>
+<li><a href="lib/env.sh">lib/env.sh</a>: Loads <code>.env</code>, sets <code>REPO_ROOT</code>, default git identity, normalizes <code>ARTIFACTS_DIR</code>/<code>WORKSPACES_DIR</code>, requires <code>GITHUB_TOKEN</code>.</li>
+<li><a href="lib/payload.sh">lib/payload.sh</a>: Validates JSON schema (<code>source</code> in {pr,web}); extracts repo/PR/web/run fields; exports <code>PAYLOAD_*</code> variables using node helpers.</li>
+<li><a href="lib/artifacts.sh">lib/artifacts.sh</a>: Creates run folder at <code>ARTIFACTS_DIR/&lt;timestamp&gt;/agent-run</code>; seeds <code>prompt.txt</code>, <code>pr_comment.txt</code>, <code>diff.patch</code>, <code>files_changed.json</code>, <code>commit_sha.txt</code>, <code>summary.md</code>.</li>
+<li><a href="lib/workspace.sh">lib/workspace.sh</a>: Validates clone URL, clones or fetches repo into <code>WORKSPACES_DIR/&lt;safe_name&gt;</code>, checks out/pulls target ref (<code>PAYLOAD_PR_HEAD_REF</code> or <code>main</code>).</li>
+<li><a href="lib/codex.sh">lib/codex.sh</a>: Builds prompt from comment + repo + contract; runs <code>codex exec --sandbox danger-full-access</code>; writes <code>summary.md</code>; records prompt tokens and completion seconds.</li>
+<li><a href="lib/git.sh">lib/git.sh</a>: Generates <code>diff.patch</code> and <code>files_changed.json</code>, computes <code>DIFF_LOC</code>, commits with truncated comment-derived message, pushes to <code>PAYLOAD_PR_HEAD_REF</code> or <code>main</code> unless <code>DRY_RUN</code>.</li>
+<li><a href="lib/metrics.sh">lib/metrics.sh</a>: Estimates prompt tokens, calculates diff LOC, queues metrics and POSTs to <code>$SERVICE_URL/api/runs/$PAYLOAD_RUN_ID/metrics</code> with <code>RUNNER_METRICS_TOKEN</code>.</li>
+<li><a href="lib/sentry.sh">lib/sentry.sh</a>: Builds Sentry store URL from <code>SENTRY_DSN</code>; sends events tagged with run/repo/PR/source/stage.</li>
+<li><a href="lib/log.sh">lib/log.sh</a>: Sanitizes secrets; emits timestamped INFO/WARN/ERROR/DEBUG; forwards ERRORs to Sentry when configured.</li>
+<li><a href="lib/reply/github.sh">lib/reply/github.sh</a>: Posts <code>CODEX_RESPONSE</code> as PR comment (skips on <code>DRY_RUN</code>); targets <code>issues/&lt;PR&gt;/comments</code> endpoint.</li>
+<li><a href="lib/reply/web.sh">lib/reply/web.sh</a>: Sends <code>CODEX_RESPONSE</code> to <code>$SERVICE_URL/api/runs/$PAYLOAD_RUN_ID/reply</code> (skips on <code>DRY_RUN</code>).</li>
+</ul>
+<h2 id="environment-variables-concise">Environment Variables (concise)<a class="headerlink" href="#environment-variables-concise" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Inputs (expected)</th>
+<th>Outputs/Exports</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>args</td>
+<td>CLI flags populate <code>PAYLOAD_FILE</code>, <code>WORKSPACES_DIR_ARG</code>, <code>ARTIFACTS_DIR_ARG</code>, <code>TIMESTAMP_ARG</code>, <code>DRY_RUN</code></td>
+<td>same exported</td>
+</tr>
+<tr>
+<td>env</td>
+<td><code>GITHUB_TOKEN</code>, optional <code>.env</code>, <code>ARTIFACTS_DIR_ARG</code>, <code>WORKSPACES_DIR_ARG</code></td>
+<td><code>REPO_ROOT</code>, <code>ARTIFACTS_DIR</code>, <code>WORKSPACES_DIR</code>, git identity vars, <code>GITHUB_TOKEN</code></td>
+</tr>
+<tr>
+<td>payload</td>
+<td><code>PAYLOAD_FILE</code>, node</td>
+<td><code>PAYLOAD_SOURCE</code>, <code>PAYLOAD_REPO_FULL_NAME</code>, <code>PAYLOAD_REPO_CLONE_URL</code>, <code>PAYLOAD_COMMENT_BODY</code>, <code>PAYLOAD_COMMENT_RAW_BODY</code>, PR fields, <code>PAYLOAD_WEB_CONVERSATION_ID</code>, <code>PAYLOAD_RUN_ID</code></td>
+</tr>
+<tr>
+<td>artifacts</td>
+<td><code>ARTIFACTS_DIR</code>, <code>TIMESTAMP_ARG</code>, <code>PAYLOAD_COMMENT_BODY</code>, <code>PAYLOAD_COMMENT_RAW_BODY</code></td>
+<td><code>ARTIFACTS_RUN_DIR</code>; seeded artifacts files</td>
+</tr>
+<tr>
+<td>workspace</td>
+<td><code>PAYLOAD_REPO_CLONE_URL</code>, <code>PAYLOAD_REPO_FULL_NAME</code>, <code>PAYLOAD_PR_HEAD_REF</code>, <code>WORKSPACES_DIR</code></td>
+<td><code>WORKSPACE_DIR</code></td>
+</tr>
+<tr>
+<td>codex</td>
+<td><code>WORKSPACE_DIR</code>, <code>ARTIFACTS_RUN_DIR</code>, <code>PAYLOAD_COMMENT_BODY</code>, <code>PAYLOAD_REPO_FULL_NAME</code></td>
+<td><code>CODEX_PROMPT</code>, <code>CODEX_RESPONSE</code>, <code>CODEX_COMPLETION_SECONDS</code></td>
+</tr>
+<tr>
+<td>git</td>
+<td><code>WORKSPACE_DIR</code>, <code>ARTIFACTS_RUN_DIR</code>, <code>PAYLOAD_COMMENT_BODY</code>, <code>PAYLOAD_PR_HEAD_REF</code>, git identity vars, <code>DRY_RUN</code></td>
+<td><code>DIFF_PATCH</code>, <code>FILES_CHANGED_JSON</code>, <code>DIFF_LOC</code>, <code>COMMIT_SHA</code></td>
+</tr>
+<tr>
+<td>metrics</td>
+<td><code>PAYLOAD_RUN_ID</code>, <code>RUNNER_METRICS_TOKEN</code>, <code>SERVICE_URL</code>, <code>ARTIFACTS_RUN_DIR</code></td>
+<td>publishes metrics; clears queue</td>
+</tr>
+<tr>
+<td>sentry</td>
+<td><code>SENTRY_DSN</code>, optional <code>PAYLOAD_*</code>, <code>USER</code></td>
+<td>sends events (no exported vars)</td>
+</tr>
+<tr>
+<td>log</td>
+<td>optional <code>DEBUG</code>, optional Sentry function</td>
+<td>sanitized log output</td>
+</tr>
+<tr>
+<td>reply/github</td>
+<td><code>PAYLOAD_SOURCE=pr</code>, <code>GITHUB_TOKEN</code>, <code>PAYLOAD_PR_NUMBER</code>, <code>PAYLOAD_REPO_FULL_NAME</code>, <code>CODEX_RESPONSE</code>, <code>DRY_RUN</code></td>
+<td>PR comment (id logged)</td>
+</tr>
+<tr>
+<td>reply/web</td>
+<td><code>PAYLOAD_SOURCE=web</code>, <code>PAYLOAD_RUN_ID</code>, <code>CODEX_RESPONSE</code>, <code>SERVICE_URL</code>, <code>DRY_RUN</code></td>
+<td>web reply confirmation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="payload-parsing-examples">Payload Parsing Examples<a class="headerlink" href="#payload-parsing-examples" title="Permanent link">¶</a></h2>
+<ul>
+<li>Schema enforcement: <code>validate_payload_schema</code> requires <code>source</code> in {<code>pr</code>,<code>web</code>}, <code>repo.full_name</code>, <code>repo.clone_url</code>, <code>comment_body</code>, plus <code>pr.number/head_ref/head_sha</code> for PRs or <code>web.web_conversation_id</code> for web runs (see <a href="lib/payload.sh">lib/payload.sh</a>).</li>
+<li>Extraction pattern:
+  <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="nv">PAYLOAD_SOURCE</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>json_get<span class="w"> </span><span class="s2">"</span><span class="nv">$PAYLOAD_FILE</span><span class="s2">"</span><span class="w"> </span><span class="s2">"source"</span><span class="k">)</span><span class="s2">"</span>
+<a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="nv">PAYLOAD_REPO_FULL_NAME</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>json_get<span class="w"> </span><span class="s2">"</span><span class="nv">$PAYLOAD_FILE</span><span class="s2">"</span><span class="w"> </span><span class="s2">"repo.full_name"</span><span class="k">)</span><span class="s2">"</span>
+<a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="nv">PAYLOAD_PR_NUMBER</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>json_get<span class="w"> </span><span class="s2">"</span><span class="nv">$PAYLOAD_FILE</span><span class="s2">"</span><span class="w"> </span><span class="s2">"pr.number"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span><span class="k">)</span><span class="s2">"</span>
+<a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="nv">PAYLOAD_WEB_CONVERSATION_ID</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>json_get<span class="w"> </span><span class="s2">"</span><span class="nv">$PAYLOAD_FILE</span><span class="s2">"</span><span class="w"> </span><span class="s2">"web.web_conversation_id"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span><span class="k">)</span><span class="s2">"</span>
+</code></pre></div></li>
+<li>Guard rails: exits with code 2 on missing fields/invalid JSON; exits with code 1 if node is absent; rejects empty payload files; logs validation errors.</li>
+</ul>
+<h2 id="failure-artifacts-and-error-handling">Failure Artifacts and Error Handling<a class="headerlink" href="#failure-artifacts-and-error-handling" title="Permanent link">¶</a></h2>
+<ul>
+<li>Initialization: <code>init_artifacts</code> creates <code>ARTIFACTS_RUN_DIR</code> and seeds <code>prompt.txt</code>, <code>pr_comment.txt</code>, <code>diff.patch</code>, <code>files_changed.json</code>, <code>commit_sha.txt</code>, <code>summary.md</code> with <code>Status: running</code> (see <a href="lib/artifacts.sh">lib/artifacts.sh</a>).</li>
+<li>Failure path: <code>write_failure_artifacts &lt;stage&gt; &lt;message&gt;</code> sanitizes secrets, ensures core files exist, writes <code>summary.md</code> with <code>Status: failed</code> and <code>Failed stage: &lt;stage&gt;</code>, then forwards the sanitized message to Sentry when configured.</li>
+<li>Common callers: workspace validation/clone/pull, Codex invocation, diff/commit/push, replies, and any missing prerequisites call <code>write_failure_artifacts</code> before exiting non-zero.</li>
+<li>Logging: <code>log_error</code> redacts tokens/secrets/passwords and sends Sentry events on ERROR when DSN is set.</li>
+</ul>
+<h2 id="notes-on-replies-and-metrics">Notes on Replies and Metrics<a class="headerlink" href="#notes-on-replies-and-metrics" title="Permanent link">¶</a></h2>
+<ul>
+<li>Reply routing: <code>publish_github_reply</code> handles PR sources; <code>publish_web_reply</code> handles web sources; both honor <code>DRY_RUN</code> and fail via artifacts on API errors.</li>
+<li>Metrics: <code>record_metric</code> queues numeric values; <code>flush_metrics</code> POSTs them to the service using <code>RUNNER_METRICS_TOKEN</code>; token or run-id missing causes a logged skip, not a hard failure.</li>
+</ul>
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+</body>
+</html>

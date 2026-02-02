@@ -1,0 +1,2560 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="../operations/" rel="prev"/>
+<link href="../github-app-setup/" rel="next"/>
+<link href="../assets/images/favicon.png" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.7.1" name="generator"/>
+<title>Observability - GitTinkerer Documentation</title>
+<link href="../assets/stylesheets/main.484c7ddc.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/palette.ab4e12ef.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#observability-guide">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<header class="md-header" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="GitTinkerer Documentation" class="md-header__button md-logo" data-md-component="logo" href=".." title="GitTinkerer Documentation">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            GitTinkerer Documentation
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Observability
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="" data-md-color-primary="indigo" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+<input aria-label="Switch to light mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="" data-md-color-primary="indigo" data-md-color-scheme="slate" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+<div class="md-search__suggest" data-md-component="search-suggest"></div>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<nav aria-label="Tabs" class="md-tabs" data-md-component="tabs">
+<div class="md-grid">
+<ul class="md-tabs__list">
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="..">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../architecture/">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../development/">
+        
+  
+  
+    
+  
+  Development
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../api-reference/">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../operations/">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../coverage/index.html">
+        
+  
+  
+    
+  
+  Coverage Report
+
+      </a>
+</li>
+<li class="md-tabs__item md-tabs__item--active">
+<a class="md-tabs__link" href="./">
+        
+  
+  
+    
+  
+  Observability
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../github-app-setup/">
+        
+  
+  
+    
+  
+  GitHub App Setup
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../bash-modules/">
+        
+  
+  
+    
+  
+  Bash Modules
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../building/">
+        
+  
+  
+    
+  
+  Building
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../service/">
+          
+  
+  
+  Service
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../web/">
+          
+  
+  
+  Web
+
+        </a>
+</li>
+</ul>
+</div>
+</nav>
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary md-nav--lifted" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="GitTinkerer Documentation" class="md-nav__button md-logo" data-md-component="logo" href=".." title="GitTinkerer Documentation">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+    GitTinkerer Documentation
+  </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="..">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../architecture/">
+<span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../development/">
+<span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../api-reference/">
+<span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../operations/">
+<span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../coverage/index.html">
+<span class="md-ellipsis">
+    
+  
+    Coverage Report
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Observability
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    Observability
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#quick-start">
+<span class="md-ellipsis">
+      
+        Quick Start
+      
+    </span>
+</a>
+<nav aria-label="Quick Start" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#key-monitoring-tools">
+<span class="md-ellipsis">
+      
+        Key Monitoring Tools
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#environment-variables-for-observability">
+<span class="md-ellipsis">
+      
+        Environment Variables for Observability
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-sentry-integration-error-capture">
+<span class="md-ellipsis">
+      
+        1. Sentry Integration: Error Capture
+      
+    </span>
+</a>
+<nav aria-label="1. Sentry Integration: Error Capture" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#service-layer-error-capture">
+<span class="md-ellipsis">
+      
+        Service Layer Error Capture
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#bash-layer-error-capture">
+<span class="md-ellipsis">
+      
+        Bash Layer Error Capture
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#error-capture-flow-diagram">
+<span class="md-ellipsis">
+      
+        Error Capture Flow Diagram
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#configuring-sentry">
+<span class="md-ellipsis">
+      
+        Configuring Sentry
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#monitoring-sentry-alerts">
+<span class="md-ellipsis">
+      
+        Monitoring Sentry Alerts
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-metrics-collection-and-storage">
+<span class="md-ellipsis">
+      
+        2. Metrics Collection and Storage
+      
+    </span>
+</a>
+<nav aria-label="2. Metrics Collection and Storage" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#bash-level-metrics-libmetricssh">
+<span class="md-ellipsis">
+      
+        Bash-Level Metrics (lib/metrics.sh)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#service-level-metrics-servicesrcusecasesmetrics">
+<span class="md-ellipsis">
+      
+        Service-Level Metrics (service/src/usecases/metrics/)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#database-schema">
+<span class="md-ellipsis">
+      
+        Database Schema
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#metrics-collection-flow-diagram">
+<span class="md-ellipsis">
+      
+        Metrics Collection Flow Diagram
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-analytics-and-csv-export">
+<span class="md-ellipsis">
+      
+        3. Analytics and CSV Export
+      
+    </span>
+</a>
+<nav aria-label="3. Analytics and CSV Export" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#analytics-endpoints">
+<span class="md-ellipsis">
+      
+        Analytics Endpoints
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#csv-export-endpoint">
+<span class="md-ellipsis">
+      
+        CSV Export Endpoint
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#key-analytics-queries-for-operators">
+<span class="md-ellipsis">
+      
+        Key Analytics Queries for Operators
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#analytics-flow-diagram">
+<span class="md-ellipsis">
+      
+        Analytics Flow Diagram
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-run-artifacts-and-debugging-failed-runs">
+<span class="md-ellipsis">
+      
+        4. Run Artifacts and Debugging Failed Runs
+      
+    </span>
+</a>
+<nav aria-label="4. Run Artifacts and Debugging Failed Runs" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#artifacts-directory-structure">
+<span class="md-ellipsis">
+      
+        Artifacts Directory Structure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#run-metadata-runjson">
+<span class="md-ellipsis">
+      
+        Run Metadata (run.json)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#debugging-failed-runs">
+<span class="md-ellipsis">
+      
+        Debugging Failed Runs
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#artifacts-flow-diagram">
+<span class="md-ellipsis">
+      
+        Artifacts Flow Diagram
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5-redis-cache-run-status-and-rate-limiting">
+<span class="md-ellipsis">
+      
+        5. Redis Cache: Run Status and Rate Limiting
+      
+    </span>
+</a>
+<nav aria-label="5. Redis Cache: Run Status and Rate Limiting" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#run-status-caching">
+<span class="md-ellipsis">
+      
+        Run Status Caching
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#monitoring-cache-hit-rate">
+<span class="md-ellipsis">
+      
+        Monitoring Cache Hit Rate
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#rate-limiting">
+<span class="md-ellipsis">
+      
+        Rate Limiting
+      
+    </span>
+</a>
+<nav aria-label="Rate Limiting" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#layer-1-global-ip-based-fastify-plugin">
+<span class="md-ellipsis">
+      
+        Layer 1: Global IP-Based (Fastify Plugin)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#layer-2-per-repository-rate-limiting">
+<span class="md-ellipsis">
+      
+        Layer 2: Per-Repository Rate Limiting
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#rate-limiting-flow-diagram">
+<span class="md-ellipsis">
+      
+        Rate Limiting Flow Diagram
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#monitoring-rate-limits">
+<span class="md-ellipsis">
+      
+        Monitoring Rate Limits
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6-structured-logging">
+<span class="md-ellipsis">
+      
+        6. Structured Logging
+      
+    </span>
+</a>
+<nav aria-label="6. Structured Logging" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#request-log-toggles">
+<span class="md-ellipsis">
+      
+        Request Log Toggles
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#fastify-logger-configuration">
+<span class="md-ellipsis">
+      
+        Fastify Logger Configuration
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#log-levels-and-usage">
+<span class="md-ellipsis">
+      
+        Log Levels and Usage
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#tag-prefixed-console-logging-patterns">
+<span class="md-ellipsis">
+      
+        Tag-Prefixed Console Logging Patterns
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#structured-log-context">
+<span class="md-ellipsis">
+      
+        Structured Log Context
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#error-logging-with-sentry-integration">
+<span class="md-ellipsis">
+      
+        Error Logging with Sentry Integration
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#logging-flow-diagram">
+<span class="md-ellipsis">
+      
+        Logging Flow Diagram
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#log-analysis-for-operators">
+<span class="md-ellipsis">
+      
+        Log Analysis for Operators
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#7-troubleshooting-guide-for-operators">
+<span class="md-ellipsis">
+      
+        7. Troubleshooting Guide for Operators
+      
+    </span>
+</a>
+<nav aria-label="7. Troubleshooting Guide for Operators" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#symptom-service-errors-in-sentry">
+<span class="md-ellipsis">
+      
+        Symptom: Service Errors in Sentry
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#symptom-high-metrics-but-slow-completion-times">
+<span class="md-ellipsis">
+      
+        Symptom: High Metrics but Slow Completion Times
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#symptom-redis-cache-misses-increasing">
+<span class="md-ellipsis">
+      
+        Symptom: Redis Cache Misses Increasing
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#symptom-rate-limiting-affecting-legitimate-webhooks">
+<span class="md-ellipsis">
+      
+        Symptom: Rate Limiting Affecting Legitimate Webhooks
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#symptom-failed-runs-not-creating-artifacts">
+<span class="md-ellipsis">
+      
+        Symptom: Failed Runs Not Creating Artifacts
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#quick-troubleshooting-checklist">
+<span class="md-ellipsis">
+      
+        Quick Troubleshooting Checklist
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#appendix-environment-variables-reference">
+<span class="md-ellipsis">
+      
+        Appendix: Environment Variables Reference
+      
+    </span>
+</a>
+<nav aria-label="Appendix: Environment Variables Reference" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#monitoring-configuration">
+<span class="md-ellipsis">
+      
+        Monitoring Configuration
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#database-monitoring-queries">
+<span class="md-ellipsis">
+      
+        Database Monitoring Queries
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../github-app-setup/">
+<span class="md-ellipsis">
+    
+  
+    GitHub App Setup
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../bash-modules/">
+<span class="md-ellipsis">
+    
+  
+    Bash Modules
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../building/">
+<span class="md-ellipsis">
+    
+  
+    Building
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_11" type="checkbox"/>
+<label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Service
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_11_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_11">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Service
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../service/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_12" type="checkbox"/>
+<label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_12_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_12">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Web
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../web/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#quick-start">
+<span class="md-ellipsis">
+      
+        Quick Start
+      
+    </span>
+</a>
+<nav aria-label="Quick Start" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#key-monitoring-tools">
+<span class="md-ellipsis">
+      
+        Key Monitoring Tools
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#environment-variables-for-observability">
+<span class="md-ellipsis">
+      
+        Environment Variables for Observability
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-sentry-integration-error-capture">
+<span class="md-ellipsis">
+      
+        1. Sentry Integration: Error Capture
+      
+    </span>
+</a>
+<nav aria-label="1. Sentry Integration: Error Capture" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#service-layer-error-capture">
+<span class="md-ellipsis">
+      
+        Service Layer Error Capture
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#bash-layer-error-capture">
+<span class="md-ellipsis">
+      
+        Bash Layer Error Capture
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#error-capture-flow-diagram">
+<span class="md-ellipsis">
+      
+        Error Capture Flow Diagram
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#configuring-sentry">
+<span class="md-ellipsis">
+      
+        Configuring Sentry
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#monitoring-sentry-alerts">
+<span class="md-ellipsis">
+      
+        Monitoring Sentry Alerts
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-metrics-collection-and-storage">
+<span class="md-ellipsis">
+      
+        2. Metrics Collection and Storage
+      
+    </span>
+</a>
+<nav aria-label="2. Metrics Collection and Storage" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#bash-level-metrics-libmetricssh">
+<span class="md-ellipsis">
+      
+        Bash-Level Metrics (lib/metrics.sh)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#service-level-metrics-servicesrcusecasesmetrics">
+<span class="md-ellipsis">
+      
+        Service-Level Metrics (service/src/usecases/metrics/)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#database-schema">
+<span class="md-ellipsis">
+      
+        Database Schema
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#metrics-collection-flow-diagram">
+<span class="md-ellipsis">
+      
+        Metrics Collection Flow Diagram
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-analytics-and-csv-export">
+<span class="md-ellipsis">
+      
+        3. Analytics and CSV Export
+      
+    </span>
+</a>
+<nav aria-label="3. Analytics and CSV Export" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#analytics-endpoints">
+<span class="md-ellipsis">
+      
+        Analytics Endpoints
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#csv-export-endpoint">
+<span class="md-ellipsis">
+      
+        CSV Export Endpoint
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#key-analytics-queries-for-operators">
+<span class="md-ellipsis">
+      
+        Key Analytics Queries for Operators
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#analytics-flow-diagram">
+<span class="md-ellipsis">
+      
+        Analytics Flow Diagram
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-run-artifacts-and-debugging-failed-runs">
+<span class="md-ellipsis">
+      
+        4. Run Artifacts and Debugging Failed Runs
+      
+    </span>
+</a>
+<nav aria-label="4. Run Artifacts and Debugging Failed Runs" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#artifacts-directory-structure">
+<span class="md-ellipsis">
+      
+        Artifacts Directory Structure
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#run-metadata-runjson">
+<span class="md-ellipsis">
+      
+        Run Metadata (run.json)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#debugging-failed-runs">
+<span class="md-ellipsis">
+      
+        Debugging Failed Runs
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#artifacts-flow-diagram">
+<span class="md-ellipsis">
+      
+        Artifacts Flow Diagram
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5-redis-cache-run-status-and-rate-limiting">
+<span class="md-ellipsis">
+      
+        5. Redis Cache: Run Status and Rate Limiting
+      
+    </span>
+</a>
+<nav aria-label="5. Redis Cache: Run Status and Rate Limiting" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#run-status-caching">
+<span class="md-ellipsis">
+      
+        Run Status Caching
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#monitoring-cache-hit-rate">
+<span class="md-ellipsis">
+      
+        Monitoring Cache Hit Rate
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#rate-limiting">
+<span class="md-ellipsis">
+      
+        Rate Limiting
+      
+    </span>
+</a>
+<nav aria-label="Rate Limiting" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#layer-1-global-ip-based-fastify-plugin">
+<span class="md-ellipsis">
+      
+        Layer 1: Global IP-Based (Fastify Plugin)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#layer-2-per-repository-rate-limiting">
+<span class="md-ellipsis">
+      
+        Layer 2: Per-Repository Rate Limiting
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#rate-limiting-flow-diagram">
+<span class="md-ellipsis">
+      
+        Rate Limiting Flow Diagram
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#monitoring-rate-limits">
+<span class="md-ellipsis">
+      
+        Monitoring Rate Limits
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6-structured-logging">
+<span class="md-ellipsis">
+      
+        6. Structured Logging
+      
+    </span>
+</a>
+<nav aria-label="6. Structured Logging" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#request-log-toggles">
+<span class="md-ellipsis">
+      
+        Request Log Toggles
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#fastify-logger-configuration">
+<span class="md-ellipsis">
+      
+        Fastify Logger Configuration
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#log-levels-and-usage">
+<span class="md-ellipsis">
+      
+        Log Levels and Usage
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#tag-prefixed-console-logging-patterns">
+<span class="md-ellipsis">
+      
+        Tag-Prefixed Console Logging Patterns
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#structured-log-context">
+<span class="md-ellipsis">
+      
+        Structured Log Context
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#error-logging-with-sentry-integration">
+<span class="md-ellipsis">
+      
+        Error Logging with Sentry Integration
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#logging-flow-diagram">
+<span class="md-ellipsis">
+      
+        Logging Flow Diagram
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#log-analysis-for-operators">
+<span class="md-ellipsis">
+      
+        Log Analysis for Operators
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#7-troubleshooting-guide-for-operators">
+<span class="md-ellipsis">
+      
+        7. Troubleshooting Guide for Operators
+      
+    </span>
+</a>
+<nav aria-label="7. Troubleshooting Guide for Operators" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#symptom-service-errors-in-sentry">
+<span class="md-ellipsis">
+      
+        Symptom: Service Errors in Sentry
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#symptom-high-metrics-but-slow-completion-times">
+<span class="md-ellipsis">
+      
+        Symptom: High Metrics but Slow Completion Times
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#symptom-redis-cache-misses-increasing">
+<span class="md-ellipsis">
+      
+        Symptom: Redis Cache Misses Increasing
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#symptom-rate-limiting-affecting-legitimate-webhooks">
+<span class="md-ellipsis">
+      
+        Symptom: Rate Limiting Affecting Legitimate Webhooks
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#symptom-failed-runs-not-creating-artifacts">
+<span class="md-ellipsis">
+      
+        Symptom: Failed Runs Not Creating Artifacts
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#quick-troubleshooting-checklist">
+<span class="md-ellipsis">
+      
+        Quick Troubleshooting Checklist
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#appendix-environment-variables-reference">
+<span class="md-ellipsis">
+      
+        Appendix: Environment Variables Reference
+      
+    </span>
+</a>
+<nav aria-label="Appendix: Environment Variables Reference" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#monitoring-configuration">
+<span class="md-ellipsis">
+      
+        Monitoring Configuration
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#database-monitoring-queries">
+<span class="md-ellipsis">
+      
+        Database Monitoring Queries
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<h1 id="observability-guide">Observability Guide<a class="headerlink" href="#observability-guide" title="Permanent link">¶</a></h1>
+<p>This guide documents the monitoring, debugging, and analytics infrastructure for GitTinkerer. It covers error capture via Sentry, metrics collection and export, run artifact inspection, Redis caching, rate limiting, and structured logging patterns.</p>
+<h2 id="quick-start">Quick Start<a class="headerlink" href="#quick-start" title="Permanent link">¶</a></h2>
+<h3 id="key-monitoring-tools">Key Monitoring Tools<a class="headerlink" href="#key-monitoring-tools" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sentry</strong></td>
+<td>Error tracking and issue aggregation</td>
+<td><a href="https://sentry.io">sentry.io</a></td>
+</tr>
+<tr>
+<td><strong>Redis</strong></td>
+<td>Run status caching, rate limit counters</td>
+<td><code>REDIS_HOST:REDIS_PORT</code></td>
+</tr>
+<tr>
+<td><strong>Metrics DB</strong></td>
+<td>Token usage, timing, completion metrics</td>
+<td>PostgreSQL <code>run_metrics</code> table</td>
+</tr>
+<tr>
+<td><strong>Analytics API</strong></td>
+<td>Metrics aggregation and CSV export</td>
+<td><code>/api/analytics/*</code> endpoints</td>
+</tr>
+<tr>
+<td><strong>Artifacts</strong></td>
+<td>Run logs, diffs, PR comments</td>
+<td><code>artifacts/&lt;TIMESTAMP&gt;/</code></td>
+</tr>
+<tr>
+<td><strong>Logs</strong></td>
+<td>Structured request/error logs</td>
+<td>Fastify logger (Pino)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="environment-variables-for-observability">Environment Variables for Observability<a class="headerlink" href="#environment-variables-for-observability" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="c1"># Sentry error tracking</span>
+<a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="nv">SENTRY_DSN</span><span class="o">=</span>https://<span class="o">[</span>key<span class="o">]</span>@sentry.io/<span class="o">[</span>projectId<span class="o">]</span>
+<a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="nv">SENTRY_ENVIRONMENT</span><span class="o">=</span>production
+<a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="nv">SENTRY_TRACES_SAMPLE_RATE</span><span class="o">=</span><span class="m">0</span>.1<span class="w">  </span><span class="c1"># Percentage of transactions to trace</span>
+<a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a>
+<a href="#__codelineno-0-6" id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="c1"># Redis cache and rate limiting</span>
+<a href="#__codelineno-0-7" id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="nv">REDIS_HOST</span><span class="o">=</span>localhost
+<a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a><span class="nv">REDIS_PORT</span><span class="o">=</span><span class="m">6379</span>
+<a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a>
+<a href="#__codelineno-0-10" id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="c1"># Metrics collection</span>
+<a href="#__codelineno-0-11" id="__codelineno-0-11" name="__codelineno-0-11"></a><span class="nv">METRICS_API_URL</span><span class="o">=</span>http://localhost:3000/api/metrics/record
+<a href="#__codelineno-0-12" id="__codelineno-0-12" name="__codelineno-0-12"></a><span class="nv">METRICS_API_TOKEN</span><span class="o">=</span>bearer-token-here
+<a href="#__codelineno-0-13" id="__codelineno-0-13" name="__codelineno-0-13"></a>
+<a href="#__codelineno-0-14" id="__codelineno-0-14" name="__codelineno-0-14"></a><span class="c1"># Rate limiting</span>
+<a href="#__codelineno-0-15" id="__codelineno-0-15" name="__codelineno-0-15"></a><span class="nv">RATE_LIMIT_MAX</span><span class="o">=</span><span class="m">5</span><span class="w">        </span><span class="c1"># Max requests per window</span>
+<a href="#__codelineno-0-16" id="__codelineno-0-16" name="__codelineno-0-16"></a><span class="nv">RATE_LIMIT_WINDOW</span><span class="o">=</span><span class="m">60</span><span class="w">    </span><span class="c1"># Window duration in seconds</span>
+<a href="#__codelineno-0-17" id="__codelineno-0-17" name="__codelineno-0-17"></a>
+<a href="#__codelineno-0-18" id="__codelineno-0-18" name="__codelineno-0-18"></a><span class="c1"># Logging</span>
+<a href="#__codelineno-0-19" id="__codelineno-0-19" name="__codelineno-0-19"></a><span class="nv">NODE_ENV</span><span class="o">=</span>production<span class="w">     </span><span class="c1"># Controls log level (info) vs development (debug)</span>
+</code></pre></div>
+<hr/>
+<h2 id="1-sentry-integration-error-capture">1. Sentry Integration: Error Capture<a class="headerlink" href="#1-sentry-integration-error-capture" title="Permanent link">¶</a></h2>
+<p>GitTinkerer captures errors at multiple layers: TypeScript service, bash scripts, and webhook handling.</p>
+<h3 id="service-layer-error-capture">Service Layer Error Capture<a class="headerlink" href="#service-layer-error-capture" title="Permanent link">¶</a></h3>
+<p><strong>Location:</strong> <code>service/src/infra/sentry/</code></p>
+<p>The <code>SentryService</code> class initializes and manages Sentry integration:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="c1">// Initialization on service startup</span>
+<a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="kd">const</span><span class="w"> </span><span class="nx">sentry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">SentryService</span><span class="p">(</span><span class="nx">env</span><span class="p">.</span><span class="nx">SENTRY_DSN</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="w">  </span><span class="nx">environment</span><span class="o">:</span><span class="w"> </span><span class="kt">env.SENTRY_ENVIRONMENT</span><span class="p">,</span>
+<a href="#__codelineno-1-4" id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="w">  </span><span class="nx">tracesSampleRate</span><span class="o">:</span><span class="w"> </span><span class="kt">env.SENTRY_TRACES_SAMPLE_RATE</span>
+<a href="#__codelineno-1-5" id="__codelineno-1-5" name="__codelineno-1-5"></a><span class="p">});</span>
+<a href="#__codelineno-1-6" id="__codelineno-1-6" name="__codelineno-1-6"></a>
+<a href="#__codelineno-1-7" id="__codelineno-1-7" name="__codelineno-1-7"></a><span class="c1">// Global error hook captures unhandled exceptions</span>
+<a href="#__codelineno-1-8" id="__codelineno-1-8" name="__codelineno-1-8"></a><span class="nx">app</span><span class="p">.</span><span class="nx">setErrorHandler</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">,</span><span class="w"> </span><span class="nx">request</span><span class="p">,</span><span class="w"> </span><span class="nx">reply</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-1-9" id="__codelineno-1-9" name="__codelineno-1-9"></a><span class="w">  </span><span class="nx">sentry</span><span class="p">.</span><span class="nx">captureException</span><span class="p">(</span><span class="nx">error</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-1-10" id="__codelineno-1-10" name="__codelineno-1-10"></a><span class="w">    </span><span class="nx">requestId</span><span class="o">:</span><span class="w"> </span><span class="kt">request.id</span><span class="p">,</span>
+<a href="#__codelineno-1-11" id="__codelineno-1-11" name="__codelineno-1-11"></a><span class="w">    </span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="kt">request.url</span>
+<a href="#__codelineno-1-12" id="__codelineno-1-12" name="__codelineno-1-12"></a><span class="w">  </span><span class="p">});</span>
+<a href="#__codelineno-1-13" id="__codelineno-1-13" name="__codelineno-1-13"></a><span class="p">});</span>
+<a href="#__codelineno-1-14" id="__codelineno-1-14" name="__codelineno-1-14"></a>
+<a href="#__codelineno-1-15" id="__codelineno-1-15" name="__codelineno-1-15"></a><span class="c1">// Request context tracking</span>
+<a href="#__codelineno-1-16" id="__codelineno-1-16" name="__codelineno-1-16"></a><span class="nx">sentry</span><span class="p">.</span><span class="nx">withContext</span><span class="p">({</span>
+<a href="#__codelineno-1-17" id="__codelineno-1-17" name="__codelineno-1-17"></a><span class="w">  </span><span class="nx">userId</span><span class="o">:</span><span class="w"> </span><span class="kt">conversationId</span><span class="p">,</span>
+<a href="#__codelineno-1-18" id="__codelineno-1-18" name="__codelineno-1-18"></a><span class="w">  </span><span class="nx">metadata</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">repo</span><span class="p">,</span><span class="w"> </span><span class="nx">pr_number</span><span class="w"> </span><span class="p">}</span>
+<a href="#__codelineno-1-19" id="__codelineno-1-19" name="__codelineno-1-19"></a><span class="p">});</span>
+</code></pre></div>
+<p><strong>Key Methods:</strong></p>
+<ul>
+<li><code>captureException(error, context)</code> — Send exception with metadata (requestId, path)</li>
+<li><code>captureMessage(msg, level, context)</code> — Log info/warning/error with context</li>
+<li><code>recordBreadcrumb(action, data)</code> — Record event for post-hoc debugging</li>
+<li><code>setUser(userId)</code> — Associate subsequent errors with user</li>
+<li><code>withContext(data)</code> — Add arbitrary key-value context to error reports</li>
+</ul>
+<h3 id="bash-layer-error-capture">Bash Layer Error Capture<a class="headerlink" href="#bash-layer-error-capture" title="Permanent link">¶</a></h3>
+<p><strong>Location:</strong> <code>lib/sentry.sh</code></p>
+<p>Bash scripts send errors directly to Sentry API:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="nb">source</span><span class="w"> </span>lib/sentry.sh
+<a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a>
+<a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a>sentry_capture_message<span class="w"> </span><span class="s2">"Deploy failed"</span><span class="w"> </span><span class="s2">"error"</span><span class="w"> </span><span class="s2">"production"</span>
+</code></pre></div>
+<p><strong>Payload Structure:</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="p">{</span>
+<a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a><span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Deploy failed"</span><span class="p">,</span>
+<a href="#__codelineno-3-3" id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="w">  </span><span class="nt">"level"</span><span class="p">:</span><span class="w"> </span><span class="s2">"error"</span><span class="p">,</span>
+<a href="#__codelineno-3-4" id="__codelineno-3-4" name="__codelineno-3-4"></a><span class="w">  </span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="mi">1672743986</span><span class="p">,</span>
+<a href="#__codelineno-3-5" id="__codelineno-3-5" name="__codelineno-3-5"></a><span class="w">  </span><span class="nt">"tags"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-3-6" id="__codelineno-3-6" name="__codelineno-3-6"></a><span class="w">    </span><span class="nt">"stage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"production"</span><span class="p">,</span>
+<a href="#__codelineno-3-7" id="__codelineno-3-7" name="__codelineno-3-7"></a><span class="w">    </span><span class="nt">"run_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;PAYLOAD_RUN_ID&gt;"</span><span class="p">,</span>
+<a href="#__codelineno-3-8" id="__codelineno-3-8" name="__codelineno-3-8"></a><span class="w">    </span><span class="nt">"repo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"owner/repo"</span><span class="p">,</span>
+<a href="#__codelineno-3-9" id="__codelineno-3-9" name="__codelineno-3-9"></a><span class="w">    </span><span class="nt">"pr_number"</span><span class="p">:</span><span class="w"> </span><span class="s2">"123"</span><span class="p">,</span>
+<a href="#__codelineno-3-10" id="__codelineno-3-10" name="__codelineno-3-10"></a><span class="w">    </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"workflow|webhook"</span>
+<a href="#__codelineno-3-11" id="__codelineno-3-11" name="__codelineno-3-11"></a><span class="w">  </span><span class="p">},</span>
+<a href="#__codelineno-3-12" id="__codelineno-3-12" name="__codelineno-3-12"></a><span class="w">  </span><span class="nt">"user"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-3-13" id="__codelineno-3-13" name="__codelineno-3-13"></a><span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;PAYLOAD_WEB_CONVERSATION_ID&gt;"</span><span class="p">,</span>
+<a href="#__codelineno-3-14" id="__codelineno-3-14" name="__codelineno-3-14"></a><span class="w">    </span><span class="nt">"username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;USER&gt;"</span>
+<a href="#__codelineno-3-15" id="__codelineno-3-15" name="__codelineno-3-15"></a><span class="w">  </span><span class="p">},</span>
+<a href="#__codelineno-3-16" id="__codelineno-3-16" name="__codelineno-3-16"></a><span class="w">  </span><span class="nt">"extra"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-3-17" id="__codelineno-3-17" name="__codelineno-3-17"></a><span class="w">    </span><span class="nt">"payload_source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"github"</span><span class="p">,</span>
+<a href="#__codelineno-3-18" id="__codelineno-3-18" name="__codelineno-3-18"></a><span class="w">    </span><span class="nt">"stage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"production"</span>
+<a href="#__codelineno-3-19" id="__codelineno-3-19" name="__codelineno-3-19"></a><span class="w">  </span><span class="p">}</span>
+<a href="#__codelineno-3-20" id="__codelineno-3-20" name="__codelineno-3-20"></a><span class="p">}</span>
+</code></pre></div>
+<p><strong>Authentication Header:</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>X-Sentry-Auth: Sentry sentry_key=&lt;key&gt;, sentry_version=7, sentry_timestamp=&lt;ts&gt;, sentry_client=gittinkerer-cli/1.0
+</code></pre></div>
+<h3 id="error-capture-flow-diagram">Error Capture Flow Diagram<a class="headerlink" href="#error-capture-flow-diagram" title="Permanent link">¶</a></h3>
+<pre class="mermaid"><code>graph TD
+    A["Service Request"] --&gt; B{"Error Occurs?"}
+    B --&gt;|Yes| C["Global Error Hook&lt;br/&gt;captureException"]
+    C --&gt; D["Add Request Context&lt;br/&gt;requestId, path, userId"]
+    D --&gt; E["SentryService.captureException"]
+    E --&gt; F["Sentry API&lt;br/&gt;POST /api/&amp;lt;project_id&amp;gt;/store"]
+    F --&gt; G["Sentry Dashboard&lt;br/&gt;Error Aggregation"]
+
+    H["Bash Script"] --&gt; I{"Error/Exit?"}
+    I --&gt;|Yes| J["sentry_capture_message"]
+    J --&gt; K["Build API Endpoint&lt;br/&gt;from DSN"]
+    K --&gt; L["HTTP POST&lt;br/&gt;with Auth Header"]
+    L --&gt; F
+
+    M["Webhook Handler&lt;br/&gt;GitHub Event"]
+    M --&gt; N{"Validation Fails?"}
+    N --&gt;|Yes| O["captureException&lt;br/&gt;with webhookId"]
+    O --&gt; E
+
+    style G fill:#4CAF50
+    style F fill:#2196F3
+    style A fill:#FFC107
+    style H fill:#FFC107
+    style M fill:#FFC107</code></pre>
+<h3 id="configuring-sentry">Configuring Sentry<a class="headerlink" href="#configuring-sentry" title="Permanent link">¶</a></h3>
+<p><strong>File:</strong> <code>service/src/config/env.ts</code></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="nx">SENTRY_DSN</span><span class="o">:</span><span class="w"> </span><span class="kt">z.string</span><span class="p">().</span><span class="nx">url</span><span class="p">().</span><span class="nx">optional</span><span class="p">(),</span><span class="w">           </span><span class="c1">// Project DSN</span>
+<a href="#__codelineno-5-2" id="__codelineno-5-2" name="__codelineno-5-2"></a><span class="nx">SENTRY_ENVIRONMENT</span><span class="o">:</span><span class="w"> </span><span class="kt">z.enum</span><span class="p">([</span><span class="s1">'development'</span><span class="p">,</span><span class="w"> </span><span class="s1">'production'</span><span class="p">]).</span><span class="k">default</span><span class="p">(</span><span class="s1">'production'</span><span class="p">),</span>
+<a href="#__codelineno-5-3" id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="nx">SENTRY_TRACES_SAMPLE_RATE</span><span class="o">:</span><span class="w"> </span><span class="kt">z.number</span><span class="p">().</span><span class="nx">min</span><span class="p">(</span><span class="mf">0</span><span class="p">).</span><span class="nx">max</span><span class="p">(</span><span class="mf">1</span><span class="p">).</span><span class="k">default</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>To Disable Sentry</strong> (e.g., local development):
+- Leave <code>SENTRY_DSN</code> unset
+- Service will no-op all Sentry calls but log <code>console.error</code></p>
+<h3 id="monitoring-sentry-alerts">Monitoring Sentry Alerts<a class="headerlink" href="#monitoring-sentry-alerts" title="Permanent link">¶</a></h3>
+<p><strong>Key Metrics to Watch:</strong></p>
+<ul>
+<li><strong>Error Rate:</strong> Spikes &gt; 10% above baseline</li>
+<li><strong>New Issues:</strong> Projects monitor "Regressed" status</li>
+<li><strong>Affected Users:</strong> If <code>userId</code> context is set, track which users see errors</li>
+<li><strong>Error Distribution:</strong> By <code>stage</code> tag (production, staging) and <code>repo</code> tag</li>
+</ul>
+<p><strong>Set Alerts For:</strong></p>
+<ol>
+<li><strong>High Error Volume:</strong> 50+ errors in 5 minutes</li>
+<li><strong>Critical Path Failures:</strong> Issues in <code>handleIssueComment</code>, <code>handlePullRequest</code> usecases</li>
+<li><strong>Infrastructure Errors:</strong> Redis connection failures, database timeouts</li>
+<li><strong>Rate Limit Breaches:</strong> Accumulation of 429 responses in webhook handler</li>
+</ol>
+<hr/>
+<h2 id="2-metrics-collection-and-storage">2. Metrics Collection and Storage<a class="headerlink" href="#2-metrics-collection-and-storage" title="Permanent link">¶</a></h2>
+<p>GitTinkerer collects performance metrics at both bash and service layers, storing them in PostgreSQL for analysis.</p>
+<h3 id="bash-level-metrics-libmetricssh">Bash-Level Metrics (<code>lib/metrics.sh</code>)<a class="headerlink" href="#bash-level-metrics-libmetricssh" title="Permanent link">¶</a></h3>
+<p><strong>Token Approximation:</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="c1"># Estimates tokens from text</span>
+<a href="#__codelineno-6-2" id="__codelineno-6-2" name="__codelineno-6-2"></a>approximate_token_count<span class="w"> </span><span class="s2">"Long text here"</span>
+<a href="#__codelineno-6-3" id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="c1"># Formula: max(word_count, ceil(char_count / 4))</span>
+</code></pre></div>
+<p><strong>Diff Metrics:</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-7-1" id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="c1"># Counts additions and removals from unified diff</span>
+<a href="#__codelineno-7-2" id="__codelineno-7-2" name="__codelineno-7-2"></a>calculate_diff_loc
+<a href="#__codelineno-7-3" id="__codelineno-7-3" name="__codelineno-7-3"></a><span class="c1"># Additions: lines matching ^(\+[^+]|\ No newline at end of file)</span>
+<a href="#__codelineno-7-4" id="__codelineno-7-4" name="__codelineno-7-4"></a><span class="c1"># Removals: lines matching ^-[^-]</span>
+<a href="#__codelineno-7-5" id="__codelineno-7-5" name="__codelineno-7-5"></a><span class="c1"># Returns: total_loc (additions + removals)</span>
+</code></pre></div>
+<p><strong>Metrics Queue:</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-8-1" id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="c1"># Queue metrics in memory during run</span>
+<a href="#__codelineno-8-2" id="__codelineno-8-2" name="__codelineno-8-2"></a>record_metric<span class="w"> </span><span class="s2">"tokens_used"</span><span class="w"> </span><span class="m">1250</span>
+<a href="#__codelineno-8-3" id="__codelineno-8-3" name="__codelineno-8-3"></a>record_metric<span class="w"> </span><span class="s2">"files_changed"</span><span class="w"> </span><span class="m">3</span>
+<a href="#__codelineno-8-4" id="__codelineno-8-4" name="__codelineno-8-4"></a>record_metric<span class="w"> </span><span class="s2">"duration_ms"</span><span class="w"> </span><span class="m">5432</span>
+<a href="#__codelineno-8-5" id="__codelineno-8-5" name="__codelineno-8-5"></a>
+<a href="#__codelineno-8-6" id="__codelineno-8-6" name="__codelineno-8-6"></a><span class="c1"># Flush all queued metrics to API after run completes</span>
+<a href="#__codelineno-8-7" id="__codelineno-8-7" name="__codelineno-8-7"></a>flush_metrics
+<a href="#__codelineno-8-8" id="__codelineno-8-8" name="__codelineno-8-8"></a><span class="c1"># POST to $METRICS_API_URL with Bearer token</span>
+</code></pre></div>
+<h3 id="service-level-metrics-servicesrcusecasesmetrics">Service-Level Metrics (<code>service/src/usecases/metrics/</code>)<a class="headerlink" href="#service-level-metrics-servicesrcusecasesmetrics" title="Permanent link">¶</a></h3>
+<p><strong>Supported Metric Names:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Unit</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>duration_ms</code></td>
+<td>milliseconds</td>
+<td>Total execution time</td>
+</tr>
+<tr>
+<td><code>exit_code</code></td>
+<td>integer</td>
+<td>Process exit code (0 = success)</td>
+</tr>
+<tr>
+<td><code>tokens_used</code></td>
+<td>count</td>
+<td>LLM tokens consumed by completion</td>
+</tr>
+<tr>
+<td><code>files_changed</code></td>
+<td>count</td>
+<td>Number of files modified in diff</td>
+</tr>
+<tr>
+<td><code>cost_usd</code></td>
+<td>USD</td>
+<td>Computed cost (<code>tokens_used × 0.002 / 1000</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recording Metrics:</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-9-1" id="__codelineno-9-1" name="__codelineno-9-1"></a><span class="c1">// In usecases that need to track performance</span>
+<a href="#__codelineno-9-2" id="__codelineno-9-2" name="__codelineno-9-2"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">MetricsService</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'../../services/metrics'</span><span class="p">;</span>
+<a href="#__codelineno-9-3" id="__codelineno-9-3" name="__codelineno-9-3"></a>
+<a href="#__codelineno-9-4" id="__codelineno-9-4" name="__codelineno-9-4"></a><span class="kd">const</span><span class="w"> </span><span class="nx">metrics</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">MetricsService</span><span class="p">(</span><span class="nx">pool</span><span class="p">);</span><span class="w"> </span><span class="c1">// PostgreSQL pool</span>
+<a href="#__codelineno-9-5" id="__codelineno-9-5" name="__codelineno-9-5"></a>
+<a href="#__codelineno-9-6" id="__codelineno-9-6" name="__codelineno-9-6"></a><span class="k">await</span><span class="w"> </span><span class="nx">metrics</span><span class="p">.</span><span class="nx">recordMetric</span><span class="p">(</span><span class="nx">runId</span><span class="p">,</span><span class="w"> </span><span class="s1">'duration_ms'</span><span class="p">,</span><span class="w"> </span><span class="mf">5432</span><span class="p">);</span>
+<a href="#__codelineno-9-7" id="__codelineno-9-7" name="__codelineno-9-7"></a><span class="k">await</span><span class="w"> </span><span class="nx">metrics</span><span class="p">.</span><span class="nx">recordMetric</span><span class="p">(</span><span class="nx">runId</span><span class="p">,</span><span class="w"> </span><span class="s1">'tokens_used'</span><span class="p">,</span><span class="w"> </span><span class="mf">1250</span><span class="p">);</span>
+<a href="#__codelineno-9-8" id="__codelineno-9-8" name="__codelineno-9-8"></a><span class="k">await</span><span class="w"> </span><span class="nx">metrics</span><span class="p">.</span><span class="nx">recordMetric</span><span class="p">(</span><span class="nx">runId</span><span class="p">,</span><span class="w"> </span><span class="s1">'cost_usd'</span><span class="p">,</span><span class="w"> </span><span class="mf">2.50</span><span class="p">);</span>
+</code></pre></div>
+<h3 id="database-schema">Database Schema<a class="headerlink" href="#database-schema" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-10-1" id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="c1">-- Metrics storage</span>
+<a href="#__codelineno-10-2" id="__codelineno-10-2" name="__codelineno-10-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">run_metrics</span><span class="w"> </span><span class="p">(</span>
+<a href="#__codelineno-10-3" id="__codelineno-10-3" name="__codelineno-10-3"></a><span class="w">  </span><span class="n">id</span><span class="w"> </span><span class="n">BIGSERIAL</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<a href="#__codelineno-10-4" id="__codelineno-10-4" name="__codelineno-10-4"></a><span class="w">  </span><span class="n">run_id</span><span class="w"> </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">runs</span><span class="p">(</span><span class="n">run_id</span><span class="p">)</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">DELETE</span><span class="w"> </span><span class="k">CASCADE</span><span class="p">,</span>
+<a href="#__codelineno-10-5" id="__codelineno-10-5" name="__codelineno-10-5"></a><span class="w">  </span><span class="n">metric_name</span><span class="w"> </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<a href="#__codelineno-10-6" id="__codelineno-10-6" name="__codelineno-10-6"></a><span class="w">  </span><span class="n">metric_value</span><span class="w"> </span><span class="nb">NUMERIC</span><span class="p">,</span>
+<a href="#__codelineno-10-7" id="__codelineno-10-7" name="__codelineno-10-7"></a><span class="w">  </span><span class="n">recorded_at</span><span class="w"> </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">now</span><span class="p">()</span>
+<a href="#__codelineno-10-8" id="__codelineno-10-8" name="__codelineno-10-8"></a><span class="p">);</span>
+<a href="#__codelineno-10-9" id="__codelineno-10-9" name="__codelineno-10-9"></a>
+<a href="#__codelineno-10-10" id="__codelineno-10-10" name="__codelineno-10-10"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">run_metrics_run_idx</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">run_metrics</span><span class="w"> </span><span class="p">(</span><span class="n">run_id</span><span class="p">);</span>
+<a href="#__codelineno-10-11" id="__codelineno-10-11" name="__codelineno-10-11"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">run_metrics_name_idx</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">run_metrics</span><span class="w"> </span><span class="p">(</span><span class="n">metric_name</span><span class="p">);</span>
+<a href="#__codelineno-10-12" id="__codelineno-10-12" name="__codelineno-10-12"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">run_metrics_recorded_at_idx</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">run_metrics</span><span class="w"> </span><span class="p">(</span><span class="n">recorded_at</span><span class="w"> </span><span class="k">DESC</span><span class="p">);</span>
+</code></pre></div>
+<h3 id="metrics-collection-flow-diagram">Metrics Collection Flow Diagram<a class="headerlink" href="#metrics-collection-flow-diagram" title="Permanent link">¶</a></h3>
+<pre class="mermaid"><code>graph LR
+    A["Bash Script&lt;br/&gt;bin/gittinkerer"] --&gt; B["record_metric&lt;br/&gt;Queue in Memory"]
+    B --&gt; C["Calculate Metrics&lt;br/&gt;tokens, diff LOC, duration"]
+    C --&gt; D["Run Completes"]
+    D --&gt; E["flush_metrics&lt;br/&gt;POST to API"]
+    E --&gt; F["Service Handler&lt;br/&gt;/api/metrics/record"]
+
+    G["Service Usecase"] --&gt; H["MetricsService.recordMetric"]
+    H --&gt; I["INSERT run_metrics&lt;br/&gt;PostgreSQL"]
+
+    F --&gt; I
+
+    J["Database"] --&gt; K["run_metrics Table"]
+    I --&gt; K
+
+    style I fill:#4CAF50
+    style K fill:#2196F3
+    style E fill:#FF9800
+    style F fill:#FF9800</code></pre>
+<hr/>
+<h2 id="3-analytics-and-csv-export">3. Analytics and CSV Export<a class="headerlink" href="#3-analytics-and-csv-export" title="Permanent link">¶</a></h2>
+<p>The analytics API provides aggregation and export of metrics for operational analysis.</p>
+<h3 id="analytics-endpoints">Analytics Endpoints<a class="headerlink" href="#analytics-endpoints" title="Permanent link">¶</a></h3>
+<p><strong>Endpoint:</strong> <code>GET /api/analytics/metrics</code></p>
+<p>Aggregate metrics across runs:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-11-1" id="__codelineno-11-1" name="__codelineno-11-1"></a>GET /api/analytics/metrics?metricName=duration_ms&amp;aggregation=avg&amp;from=2026-01-01&amp;to=2026-01-07
+</code></pre></div>
+<p><strong>Response:</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-12-1" id="__codelineno-12-1" name="__codelineno-12-1"></a><span class="p">{</span>
+<a href="#__codelineno-12-2" id="__codelineno-12-2" name="__codelineno-12-2"></a><span class="w">  </span><span class="nt">"metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"duration_ms"</span><span class="p">,</span>
+<a href="#__codelineno-12-3" id="__codelineno-12-3" name="__codelineno-12-3"></a><span class="w">  </span><span class="nt">"aggregation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"avg"</span><span class="p">,</span>
+<a href="#__codelineno-12-4" id="__codelineno-12-4" name="__codelineno-12-4"></a><span class="w">  </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">4852.5</span><span class="p">,</span>
+<a href="#__codelineno-12-5" id="__codelineno-12-5" name="__codelineno-12-5"></a><span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">24</span><span class="p">,</span>
+<a href="#__codelineno-12-6" id="__codelineno-12-6" name="__codelineno-12-6"></a><span class="w">  </span><span class="nt">"min"</span><span class="p">:</span><span class="w"> </span><span class="mi">1200</span><span class="p">,</span>
+<a href="#__codelineno-12-7" id="__codelineno-12-7" name="__codelineno-12-7"></a><span class="w">  </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="mi">8950</span>
+<a href="#__codelineno-12-8" id="__codelineno-12-8" name="__codelineno-12-8"></a><span class="p">}</span>
+</code></pre></div>
+<p><strong>Supported Aggregations:</strong> <code>sum</code>, <code>avg</code>, <code>min</code>, <code>max</code>, <code>count</code>, <code>stddev</code></p>
+<h3 id="csv-export-endpoint">CSV Export Endpoint<a class="headerlink" href="#csv-export-endpoint" title="Permanent link">¶</a></h3>
+<p><strong>Endpoint:</strong> <code>GET /api/analytics/export</code></p>
+<p>Export raw metrics in CSV format:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-13-1" id="__codelineno-13-1" name="__codelineno-13-1"></a>GET /api/analytics/export?metricName=duration_ms&amp;format=csv&amp;limit=1000
+</code></pre></div>
+<p><strong>CSV Output:</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-14-1" id="__codelineno-14-1" name="__codelineno-14-1"></a>id,run_id,metric_name,metric_value,recorded_at
+<a href="#__codelineno-14-2" id="__codelineno-14-2" name="__codelineno-14-2"></a>1,550e8400-e29b-41d4-a716-446655440000,duration_ms,5432,2026-01-07T14:32:15.000Z
+<a href="#__codelineno-14-3" id="__codelineno-14-3" name="__codelineno-14-3"></a>2,550e8400-e29b-41d4-a716-446655440001,duration_ms,4120,2026-01-07T14:35:22.000Z
+<a href="#__codelineno-14-4" id="__codelineno-14-4" name="__codelineno-14-4"></a>3,550e8400-e29b-41d4-a716-446655440002,tokens_used,1250,2026-01-07T14:38:10.000Z
+</code></pre></div>
+<h3 id="key-analytics-queries-for-operators">Key Analytics Queries for Operators<a class="headerlink" href="#key-analytics-queries-for-operators" title="Permanent link">¶</a></h3>
+<p><strong>Monitor Average Completion Time:</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-15-1" id="__codelineno-15-1" name="__codelineno-15-1"></a>GET /api/analytics/metrics?metricName=duration_ms&amp;aggregation=avg
+</code></pre></div>
+<p><strong>Track Token Usage Trends:</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-16-1" id="__codelineno-16-1" name="__codelineno-16-1"></a>GET /api/analytics/metrics?metricName=tokens_used&amp;aggregation=sum&amp;from=&lt;yesterday&gt;&amp;to=&lt;today&gt;
+</code></pre></div>
+<p><strong>Export Last 1000 Runs for Cost Analysis:</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-17-1" id="__codelineno-17-1" name="__codelineno-17-1"></a>GET /api/analytics/export?metricName=cost_usd&amp;format=csv&amp;limit=1000
+</code></pre></div>
+<p><strong>Identify Slow Runs:</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-18-1" id="__codelineno-18-1" name="__codelineno-18-1"></a>GET /api/analytics/export?metricName=duration_ms&amp;format=csv&amp;limit=100
+<a href="#__codelineno-18-2" id="__codelineno-18-2" name="__codelineno-18-2"></a>// Then filter locally for duration_ms &gt; 10000
+</code></pre></div>
+<h3 id="analytics-flow-diagram">Analytics Flow Diagram<a class="headerlink" href="#analytics-flow-diagram" title="Permanent link">¶</a></h3>
+<pre class="mermaid"><code>graph TD
+    A["Metrics Recorded&lt;br/&gt;run_metrics Table"] --&gt; B["Operator Query&lt;br/&gt;GET /api/analytics/*"]
+    B --&gt; C{"Export or&lt;br/&gt;Aggregate?"}
+
+    C --&gt;|Export CSV| D["SELECT run_id, metric_name,&lt;br/&gt;metric_value, recorded_at"]
+    D --&gt; E["Format as CSV&lt;br/&gt;Send with Content-Type: text/csv"]
+    E --&gt; F["Operator&lt;br/&gt;Import to Analysis Tool"]
+
+    C --&gt;|Aggregate| G["SELECT metric_name,&lt;br/&gt;Aggregation Function"]
+    G --&gt; H["Calculate:&lt;br/&gt;sum, avg, min, max, count"]
+    H --&gt; I["Return JSON&lt;br/&gt;with Statistics"]
+    I --&gt; F
+
+    F --&gt; J["Analysis&lt;br/&gt;Dashboard, Alerts"]
+
+    style A fill:#2196F3
+    style J fill:#4CAF50
+    style E fill:#FF9800
+    style I fill:#FF9800</code></pre>
+<hr/>
+<h2 id="4-run-artifacts-and-debugging-failed-runs">4. Run Artifacts and Debugging Failed Runs<a class="headerlink" href="#4-run-artifacts-and-debugging-failed-runs" title="Permanent link">¶</a></h2>
+<p>Each run produces timestamped artifacts containing logs, diffs, and metadata for post-mortem analysis.</p>
+<h3 id="artifacts-directory-structure">Artifacts Directory Structure<a class="headerlink" href="#artifacts-directory-structure" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-19-1" id="__codelineno-19-1" name="__codelineno-19-1"></a>artifacts/
+<a href="#__codelineno-19-2" id="__codelineno-19-2" name="__codelineno-19-2"></a>├── 20260103T142626Z/                # Timestamp: YYYYMMDDTHHMMSSZ
+<a href="#__codelineno-19-3" id="__codelineno-19-3" name="__codelineno-19-3"></a>│   ├── payload.json                 # Original GitHub webhook payload
+<a href="#__codelineno-19-4" id="__codelineno-19-4" name="__codelineno-19-4"></a>│   ├── run.json                     # Run metadata and status
+<a href="#__codelineno-19-5" id="__codelineno-19-5" name="__codelineno-19-5"></a>│   └── agent-run/
+<a href="#__codelineno-19-6" id="__codelineno-19-6" name="__codelineno-19-6"></a>│       ├── prompt.txt               # Full prompt sent to LLM
+<a href="#__codelineno-19-7" id="__codelineno-19-7" name="__codelineno-19-7"></a>│       ├── diff.patch               # Unified diff of proposed changes
+<a href="#__codelineno-19-8" id="__codelineno-19-8" name="__codelineno-19-8"></a>│       ├── files_changed.json       # Array of modified files
+<a href="#__codelineno-19-9" id="__codelineno-19-9" name="__codelineno-19-9"></a>│       ├── pr_comment.txt           # Comment posted to PR
+<a href="#__codelineno-19-10" id="__codelineno-19-10" name="__codelineno-19-10"></a>│       ├── summary.md               # Human-readable summary
+<a href="#__codelineno-19-11" id="__codelineno-19-11" name="__codelineno-19-11"></a>│       └── commit_sha.txt           # Committed SHA (if successful)
+<a href="#__codelineno-19-12" id="__codelineno-19-12" name="__codelineno-19-12"></a>└── runs/
+<a href="#__codelineno-19-13" id="__codelineno-19-13" name="__codelineno-19-13"></a>    └── github-deliveries/           # Webhook delivery logs
+</code></pre></div>
+<h3 id="run-metadata-runjson">Run Metadata (run.json)<a class="headerlink" href="#run-metadata-runjson" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-20-1" id="__codelineno-20-1" name="__codelineno-20-1"></a><span class="p">{</span>
+<a href="#__codelineno-20-2" id="__codelineno-20-2" name="__codelineno-20-2"></a><span class="w">  </span><span class="nt">"run_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"550e8400-e29b-41d4-a716-446655440000"</span><span class="p">,</span>
+<a href="#__codelineno-20-3" id="__codelineno-20-3" name="__codelineno-20-3"></a><span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"succeeded"</span><span class="p">,</span>
+<a href="#__codelineno-20-4" id="__codelineno-20-4" name="__codelineno-20-4"></a><span class="w">  </span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"20260103T142626Z"</span><span class="p">,</span>
+<a href="#__codelineno-20-5" id="__codelineno-20-5" name="__codelineno-20-5"></a><span class="w">  </span><span class="nt">"payload_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/path/to/artifacts/payload.json"</span><span class="p">,</span>
+<a href="#__codelineno-20-6" id="__codelineno-20-6" name="__codelineno-20-6"></a><span class="w">  </span><span class="nt">"artifacts_dir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/path/to/artifacts/20260103T142626Z/"</span><span class="p">,</span>
+<a href="#__codelineno-20-7" id="__codelineno-20-7" name="__codelineno-20-7"></a><span class="w">  </span><span class="nt">"started_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-01-03T14:26:26.695Z"</span><span class="p">,</span>
+<a href="#__codelineno-20-8" id="__codelineno-20-8" name="__codelineno-20-8"></a><span class="w">  </span><span class="nt">"finished_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-01-03T14:26:50.476Z"</span><span class="p">,</span>
+<a href="#__codelineno-20-9" id="__codelineno-20-9" name="__codelineno-20-9"></a><span class="w">  </span><span class="nt">"exit_code"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<a href="#__codelineno-20-10" id="__codelineno-20-10" name="__codelineno-20-10"></a><span class="p">}</span>
+</code></pre></div>
+<h3 id="debugging-failed-runs">Debugging Failed Runs<a class="headerlink" href="#debugging-failed-runs" title="Permanent link">¶</a></h3>
+<p><strong>Step 1: Check Run Status</strong></p>
+<p>Query the runs table:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-21-1" id="__codelineno-21-1" name="__codelineno-21-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">run_id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="k">source</span><span class="p">,</span><span class="w"> </span><span class="n">created_at</span><span class="p">,</span><span class="w"> </span><span class="n">finished_at</span>
+<a href="#__codelineno-21-2" id="__codelineno-21-2" name="__codelineno-21-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">runs</span>
+<a href="#__codelineno-21-3" id="__codelineno-21-3" name="__codelineno-21-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'failed'</span>
+<a href="#__codelineno-21-4" id="__codelineno-21-4" name="__codelineno-21-4"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="k">DESC</span>
+<a href="#__codelineno-21-5" id="__codelineno-21-5" name="__codelineno-21-5"></a><span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+</code></pre></div>
+<p><strong>Step 2: Review Artifacts</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-22-1" id="__codelineno-22-1" name="__codelineno-22-1"></a><span class="c1"># Find artifacts by run_id or timestamp</span>
+<a href="#__codelineno-22-2" id="__codelineno-22-2" name="__codelineno-22-2"></a>ls<span class="w"> </span>-la<span class="w"> </span>artifacts/20260103T142626Z/
+<a href="#__codelineno-22-3" id="__codelineno-22-3" name="__codelineno-22-3"></a>
+<a href="#__codelineno-22-4" id="__codelineno-22-4" name="__codelineno-22-4"></a><span class="c1"># Check run metadata</span>
+<a href="#__codelineno-22-5" id="__codelineno-22-5" name="__codelineno-22-5"></a>cat<span class="w"> </span>artifacts/20260103T142626Z/run.json
+<a href="#__codelineno-22-6" id="__codelineno-22-6" name="__codelineno-22-6"></a>
+<a href="#__codelineno-22-7" id="__codelineno-22-7" name="__codelineno-22-7"></a><span class="c1"># Review diff that was proposed (if generation succeeded)</span>
+<a href="#__codelineno-22-8" id="__codelineno-22-8" name="__codelineno-22-8"></a>cat<span class="w"> </span>artifacts/20260103T142626Z/agent-run/diff.patch
+<a href="#__codelineno-22-9" id="__codelineno-22-9" name="__codelineno-22-9"></a>
+<a href="#__codelineno-22-10" id="__codelineno-22-10" name="__codelineno-22-10"></a><span class="c1"># Check error details in run.json or Sentry</span>
+</code></pre></div>
+<p><strong>Step 3: Check Sentry for Errors</strong></p>
+<p>Look up errors by <code>run_id</code> tag:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-23-1" id="__codelineno-23-1" name="__codelineno-23-1"></a>https://sentry.io/organizations/your-org/issues/?query=tags.run_id:[run_id]
+</code></pre></div>
+<p><strong>Step 4: Analyze Common Failure Points</strong></p>
+<table>
+<thead>
+<tr>
+<th>Failure Point</th>
+<th>Check</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Payload validation</strong></td>
+<td><code>payload.json</code> structure, required fields</td>
+<td>Verify webhook event type (issue, pull_request)</td>
+</tr>
+<tr>
+<td><strong>LLM timeout</strong></td>
+<td><code>agent-run/prompt.txt</code>, Sentry <code>timeout</code> errors</td>
+<td>Check LLM API status, increase timeout</td>
+</tr>
+<tr>
+<td><strong>Git operations</strong></td>
+<td>Check <code>exit_code</code> in <code>run.json</code>, Sentry tags</td>
+<td>Verify SSH keys, branch permissions</td>
+</tr>
+<tr>
+<td><strong>PR comment posting</strong></td>
+<td>Check <code>pr_comment.txt</code> exists, Sentry <code>403</code> errors</td>
+<td>Verify GitHub token scope, PR state</td>
+</tr>
+<tr>
+<td><strong>Rate limiting</strong></td>
+<td>Check metrics for 429 responses</td>
+<td>Monitor <code>/api/rate-limit</code> endpoint</td>
+</tr>
+</tbody>
+</table>
+<h3 id="artifacts-flow-diagram">Artifacts Flow Diagram<a class="headerlink" href="#artifacts-flow-diagram" title="Permanent link">¶</a></h3>
+<pre class="mermaid"><code>graph TD
+    A["GitHub Event&lt;br/&gt;Issue/PR Comment"] --&gt; B["Create Run&lt;br/&gt;run_id, timestamp"]
+    B --&gt; C["Create artifacts/&lt;br/&gt;TIMESTAMP/ Directory"]
+
+    C --&gt; D["Store payload.json&lt;br/&gt;Original Webhook"]
+    C --&gt; E["Store run.json&lt;br/&gt;Metadata, Status"]
+
+    F["Execute Agent"] --&gt; G["Generate LLM Response"]
+    G --&gt; H["Create agent-run/&lt;br/&gt;subdirectory"]
+    H --&gt; I["Store prompt.txt&lt;br/&gt;diff.patch&lt;br/&gt;files_changed.json"]
+
+    F --&gt; J{"Success?"}
+    J --&gt;|Yes| K["Store pr_comment.txt&lt;br/&gt;commit_sha.txt"]
+    J --&gt;|No| L["Store Error Message&lt;br/&gt;Send to Sentry"]
+
+    K --&gt; M["Update run.json&lt;br/&gt;status=succeeded"]
+    L --&gt; N["Update run.json&lt;br/&gt;status=failed"]
+
+    O["Operator Debugging"] --&gt; P["Query runs Table"]
+    P --&gt; Q["Inspect artifacts/&lt;br/&gt;TIMESTAMP/"]
+    Q --&gt; R["Check run.json Status"]
+    R --&gt; S["Review Sentry&lt;br/&gt;by run_id Tag"]
+
+    style B fill:#2196F3
+    style M fill:#4CAF50
+    style N fill:#F44336
+    style S fill:#FF9800</code></pre>
+<hr/>
+<h2 id="5-redis-cache-run-status-and-rate-limiting">5. Redis Cache: Run Status and Rate Limiting<a class="headerlink" href="#5-redis-cache-run-status-and-rate-limiting" title="Permanent link">¶</a></h2>
+<p>Redis serves dual roles: caching run status for rapid polling and enforcing rate limits on webhook processing.</p>
+<h3 id="run-status-caching">Run Status Caching<a class="headerlink" href="#run-status-caching" title="Permanent link">¶</a></h3>
+<p><strong>Location:</strong> <code>service/src/services/redis.ts</code></p>
+<p><strong>Cache Configuration:</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-24-1" id="__codelineno-24-1" name="__codelineno-24-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">redis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Redis</span><span class="p">({</span>
+<a href="#__codelineno-24-2" id="__codelineno-24-2" name="__codelineno-24-2"></a><span class="w">  </span><span class="nx">host</span><span class="o">:</span><span class="w"> </span><span class="kt">env.REDIS_HOST</span><span class="p">,</span>
+<a href="#__codelineno-24-3" id="__codelineno-24-3" name="__codelineno-24-3"></a><span class="w">  </span><span class="nx">port</span><span class="o">:</span><span class="w"> </span><span class="kt">env.REDIS_PORT</span><span class="p">,</span>
+<a href="#__codelineno-24-4" id="__codelineno-24-4" name="__codelineno-24-4"></a><span class="w">  </span><span class="nx">retryStrategy</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">times</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">min</span><span class="p">(</span><span class="nx">times</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">50</span><span class="p">,</span><span class="w"> </span><span class="mf">5000</span><span class="p">),</span>
+<a href="#__codelineno-24-5" id="__codelineno-24-5" name="__codelineno-24-5"></a><span class="w">  </span><span class="nx">disableOfflineQueue</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w">  </span><span class="c1">// Fail fast if disconnected</span>
+<a href="#__codelineno-24-6" id="__codelineno-24-6" name="__codelineno-24-6"></a><span class="p">});</span>
+</code></pre></div>
+<p><strong>Cache Operations:</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-25-1" id="__codelineno-25-1" name="__codelineno-25-1"></a><span class="c1">// Set cached status with 24-hour TTL</span>
+<a href="#__codelineno-25-2" id="__codelineno-25-2" name="__codelineno-25-2"></a><span class="kd">const</span><span class="w"> </span><span class="nx">TTL_SECONDS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">86400</span><span class="p">;</span>
+<a href="#__codelineno-25-3" id="__codelineno-25-3" name="__codelineno-25-3"></a><span class="k">await</span><span class="w"> </span><span class="nx">redis</span><span class="p">.</span><span class="nx">setex</span><span class="p">(</span>
+<a href="#__codelineno-25-4" id="__codelineno-25-4" name="__codelineno-25-4"></a><span class="w">  </span><span class="sb">`run-status:</span><span class="si">${</span><span class="nx">runId</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
+<a href="#__codelineno-25-5" id="__codelineno-25-5" name="__codelineno-25-5"></a><span class="w">  </span><span class="nx">TTL_SECONDS</span><span class="p">,</span>
+<a href="#__codelineno-25-6" id="__codelineno-25-6" name="__codelineno-25-6"></a><span class="w">  </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span><span class="w"> </span><span class="nx">status</span><span class="p">,</span><span class="w"> </span><span class="nx">timestamp</span><span class="w"> </span><span class="p">})</span>
+<a href="#__codelineno-25-7" id="__codelineno-25-7" name="__codelineno-25-7"></a><span class="p">);</span>
+<a href="#__codelineno-25-8" id="__codelineno-25-8" name="__codelineno-25-8"></a>
+<a href="#__codelineno-25-9" id="__codelineno-25-9" name="__codelineno-25-9"></a><span class="c1">// Get cached status (avoids database hit)</span>
+<a href="#__codelineno-25-10" id="__codelineno-25-10" name="__codelineno-25-10"></a><span class="kd">const</span><span class="w"> </span><span class="nx">cached</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">redis</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="sb">`run-status:</span><span class="si">${</span><span class="nx">runId</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<a href="#__codelineno-25-11" id="__codelineno-25-11" name="__codelineno-25-11"></a>
+<a href="#__codelineno-25-12" id="__codelineno-25-12" name="__codelineno-25-12"></a><span class="c1">// Delete when run is archived</span>
+<a href="#__codelineno-25-13" id="__codelineno-25-13" name="__codelineno-25-13"></a><span class="k">await</span><span class="w"> </span><span class="nx">redis</span><span class="p">.</span><span class="nx">del</span><span class="p">(</span><span class="sb">`run-status:</span><span class="si">${</span><span class="nx">runId</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Cache Key Pattern:</strong> <code>run-status:&lt;runId&gt;</code></p>
+<p><strong>TTL:</strong> 86,400 seconds (24 hours)</p>
+<p><strong>Usecase:</strong> <code>service/src/usecases/runs/getRun.ts</code> queries cache first before database on rapid polling, reducing DB load during status check storms.</p>
+<h3 id="monitoring-cache-hit-rate">Monitoring Cache Hit Rate<a class="headerlink" href="#monitoring-cache-hit-rate" title="Permanent link">¶</a></h3>
+<p><strong>Metrics to Track:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Query</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cache Hits</strong></td>
+<td><code>INFO stats</code> → <code>keyspace_hits</code></td>
+<td>&gt; 80% of queries</td>
+</tr>
+<tr>
+<td><strong>Cache Misses</strong></td>
+<td><code>INFO stats</code> → <code>keyspace_misses</code></td>
+<td>&lt; 20% of queries</td>
+</tr>
+<tr>
+<td><strong>Evictions</strong></td>
+<td><code>INFO stats</code> → <code>evicted_keys</code></td>
+<td>Should be 0 (TTL-based expiry)</td>
+</tr>
+<tr>
+<td><strong>Memory Usage</strong></td>
+<td><code>INFO memory</code> → <code>used_memory_human</code></td>
+<td>&lt; 512 MB for run cache</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Redis Commands for Operators:</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-26-1" id="__codelineno-26-1" name="__codelineno-26-1"></a><span class="c1"># Connect to Redis</span>
+<a href="#__codelineno-26-2" id="__codelineno-26-2" name="__codelineno-26-2"></a>redis-cli<span class="w"> </span>-h<span class="w"> </span>&lt;REDIS_HOST&gt;<span class="w"> </span>-p<span class="w"> </span>&lt;REDIS_PORT&gt;
+<a href="#__codelineno-26-3" id="__codelineno-26-3" name="__codelineno-26-3"></a>
+<a href="#__codelineno-26-4" id="__codelineno-26-4" name="__codelineno-26-4"></a><span class="c1"># Check cache statistics</span>
+<a href="#__codelineno-26-5" id="__codelineno-26-5" name="__codelineno-26-5"></a>&gt;<span class="w"> </span>INFO<span class="w"> </span>stats
+<a href="#__codelineno-26-6" id="__codelineno-26-6" name="__codelineno-26-6"></a>
+<a href="#__codelineno-26-7" id="__codelineno-26-7" name="__codelineno-26-7"></a><span class="c1"># Monitor memory usage</span>
+<a href="#__codelineno-26-8" id="__codelineno-26-8" name="__codelineno-26-8"></a>&gt;<span class="w"> </span>INFO<span class="w"> </span>memory
+<a href="#__codelineno-26-9" id="__codelineno-26-9" name="__codelineno-26-9"></a>
+<a href="#__codelineno-26-10" id="__codelineno-26-10" name="__codelineno-26-10"></a><span class="c1"># Find all run-status keys</span>
+<a href="#__codelineno-26-11" id="__codelineno-26-11" name="__codelineno-26-11"></a>&gt;<span class="w"> </span>KEYS<span class="w"> </span>run-status:*
+<a href="#__codelineno-26-12" id="__codelineno-26-12" name="__codelineno-26-12"></a>
+<a href="#__codelineno-26-13" id="__codelineno-26-13" name="__codelineno-26-13"></a><span class="c1"># Check TTL of a specific key</span>
+<a href="#__codelineno-26-14" id="__codelineno-26-14" name="__codelineno-26-14"></a>&gt;<span class="w"> </span>TTL<span class="w"> </span>run-status:550e8400-e29b-41d4-a716-446655440000
+<a href="#__codelineno-26-15" id="__codelineno-26-15" name="__codelineno-26-15"></a>
+<a href="#__codelineno-26-16" id="__codelineno-26-16" name="__codelineno-26-16"></a><span class="c1"># Clear all run cache (if needed for maintenance)</span>
+<a href="#__codelineno-26-17" id="__codelineno-26-17" name="__codelineno-26-17"></a>&gt;<span class="w"> </span>EVAL<span class="w"> </span><span class="s2">"return redis.call('del', unpack(redis.call('keys', 'run-status:*')))"</span><span class="w"> </span><span class="m">0</span>
+</code></pre></div>
+<h3 id="rate-limiting">Rate Limiting<a class="headerlink" href="#rate-limiting" title="Permanent link">¶</a></h3>
+<p><strong>Location:</strong> <code>service/src/services/redis.ts</code>, <code>service/src/middleware/rateLimit.ts</code></p>
+<p><strong>Two-Layer Rate Limiting Architecture:</strong></p>
+<h4 id="layer-1-global-ip-based-fastify-plugin">Layer 1: Global IP-Based (Fastify Plugin)<a class="headerlink" href="#layer-1-global-ip-based-fastify-plugin" title="Permanent link">¶</a></h4>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-27-1" id="__codelineno-27-1" name="__codelineno-27-1"></a><span class="c1">// Registered in server.ts</span>
+<a href="#__codelineno-27-2" id="__codelineno-27-2" name="__codelineno-27-2"></a><span class="nx">app</span><span class="p">.</span><span class="nx">register</span><span class="p">(</span><span class="nx">fastifyRateLimit</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-27-3" id="__codelineno-27-3" name="__codelineno-27-3"></a><span class="w">  </span><span class="nx">max</span><span class="o">:</span><span class="w"> </span><span class="kt">env.RATE_LIMIT_MAX</span><span class="p">,</span><span class="w">      </span><span class="c1">// 5 requests per window</span>
+<a href="#__codelineno-27-4" id="__codelineno-27-4" name="__codelineno-27-4"></a><span class="w">  </span><span class="nx">timeWindow</span><span class="o">:</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">env</span><span class="p">.</span><span class="nx">RATE_LIMIT_WINDOW</span><span class="si">}</span><span class="sb">s`</span><span class="w">  </span><span class="c1">// 60 seconds</span>
+<a href="#__codelineno-27-5" id="__codelineno-27-5" name="__codelineno-27-5"></a><span class="p">});</span>
+</code></pre></div>
+<p>Returns HTTP 429 with headers:
+- <code>Retry-After: &lt;seconds&gt;</code>
+- <code>X-RateLimit-Limit: 5</code>
+- <code>X-RateLimit-Remaining: 0</code></p>
+<h4 id="layer-2-per-repository-rate-limiting">Layer 2: Per-Repository Rate Limiting<a class="headerlink" href="#layer-2-per-repository-rate-limiting" title="Permanent link">¶</a></h4>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-28-1" id="__codelineno-28-1" name="__codelineno-28-1"></a><span class="c1">// Custom check in usecases/github/handleIssueComment.ts</span>
+<a href="#__codelineno-28-2" id="__codelineno-28-2" name="__codelineno-28-2"></a><span class="kd">const</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">rateLimitService</span><span class="p">.</span><span class="nx">checkLimit</span><span class="p">(</span><span class="nx">repoName</span><span class="p">);</span>
+<a href="#__codelineno-28-3" id="__codelineno-28-3" name="__codelineno-28-3"></a>
+<a href="#__codelineno-28-4" id="__codelineno-28-4" name="__codelineno-28-4"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">result</span><span class="p">.</span><span class="nx">allowed</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-28-5" id="__codelineno-28-5" name="__codelineno-28-5"></a><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-28-6" id="__codelineno-28-6" name="__codelineno-28-6"></a><span class="w">    </span><span class="nx">status</span><span class="o">:</span><span class="w"> </span><span class="kt">429</span><span class="p">,</span>
+<a href="#__codelineno-28-7" id="__codelineno-28-7" name="__codelineno-28-7"></a><span class="w">    </span><span class="nx">error</span><span class="o">:</span><span class="w"> </span><span class="s2">"Rate limited per repository"</span><span class="p">,</span>
+<a href="#__codelineno-28-8" id="__codelineno-28-8" name="__codelineno-28-8"></a><span class="w">    </span><span class="nx">retryAfter</span><span class="o">:</span><span class="w"> </span><span class="kt">result.retryAfter</span><span class="p">,</span>
+<a href="#__codelineno-28-9" id="__codelineno-28-9" name="__codelineno-28-9"></a><span class="w">    </span><span class="nx">remainingRequests</span><span class="o">:</span><span class="w"> </span><span class="kt">result.remaining</span>
+<a href="#__codelineno-28-10" id="__codelineno-28-10" name="__codelineno-28-10"></a><span class="w">  </span><span class="p">};</span>
+<a href="#__codelineno-28-11" id="__codelineno-28-11" name="__codelineno-28-11"></a><span class="p">}</span>
+</code></pre></div>
+<p><strong>Rate Limit Configuration:</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-29-1" id="__codelineno-29-1" name="__codelineno-29-1"></a><span class="nx">RATE_LIMIT_MAX</span><span class="o">=</span><span class="mf">5</span><span class="w">        </span><span class="c1">// Max requests per window</span>
+<a href="#__codelineno-29-2" id="__codelineno-29-2" name="__codelineno-29-2"></a><span class="nx">RATE_LIMIT_WINDOW</span><span class="o">=</span><span class="mf">60</span><span class="w">    </span><span class="c1">// Window duration in seconds</span>
+</code></pre></div>
+<h3 id="rate-limiting-flow-diagram">Rate Limiting Flow Diagram<a class="headerlink" href="#rate-limiting-flow-diagram" title="Permanent link">¶</a></h3>
+<pre class="mermaid"><code>graph TD
+    A["Webhook Arrives&lt;br/&gt;GitHub Event"] --&gt; B["Global Rate Limit&lt;br/&gt;Check IP"]
+    B --&gt; C{"IP Limit&lt;br/&gt;Exceeded?"}
+    C --&gt;|Yes| D["Return 429&lt;br/&gt;Retry-After Header"]
+    C --&gt;|No| E["Route to Handler&lt;br/&gt;handleIssueComment"]
+
+    E --&gt; F["Per-Repo Rate Limit&lt;br/&gt;Check Repository"]
+    F --&gt; G{"Repo Limit&lt;br/&gt;Exceeded?"}
+    G --&gt;|Yes| H["Return 429&lt;br/&gt;Custom Response"]
+    G --&gt;|No| I["Process Webhook&lt;br/&gt;Increment Counter"]
+
+    D --&gt; J["Client Backoff"]
+    H --&gt; J
+    J --&gt; K["Retry After Window"]
+    K --&gt; A
+
+    I --&gt; L["Record Metric&lt;br/&gt;webhook_processed"]
+    L --&gt; M["Send Response&lt;br/&gt;to GitHub"]
+
+    style D fill:#F44336
+    style H fill:#F44336
+    style M fill:#4CAF50
+    style I fill:#FFC107</code></pre>
+<h3 id="monitoring-rate-limits">Monitoring Rate Limits<a class="headerlink" href="#monitoring-rate-limits" title="Permanent link">¶</a></h3>
+<p><strong>Alerts for Operators:</strong></p>
+<ol>
+<li><strong>Sustained 429 Responses:</strong> &gt; 10 in 5-minute window → Check for coordinated webhook deliveries</li>
+<li><strong>Per-Repo Limit Breaches:</strong> Same repo hitting limit repeatedly → May indicate malicious activity or misconfigured webhook</li>
+<li><strong>Redis Unavailable:</strong> Rate limit service should log and allow request with fallback, but alert on repeated failures</li>
+</ol>
+<hr/>
+<h2 id="6-structured-logging">6. Structured Logging<a class="headerlink" href="#6-structured-logging" title="Permanent link">¶</a></h2>
+<p>GitTinkerer uses Fastify's structured logging (Pino-based) with tag-prefixed console logs and Sentry integration.</p>
+<h3 id="request-log-toggles">Request Log Toggles<a class="headerlink" href="#request-log-toggles" title="Permanent link">¶</a></h3>
+<p>Request logging is off by default to reduce noisy health checks. Enable it with:</p>
+<ul>
+<li><code>LOG_REQUESTS=true</code> to log non-health requests.</li>
+<li><code>LOG_HEALTH_REQUESTS=true</code> to log <code>/health</code> requests explicitly.</li>
+</ul>
+<h3 id="fastify-logger-configuration">Fastify Logger Configuration<a class="headerlink" href="#fastify-logger-configuration" title="Permanent link">¶</a></h3>
+<p><strong>Location:</strong> <code>service/src/server.ts</code></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-30-1" id="__codelineno-30-1" name="__codelineno-30-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">app</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">Fastify</span><span class="p">({</span>
+<a href="#__codelineno-30-2" id="__codelineno-30-2" name="__codelineno-30-2"></a><span class="w">  </span><span class="nx">logger</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-30-3" id="__codelineno-30-3" name="__codelineno-30-3"></a><span class="w">    </span><span class="nx">level</span><span class="o">:</span><span class="w"> </span><span class="kt">env.nodeEnv</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'development'</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'debug'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'info'</span><span class="p">,</span>
+<a href="#__codelineno-30-4" id="__codelineno-30-4" name="__codelineno-30-4"></a><span class="w">    </span><span class="nx">serializers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-30-5" id="__codelineno-30-5" name="__codelineno-30-5"></a><span class="w">      </span><span class="nx">req</span><span class="p">(</span><span class="nx">request</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-30-6" id="__codelineno-30-6" name="__codelineno-30-6"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-30-7" id="__codelineno-30-7" name="__codelineno-30-7"></a><span class="w">          </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">request.id</span><span class="p">,</span>
+<a href="#__codelineno-30-8" id="__codelineno-30-8" name="__codelineno-30-8"></a><span class="w">          </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="kt">request.method</span><span class="p">,</span>
+<a href="#__codelineno-30-9" id="__codelineno-30-9" name="__codelineno-30-9"></a><span class="w">          </span><span class="nx">url</span><span class="o">:</span><span class="w"> </span><span class="kt">request.url</span><span class="p">,</span>
+<a href="#__codelineno-30-10" id="__codelineno-30-10" name="__codelineno-30-10"></a><span class="w">          </span><span class="nx">remoteAddress</span><span class="o">:</span><span class="w"> </span><span class="kt">request.ip</span>
+<a href="#__codelineno-30-11" id="__codelineno-30-11" name="__codelineno-30-11"></a><span class="w">        </span><span class="p">};</span>
+<a href="#__codelineno-30-12" id="__codelineno-30-12" name="__codelineno-30-12"></a><span class="w">      </span><span class="p">},</span>
+<a href="#__codelineno-30-13" id="__codelineno-30-13" name="__codelineno-30-13"></a><span class="w">      </span><span class="nx">res</span><span class="p">(</span><span class="nx">reply</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-30-14" id="__codelineno-30-14" name="__codelineno-30-14"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">statusCode</span><span class="o">:</span><span class="w"> </span><span class="kt">reply.statusCode</span><span class="w"> </span><span class="p">};</span>
+<a href="#__codelineno-30-15" id="__codelineno-30-15" name="__codelineno-30-15"></a><span class="w">      </span><span class="p">}</span>
+<a href="#__codelineno-30-16" id="__codelineno-30-16" name="__codelineno-30-16"></a><span class="w">    </span><span class="p">},</span>
+<a href="#__codelineno-30-17" id="__codelineno-30-17" name="__codelineno-30-17"></a><span class="w">    </span><span class="nx">requestIdHeader</span><span class="o">:</span><span class="w"> </span><span class="s1">'X-Request-ID'</span><span class="p">,</span>
+<a href="#__codelineno-30-18" id="__codelineno-30-18" name="__codelineno-30-18"></a><span class="w">    </span><span class="nx">requestIdLogLabel</span><span class="o">:</span><span class="w"> </span><span class="s1">'requestId'</span><span class="p">,</span>
+<a href="#__codelineno-30-19" id="__codelineno-30-19" name="__codelineno-30-19"></a><span class="w">    </span><span class="nx">genReqId</span><span class="p">(</span><span class="nx">req</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-30-20" id="__codelineno-30-20" name="__codelineno-30-20"></a><span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="nx">req</span><span class="p">.</span><span class="nx">headers</span><span class="p">[</span><span class="s1">'x-request-id'</span><span class="p">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">generateUuid</span><span class="p">();</span>
+<a href="#__codelineno-30-21" id="__codelineno-30-21" name="__codelineno-30-21"></a><span class="w">    </span><span class="p">}</span>
+<a href="#__codelineno-30-22" id="__codelineno-30-22" name="__codelineno-30-22"></a><span class="w">  </span><span class="p">}</span>
+<a href="#__codelineno-30-23" id="__codelineno-30-23" name="__codelineno-30-23"></a><span class="p">});</span>
+</code></pre></div>
+<h3 id="log-levels-and-usage">Log Levels and Usage<a class="headerlink" href="#log-levels-and-usage" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Usage</th>
+<th>Environment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>debug</code></td>
+<td>Detailed execution flow, variable values</td>
+<td>Development only</td>
+</tr>
+<tr>
+<td><code>info</code></td>
+<td>Service startup, successful operations</td>
+<td>Production</td>
+</tr>
+<tr>
+<td><code>warn</code></td>
+<td>Recoverable issues, rate limit warnings</td>
+<td>Both</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>Failures, unhandled exceptions</td>
+<td>Both</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tag-prefixed-console-logging-patterns">Tag-Prefixed Console Logging Patterns<a class="headerlink" href="#tag-prefixed-console-logging-patterns" title="Permanent link">¶</a></h3>
+<p><strong>Sentry Initialization:</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-31-1" id="__codelineno-31-1" name="__codelineno-31-1"></a>[sentry] Sentry initialized with DSN: https://...
+<a href="#__codelineno-31-2" id="__codelineno-31-2" name="__codelineno-31-2"></a>[sentry] Environment: production
+</code></pre></div>
+<p><strong>Redis Connection:</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-32-1" id="__codelineno-32-1" name="__codelineno-32-1"></a>[redis] Connecting to redis://localhost:6379
+<a href="#__codelineno-32-2" id="__codelineno-32-2" name="__codelineno-32-2"></a>[redis] Connected successfully
+<a href="#__codelineno-32-3" id="__codelineno-32-3" name="__codelineno-32-3"></a>[redis] Connection failed: ECONNREFUSED
+</code></pre></div>
+<p><strong>Cache Operations:</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-33-1" id="__codelineno-33-1" name="__codelineno-33-1"></a>[cache] Cache hit for run-status:550e8400
+<a href="#__codelineno-33-2" id="__codelineno-33-2" name="__codelineno-33-2"></a>[cache] Cache miss for run-status:550e8400
+<a href="#__codelineno-33-3" id="__codelineno-33-3" name="__codelineno-33-3"></a>[cache] Evicting stale entries: 3 keys
+</code></pre></div>
+<p><strong>Rate Limiting:</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-34-1" id="__codelineno-34-1" name="__codelineno-34-1"></a>[rate-limit] IP 192.168.1.1 limit check: 4/5 remaining
+<a href="#__codelineno-34-2" id="__codelineno-34-2" name="__codelineno-34-2"></a>[rate-limit] Repo owner/repo limit exceeded: 0/5 remaining
+</code></pre></div>
+<p><strong>Database Migrations:</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-35-1" id="__codelineno-35-1" name="__codelineno-35-1"></a>[db] Running migration: 001_create_runs_table.sql
+<a href="#__codelineno-35-2" id="__codelineno-35-2" name="__codelineno-35-2"></a>[db] Migration completed in 234ms
+</code></pre></div>
+<h3 id="structured-log-context">Structured Log Context<a class="headerlink" href="#structured-log-context" title="Permanent link">¶</a></h3>
+<p>All request logs include context from <code>requestIdMiddleware</code>:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-36-1" id="__codelineno-36-1" name="__codelineno-36-1"></a><span class="c1">// Child logger with requestId automatically included</span>
+<a href="#__codelineno-36-2" id="__codelineno-36-2" name="__codelineno-36-2"></a><span class="kd">const</span><span class="w"> </span><span class="nx">child</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">app</span><span class="p">.</span><span class="nx">log</span><span class="p">.</span><span class="nx">child</span><span class="p">({</span><span class="w"> </span><span class="nx">requestId</span><span class="o">:</span><span class="w"> </span><span class="kt">request.id</span><span class="w"> </span><span class="p">});</span>
+<a href="#__codelineno-36-3" id="__codelineno-36-3" name="__codelineno-36-3"></a><span class="nx">child</span><span class="p">.</span><span class="nx">info</span><span class="p">(</span><span class="s1">'Processing issue comment'</span><span class="p">);</span>
+<a href="#__codelineno-36-4" id="__codelineno-36-4" name="__codelineno-36-4"></a>
+<a href="#__codelineno-36-5" id="__codelineno-36-5" name="__codelineno-36-5"></a><span class="c1">// Output includes requestId in all subsequent logs for this request</span>
+<a href="#__codelineno-36-6" id="__codelineno-36-6" name="__codelineno-36-6"></a><span class="c1">// {</span>
+<a href="#__codelineno-36-7" id="__codelineno-36-7" name="__codelineno-36-7"></a><span class="c1">//   "level": 30,</span>
+<a href="#__codelineno-36-8" id="__codelineno-36-8" name="__codelineno-36-8"></a><span class="c1">//   "time": "2026-01-07T14:32:15.000Z",</span>
+<a href="#__codelineno-36-9" id="__codelineno-36-9" name="__codelineno-36-9"></a><span class="c1">//   "requestId": "550e8400-e29b-41d4-a716-446655440000",</span>
+<a href="#__codelineno-36-10" id="__codelineno-36-10" name="__codelineno-36-10"></a><span class="c1">//   "msg": "Processing issue comment"</span>
+<a href="#__codelineno-36-11" id="__codelineno-36-11" name="__codelineno-36-11"></a><span class="c1">// }</span>
+</code></pre></div>
+<h3 id="error-logging-with-sentry-integration">Error Logging with Sentry Integration<a class="headerlink" href="#error-logging-with-sentry-integration" title="Permanent link">¶</a></h3>
+<p><strong>Location:</strong> <code>service/src/controllers/errors.ts</code></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-37-1" id="__codelineno-37-1" name="__codelineno-37-1"></a><span class="nx">app</span><span class="p">.</span><span class="nx">setErrorHandler</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">,</span><span class="w"> </span><span class="nx">request</span><span class="p">,</span><span class="w"> </span><span class="nx">reply</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-37-2" id="__codelineno-37-2" name="__codelineno-37-2"></a><span class="w">  </span><span class="c1">// Structured error log</span>
+<a href="#__codelineno-37-3" id="__codelineno-37-3" name="__codelineno-37-3"></a><span class="w">  </span><span class="nx">request</span><span class="p">.</span><span class="nx">log</span><span class="p">.</span><span class="nx">error</span><span class="p">({</span>
+<a href="#__codelineno-37-4" id="__codelineno-37-4" name="__codelineno-37-4"></a><span class="w">    </span><span class="nx">err</span><span class="o">:</span><span class="w"> </span><span class="kt">error</span><span class="p">,</span>
+<a href="#__codelineno-37-5" id="__codelineno-37-5" name="__codelineno-37-5"></a><span class="w">    </span><span class="nx">url</span><span class="o">:</span><span class="w"> </span><span class="kt">request.url</span><span class="p">,</span>
+<a href="#__codelineno-37-6" id="__codelineno-37-6" name="__codelineno-37-6"></a><span class="w">    </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="kt">request.method</span><span class="p">,</span>
+<a href="#__codelineno-37-7" id="__codelineno-37-7" name="__codelineno-37-7"></a><span class="w">    </span><span class="nx">statusCode</span><span class="o">:</span><span class="w"> </span><span class="kt">reply.statusCode</span>
+<a href="#__codelineno-37-8" id="__codelineno-37-8" name="__codelineno-37-8"></a><span class="w">  </span><span class="p">});</span>
+<a href="#__codelineno-37-9" id="__codelineno-37-9" name="__codelineno-37-9"></a>
+<a href="#__codelineno-37-10" id="__codelineno-37-10" name="__codelineno-37-10"></a><span class="w">  </span><span class="c1">// Send to Sentry (if enabled)</span>
+<a href="#__codelineno-37-11" id="__codelineno-37-11" name="__codelineno-37-11"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">sentry</span><span class="p">.</span><span class="nx">isEnabled</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-37-12" id="__codelineno-37-12" name="__codelineno-37-12"></a><span class="w">    </span><span class="nx">sentry</span><span class="p">.</span><span class="nx">captureException</span><span class="p">(</span><span class="nx">error</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-37-13" id="__codelineno-37-13" name="__codelineno-37-13"></a><span class="w">      </span><span class="nx">requestId</span><span class="o">:</span><span class="w"> </span><span class="kt">request.id</span><span class="p">,</span>
+<a href="#__codelineno-37-14" id="__codelineno-37-14" name="__codelineno-37-14"></a><span class="w">      </span><span class="nx">tags</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">handler</span><span class="o">:</span><span class="w"> </span><span class="s1">'global'</span><span class="w"> </span><span class="p">}</span>
+<a href="#__codelineno-37-15" id="__codelineno-37-15" name="__codelineno-37-15"></a><span class="w">    </span><span class="p">});</span>
+<a href="#__codelineno-37-16" id="__codelineno-37-16" name="__codelineno-37-16"></a><span class="w">  </span><span class="p">}</span>
+<a href="#__codelineno-37-17" id="__codelineno-37-17" name="__codelineno-37-17"></a><span class="p">});</span>
+</code></pre></div>
+<h3 id="logging-flow-diagram">Logging Flow Diagram<a class="headerlink" href="#logging-flow-diagram" title="Permanent link">¶</a></h3>
+<pre class="mermaid"><code>graph TD
+    A["Request Arrives"] --&gt; B["Generate or&lt;br/&gt;Extract requestId"]
+    B --&gt; C["Create Child Logger&lt;br/&gt;with requestId"]
+
+    C --&gt; D["Middleware Layer"]
+    D --&gt; E["Log Request:&lt;br/&gt;method, url, ip"]
+    E --&gt; F["Route to Handler"]
+
+    F --&gt; G{"Error?"}
+    G --&gt;|No| H["Log Success&lt;br/&gt;statusCode"]
+    G --&gt;|Yes| I["Log Error&lt;br/&gt;Error Object"]
+
+    I --&gt; J["captureException&lt;br/&gt;to Sentry"]
+    J --&gt; K["Return Error Response"]
+
+    H --&gt; L["All logs tagged&lt;br/&gt;with requestId"]
+    K --&gt; L
+
+    L --&gt; M["Log Aggregation&lt;br/&gt;ELK/Datadog"]
+    M --&gt; N["Operator Analysis&lt;br/&gt;by requestId"]
+
+    style C fill:#2196F3
+    style L fill:#4CAF50
+    style J fill:#FF9800
+    style M fill:#FF9800</code></pre>
+<h3 id="log-analysis-for-operators">Log Analysis for Operators<a class="headerlink" href="#log-analysis-for-operators" title="Permanent link">¶</a></h3>
+<p><strong>Find Logs by Request ID:</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-38-1" id="__codelineno-38-1" name="__codelineno-38-1"></a><span class="c1"># If logs are in JSON format</span>
+<a href="#__codelineno-38-2" id="__codelineno-38-2" name="__codelineno-38-2"></a>cat<span class="w"> </span>logs/*.json<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'"requestId":"550e8400-e29b-41d4-a716-446655440000"'</span>
+</code></pre></div>
+<p><strong>Correlate with Errors:</strong></p>
+<ol>
+<li>Identify error from Sentry</li>
+<li>Extract <code>requestId</code> from error details</li>
+<li>Query logs for that <code>requestId</code></li>
+<li>Follow request flow from entry to error</li>
+</ol>
+<p><strong>Track Request Latency:</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-39-1" id="__codelineno-39-1" name="__codelineno-39-1"></a><span class="c1"># Grep for request start and end, calculate duration</span>
+<a href="#__codelineno-39-2" id="__codelineno-39-2" name="__codelineno-39-2"></a>grep<span class="w"> </span><span class="s2">"Processing issue comment"</span><span class="w"> </span>logs/prod.json<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s1">'.time'</span>
+<a href="#__codelineno-39-3" id="__codelineno-39-3" name="__codelineno-39-3"></a>grep<span class="w"> </span><span class="s2">"Completed with status 200"</span><span class="w"> </span>logs/prod.json<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s1">'.time'</span>
+<a href="#__codelineno-39-4" id="__codelineno-39-4" name="__codelineno-39-4"></a><span class="c1"># Calculate difference manually</span>
+</code></pre></div>
+<hr/>
+<h2 id="7-troubleshooting-guide-for-operators">7. Troubleshooting Guide for Operators<a class="headerlink" href="#7-troubleshooting-guide-for-operators" title="Permanent link">¶</a></h2>
+<h3 id="symptom-service-errors-in-sentry">Symptom: Service Errors in Sentry<a class="headerlink" href="#symptom-service-errors-in-sentry" title="Permanent link">¶</a></h3>
+<p><strong>Diagnosis Steps:</strong></p>
+<ol>
+<li><strong>Check Error Frequency and Distribution:</strong></li>
+<li>Is this a recent regression or persistent issue?</li>
+<li>Is error affecting all repositories or specific ones?</li>
+<li>
+<p>Check <code>stage</code> and <code>repo</code> tags in Sentry</p>
+</li>
+<li>
+<p><strong>Inspect Error Context:</strong></p>
+</li>
+<li>Review <code>requestId</code> in error breadcrumbs</li>
+<li>Check <code>userId</code> if error involves user-specific state</li>
+<li>
+<p>Note affected GitHub PR/issue numbers</p>
+</li>
+<li>
+<p><strong>Correlate with Logs:</strong></p>
+</li>
+<li>Use <code>requestId</code> to find full request lifecycle in logs</li>
+<li>Check for related errors in same request chain</li>
+<li>
+<p>Identify which operation failed (LLM call, git operation, API request)</p>
+</li>
+<li>
+<p><strong>Check Resource Constraints:</strong></p>
+</li>
+<li>Is Redis available? (Check <code>[redis]</code> logs)</li>
+<li>Is database responding? (Check query latencies in logs)</li>
+<li>Is external API (LLM, GitHub) available? (Check timeout errors in Sentry)</li>
+</ol>
+<h3 id="symptom-high-metrics-but-slow-completion-times">Symptom: High Metrics but Slow Completion Times<a class="headerlink" href="#symptom-high-metrics-but-slow-completion-times" title="Permanent link">¶</a></h3>
+<p><strong>Diagnosis Steps:</strong></p>
+<ol>
+<li>
+<p><strong>Query Metrics Endpoint:</strong>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-40-1" id="__codelineno-40-1" name="__codelineno-40-1"></a>GET /api/analytics/metrics?metricName=duration_ms&amp;aggregation=avg
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>Identify Slow Operations:</strong></p>
+</li>
+<li>Compare <code>duration_ms</code> from recent runs</li>
+<li>
+<p>Check if slowdown is consistent or intermittent</p>
+</li>
+<li>
+<p><strong>Analyze Bottleneck:</strong></p>
+</li>
+<li><strong>LLM Timeout:</strong> Check Sentry for timeout errors in <code>handlePullRequest</code></li>
+<li><strong>Git Operations:</strong> Check exit codes in <code>run.json</code> files, look for permission errors</li>
+<li><strong>Database:</strong> Check PostgreSQL query logs for slow queries</li>
+<li>
+<p><strong>Redis:</strong> Check connection delays with <code>redis-cli LATENCY LATEST</code></p>
+</li>
+<li>
+<p><strong>Export Detailed Data:</strong>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-41-1" id="__codelineno-41-1" name="__codelineno-41-1"></a>GET /api/analytics/export?metricName=duration_ms&amp;format=csv&amp;limit=1000
+</code></pre></div>
+   Analyze CSV to find percentiles and outliers.</p>
+</li>
+</ol>
+<h3 id="symptom-redis-cache-misses-increasing">Symptom: Redis Cache Misses Increasing<a class="headerlink" href="#symptom-redis-cache-misses-increasing" title="Permanent link">¶</a></h3>
+<p><strong>Diagnosis Steps:</strong></p>
+<ol>
+<li>
+<p><strong>Check Redis Memory:</strong>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-42-1" id="__codelineno-42-1" name="__codelineno-42-1"></a>redis-cli<span class="w"> </span>INFO<span class="w"> </span>memory
+<a href="#__codelineno-42-2" id="__codelineno-42-2" name="__codelineno-42-2"></a><span class="c1"># If used_memory &gt; configured max, eviction policy may be evicting keys</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>Monitor Cache Statistics:</strong>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-43-1" id="__codelineno-43-1" name="__codelineno-43-1"></a>redis-cli<span class="w"> </span>INFO<span class="w"> </span>stats
+<a href="#__codelineno-43-2" id="__codelineno-43-2" name="__codelineno-43-2"></a><span class="c1"># High evicted_keys indicates memory pressure</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>Review Cache Keys:</strong>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-44-1" id="__codelineno-44-1" name="__codelineno-44-1"></a>redis-cli<span class="w"> </span>KEYS<span class="w"> </span>run-status:*<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+<a href="#__codelineno-44-2" id="__codelineno-44-2" name="__codelineno-44-2"></a><span class="c1"># Should be roughly equal to active runs (typically &lt; 100)</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>Check TTL Expiry:</strong>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-45-1" id="__codelineno-45-1" name="__codelineno-45-1"></a>redis-cli<span class="w"> </span>TTL<span class="w"> </span>run-status:&lt;runId&gt;
+<a href="#__codelineno-45-2" id="__codelineno-45-2" name="__codelineno-45-2"></a><span class="c1"># If negative, key has expired and will be removed</span>
+</code></pre></div></p>
+</li>
+</ol>
+<p><strong>Resolution:</strong>
+- Increase Redis memory allocation if <code>used_memory</code> near limit
+- Reduce TTL if cache bloat is issue
+- Monitor <code>/api/rate-limit</code> for spike in request volume</p>
+<h3 id="symptom-rate-limiting-affecting-legitimate-webhooks">Symptom: Rate Limiting Affecting Legitimate Webhooks<a class="headerlink" href="#symptom-rate-limiting-affecting-legitimate-webhooks" title="Permanent link">¶</a></h3>
+<p><strong>Diagnosis Steps:</strong></p>
+<ol>
+<li><strong>Check Rate Limit Metrics:</strong></li>
+<li>Query for 429 responses in metrics</li>
+<li>
+<p>Identify which repositories are affected</p>
+</li>
+<li>
+<p><strong>Review Webhook Delivery History:</strong></p>
+</li>
+<li>Check GitHub webhook deliveries in repository settings</li>
+<li>
+<p>Identify if deliveries are clustered or distributed</p>
+</li>
+<li>
+<p><strong>Analyze Per-Repo Limit:</strong></p>
+</li>
+<li>Check if specific repository is hitting limit repeatedly</li>
+<li>
+<p>Verify <code>RATE_LIMIT_WINDOW</code> and <code>RATE_LIMIT_MAX</code> settings</p>
+</li>
+<li>
+<p><strong>Inspect Recent Logs:</strong>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-46-1" id="__codelineno-46-1" name="__codelineno-46-1"></a>grep<span class="w"> </span><span class="s2">"\[rate-limit\]"</span><span class="w"> </span>logs/prod.json<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-20
+</code></pre></div></p>
+</li>
+</ol>
+<p><strong>Resolution:</strong>
+- Increase <code>RATE_LIMIT_MAX</code> if limit is too strict
+- Increase <code>RATE_LIMIT_WINDOW</code> to allow more time between bursts
+- Configure per-repo whitelisting if specific repo needs higher quota</p>
+<h3 id="symptom-failed-runs-not-creating-artifacts">Symptom: Failed Runs Not Creating Artifacts<a class="headerlink" href="#symptom-failed-runs-not-creating-artifacts" title="Permanent link">¶</a></h3>
+<p><strong>Diagnosis Steps:</strong></p>
+<ol>
+<li>
+<p><strong>Check Run Status:</strong>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-47-1" id="__codelineno-47-1" name="__codelineno-47-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">run_id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">created_at</span><span class="p">,</span><span class="w"> </span><span class="n">finished_at</span>
+<a href="#__codelineno-47-2" id="__codelineno-47-2" name="__codelineno-47-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">runs</span>
+<a href="#__codelineno-47-3" id="__codelineno-47-3" name="__codelineno-47-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">artifacts_dir</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span>
+<a href="#__codelineno-47-4" id="__codelineno-47-4" name="__codelineno-47-4"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="k">DESC</span>
+<a href="#__codelineno-47-5" id="__codelineno-47-5" name="__codelineno-47-5"></a><span class="k">LIMIT</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>Verify Artifacts Directory:</strong>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-48-1" id="__codelineno-48-1" name="__codelineno-48-1"></a>ls<span class="w"> </span>-la<span class="w"> </span>artifacts/
+<a href="#__codelineno-48-2" id="__codelineno-48-2" name="__codelineno-48-2"></a><span class="c1"># Should show YYYYMMDDTHHMMSSZ directories for recent runs</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>Check Sentry for File System Errors:</strong></p>
+</li>
+<li>Search for errors containing "ENOSPC", "EACCES", "EIO"</li>
+<li>
+<p>These indicate disk space, permissions, or I/O issues</p>
+</li>
+<li>
+<p><strong>Inspect Run Handler:</strong></p>
+</li>
+<li>Check <code>service/src/usecases/runs/createRun.ts</code></li>
+<li>Verify <code>artifacts_dir</code> is being set correctly</li>
+</ol>
+<p><strong>Resolution:</strong>
+- Check available disk space: <code>df -h /path/to/artifacts</code>
+- Verify directory permissions: <code>chmod 755 artifacts/</code>
+- Check for I/O errors: <code>dmesg | tail -20</code></p>
+<h3 id="quick-troubleshooting-checklist">Quick Troubleshooting Checklist<a class="headerlink" href="#quick-troubleshooting-checklist" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>Check</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Service down</td>
+<td>Health check</td>
+<td><code>curl http://localhost:3000/health</code></td>
+</tr>
+<tr>
+<td>Sentry silent</td>
+<td>Verify DSN</td>
+<td>Check <code>SENTRY_DSN</code> env var in logs</td>
+</tr>
+<tr>
+<td>Redis unavailable</td>
+<td>Connection</td>
+<td><code>redis-cli ping</code></td>
+</tr>
+<tr>
+<td>Disk full</td>
+<td>Storage</td>
+<td><code>df -h /</code></td>
+</tr>
+<tr>
+<td>Database down</td>
+<td>Postgres</td>
+<td><code>psql -U user -d dbname -c "SELECT 1;"</code></td>
+</tr>
+<tr>
+<td>High latency</td>
+<td>Network</td>
+<td><code>ping sentry.io</code>, <code>redis-cli LATENCY LATEST</code></td>
+</tr>
+<tr>
+<td>Rate limiting</td>
+<td>Webhook volume</td>
+<td><code>grep "429" logs/*.json | wc -l</code></td>
+</tr>
+<tr>
+<td>Cache stale</td>
+<td>TTL</td>
+<td><code>redis-cli TTL run-status:*</code></td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="appendix-environment-variables-reference">Appendix: Environment Variables Reference<a class="headerlink" href="#appendix-environment-variables-reference" title="Permanent link">¶</a></h2>
+<h3 id="monitoring-configuration">Monitoring Configuration<a class="headerlink" href="#monitoring-configuration" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-49-1" id="__codelineno-49-1" name="__codelineno-49-1"></a><span class="c1"># Sentry error tracking</span>
+<a href="#__codelineno-49-2" id="__codelineno-49-2" name="__codelineno-49-2"></a><span class="nv">SENTRY_DSN</span><span class="o">=</span>https://<span class="o">[</span>key<span class="o">]</span>@sentry.io/<span class="o">[</span>projectId<span class="o">]</span>
+<a href="#__codelineno-49-3" id="__codelineno-49-3" name="__codelineno-49-3"></a><span class="nv">SENTRY_ENVIRONMENT</span><span class="o">=</span>production<span class="p">|</span>staging<span class="p">|</span>development
+<a href="#__codelineno-49-4" id="__codelineno-49-4" name="__codelineno-49-4"></a><span class="nv">SENTRY_TRACES_SAMPLE_RATE</span><span class="o">=</span><span class="m">0</span>.0-1.0<span class="w">  </span><span class="c1"># Percentage of transactions to trace (default: 0.1)</span>
+<a href="#__codelineno-49-5" id="__codelineno-49-5" name="__codelineno-49-5"></a>
+<a href="#__codelineno-49-6" id="__codelineno-49-6" name="__codelineno-49-6"></a><span class="c1"># Redis cache and rate limiting</span>
+<a href="#__codelineno-49-7" id="__codelineno-49-7" name="__codelineno-49-7"></a><span class="nv">REDIS_HOST</span><span class="o">=</span>localhost<span class="w">               </span><span class="c1"># Redis server hostname</span>
+<a href="#__codelineno-49-8" id="__codelineno-49-8" name="__codelineno-49-8"></a><span class="nv">REDIS_PORT</span><span class="o">=</span><span class="m">6379</span><span class="w">                    </span><span class="c1"># Redis server port</span>
+<a href="#__codelineno-49-9" id="__codelineno-49-9" name="__codelineno-49-9"></a><span class="nv">REDIS_PASSWORD</span><span class="o">=</span><span class="w">                    </span><span class="c1"># Redis password (optional)</span>
+<a href="#__codelineno-49-10" id="__codelineno-49-10" name="__codelineno-49-10"></a>
+<a href="#__codelineno-49-11" id="__codelineno-49-11" name="__codelineno-49-11"></a><span class="c1"># Metrics collection</span>
+<a href="#__codelineno-49-12" id="__codelineno-49-12" name="__codelineno-49-12"></a><span class="nv">METRICS_API_URL</span><span class="o">=</span>http://localhost:3000/api/metrics/record
+<a href="#__codelineno-49-13" id="__codelineno-49-13" name="__codelineno-49-13"></a><span class="nv">METRICS_API_TOKEN</span><span class="o">=</span>bearer-token-here
+<a href="#__codelineno-49-14" id="__codelineno-49-14" name="__codelineno-49-14"></a>
+<a href="#__codelineno-49-15" id="__codelineno-49-15" name="__codelineno-49-15"></a><span class="c1"># Rate limiting</span>
+<a href="#__codelineno-49-16" id="__codelineno-49-16" name="__codelineno-49-16"></a><span class="nv">RATE_LIMIT_MAX</span><span class="o">=</span><span class="m">5</span><span class="w">                   </span><span class="c1"># Max requests per time window</span>
+<a href="#__codelineno-49-17" id="__codelineno-49-17" name="__codelineno-49-17"></a><span class="nv">RATE_LIMIT_WINDOW</span><span class="o">=</span><span class="m">60</span><span class="w">               </span><span class="c1"># Time window in seconds</span>
+<a href="#__codelineno-49-18" id="__codelineno-49-18" name="__codelineno-49-18"></a>
+<a href="#__codelineno-49-19" id="__codelineno-49-19" name="__codelineno-49-19"></a><span class="c1"># Logging</span>
+<a href="#__codelineno-49-20" id="__codelineno-49-20" name="__codelineno-49-20"></a><span class="nv">NODE_ENV</span><span class="o">=</span>production<span class="w">                </span><span class="c1"># Controls log level (info) vs development (debug)</span>
+<a href="#__codelineno-49-21" id="__codelineno-49-21" name="__codelineno-49-21"></a><span class="nv">LOG_LEVEL</span><span class="o">=</span>info<span class="w">                     </span><span class="c1"># Override log level if needed</span>
+</code></pre></div>
+<h3 id="database-monitoring-queries">Database Monitoring Queries<a class="headerlink" href="#database-monitoring-queries" title="Permanent link">¶</a></h3>
+<p><strong>Run Status Distribution:</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-50-1" id="__codelineno-50-1" name="__codelineno-50-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="k">count</span>
+<a href="#__codelineno-50-2" id="__codelineno-50-2" name="__codelineno-50-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">runs</span>
+<a href="#__codelineno-50-3" id="__codelineno-50-3" name="__codelineno-50-3"></a><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">status</span><span class="p">;</span>
+</code></pre></div>
+<p><strong>Metrics per Run:</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-51-1" id="__codelineno-51-1" name="__codelineno-51-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">run_id</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">metric_count</span><span class="p">,</span><span class="w"> </span>
+<a href="#__codelineno-51-2" id="__codelineno-51-2" name="__codelineno-51-2"></a><span class="w">       </span><span class="k">MAX</span><span class="p">(</span><span class="n">recorded_at</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">last_updated</span>
+<a href="#__codelineno-51-3" id="__codelineno-51-3" name="__codelineno-51-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">run_metrics</span>
+<a href="#__codelineno-51-4" id="__codelineno-51-4" name="__codelineno-51-4"></a><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">run_id</span>
+<a href="#__codelineno-51-5" id="__codelineno-51-5" name="__codelineno-51-5"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">last_updated</span><span class="w"> </span><span class="k">DESC</span>
+<a href="#__codelineno-51-6" id="__codelineno-51-6" name="__codelineno-51-6"></a><span class="k">LIMIT</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+</code></pre></div>
+<p><strong>Average Metrics by Day:</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-52-1" id="__codelineno-52-1" name="__codelineno-52-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="nb">DATE</span><span class="p">(</span><span class="n">recorded_at</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="k">day</span><span class="p">,</span><span class="w"> </span>
+<a href="#__codelineno-52-2" id="__codelineno-52-2" name="__codelineno-52-2"></a><span class="w">       </span><span class="n">metric_name</span><span class="p">,</span>
+<a href="#__codelineno-52-3" id="__codelineno-52-3" name="__codelineno-52-3"></a><span class="w">       </span><span class="k">AVG</span><span class="p">(</span><span class="n">metric_value</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">avg_value</span><span class="p">,</span>
+<a href="#__codelineno-52-4" id="__codelineno-52-4" name="__codelineno-52-4"></a><span class="w">       </span><span class="k">MIN</span><span class="p">(</span><span class="n">metric_value</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">min_value</span><span class="p">,</span>
+<a href="#__codelineno-52-5" id="__codelineno-52-5" name="__codelineno-52-5"></a><span class="w">       </span><span class="k">MAX</span><span class="p">(</span><span class="n">metric_value</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">max_value</span>
+<a href="#__codelineno-52-6" id="__codelineno-52-6" name="__codelineno-52-6"></a><span class="k">FROM</span><span class="w"> </span><span class="n">run_metrics</span>
+<a href="#__codelineno-52-7" id="__codelineno-52-7" name="__codelineno-52-7"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">metric_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'duration_ms'</span>
+<a href="#__codelineno-52-8" id="__codelineno-52-8" name="__codelineno-52-8"></a><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="nb">DATE</span><span class="p">(</span><span class="n">recorded_at</span><span class="p">),</span><span class="w"> </span><span class="n">metric_name</span>
+<a href="#__codelineno-52-9" id="__codelineno-52-9" name="__codelineno-52-9"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">day</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</code></pre></div>
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+</body>
+</html>

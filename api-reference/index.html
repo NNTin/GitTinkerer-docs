@@ -1,0 +1,1098 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="../development/" rel="prev"/>
+<link href="../operations/" rel="next"/>
+<link href="../assets/images/favicon.png" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.7.1" name="generator"/>
+<title>API Reference - GitTinkerer Documentation</title>
+<link href="../assets/stylesheets/main.484c7ddc.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/palette.ab4e12ef.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#api-reference">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<header class="md-header" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="GitTinkerer Documentation" class="md-header__button md-logo" data-md-component="logo" href=".." title="GitTinkerer Documentation">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            GitTinkerer Documentation
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              API Reference
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="" data-md-color-primary="indigo" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+<input aria-label="Switch to light mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="" data-md-color-primary="indigo" data-md-color-scheme="slate" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+<div class="md-search__suggest" data-md-component="search-suggest"></div>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<nav aria-label="Tabs" class="md-tabs" data-md-component="tabs">
+<div class="md-grid">
+<ul class="md-tabs__list">
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="..">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../architecture/">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../development/">
+        
+  
+  
+    
+  
+  Development
+
+      </a>
+</li>
+<li class="md-tabs__item md-tabs__item--active">
+<a class="md-tabs__link" href="./">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../operations/">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../coverage/index.html">
+        
+  
+  
+    
+  
+  Coverage Report
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../observability/">
+        
+  
+  
+    
+  
+  Observability
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../github-app-setup/">
+        
+  
+  
+    
+  
+  GitHub App Setup
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../bash-modules/">
+        
+  
+  
+    
+  
+  Bash Modules
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../building/">
+        
+  
+  
+    
+  
+  Building
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../service/">
+          
+  
+  
+  Service
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../web/">
+          
+  
+  
+  Web
+
+        </a>
+</li>
+</ul>
+</div>
+</nav>
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary md-nav--lifted" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="GitTinkerer Documentation" class="md-nav__button md-logo" data-md-component="logo" href=".." title="GitTinkerer Documentation">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+    GitTinkerer Documentation
+  </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="..">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../architecture/">
+<span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../development/">
+<span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#base-url">
+<span class="md-ellipsis">
+      
+        Base URL
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#authentication">
+<span class="md-ellipsis">
+      
+        Authentication
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#rate-limiting">
+<span class="md-ellipsis">
+      
+        Rate Limiting
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#error-responses">
+<span class="md-ellipsis">
+      
+        Error Responses
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#endpoints">
+<span class="md-ellipsis">
+      
+        Endpoints
+      
+    </span>
+</a>
+<nav aria-label="Endpoints" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#health">
+<span class="md-ellipsis">
+      
+        Health
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#runs">
+<span class="md-ellipsis">
+      
+        Runs
+      
+    </span>
+</a>
+<nav aria-label="Runs" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#create-run">
+<span class="md-ellipsis">
+      
+        Create run
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#get-run-by-id">
+<span class="md-ellipsis">
+      
+        Get run by id
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#list-runs">
+<span class="md-ellipsis">
+      
+        List runs
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#github-webhook">
+<span class="md-ellipsis">
+      
+        GitHub Webhook
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#analytics">
+<span class="md-ellipsis">
+      
+        Analytics
+      
+    </span>
+</a>
+<nav aria-label="Analytics" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#aggregate-metrics">
+<span class="md-ellipsis">
+      
+        Aggregate metrics
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#export-metrics">
+<span class="md-ellipsis">
+      
+        Export metrics
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#admin-token-required">
+<span class="md-ellipsis">
+      
+        Admin (token required)
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#sequence-diagrams-mermaid">
+<span class="md-ellipsis">
+      
+        Sequence Diagrams (Mermaid)
+      
+    </span>
+</a>
+<nav aria-label="Sequence Diagrams (Mermaid)" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#run-creation">
+<span class="md-ellipsis">
+      
+        Run creation
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#webhook-handling-issue_comment-only">
+<span class="md-ellipsis">
+      
+        Webhook handling (issue_comment only)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#metrics-aggregation">
+<span class="md-ellipsis">
+      
+        Metrics aggregation
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../operations/">
+<span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../coverage/index.html">
+<span class="md-ellipsis">
+    
+  
+    Coverage Report
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../observability/">
+<span class="md-ellipsis">
+    
+  
+    Observability
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../github-app-setup/">
+<span class="md-ellipsis">
+    
+  
+    GitHub App Setup
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../bash-modules/">
+<span class="md-ellipsis">
+    
+  
+    Bash Modules
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../building/">
+<span class="md-ellipsis">
+    
+  
+    Building
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_11" type="checkbox"/>
+<label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Service
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_11_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_11">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Service
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../service/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_12" type="checkbox"/>
+<label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_12_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_12">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Web
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../web/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#base-url">
+<span class="md-ellipsis">
+      
+        Base URL
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#authentication">
+<span class="md-ellipsis">
+      
+        Authentication
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#rate-limiting">
+<span class="md-ellipsis">
+      
+        Rate Limiting
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#error-responses">
+<span class="md-ellipsis">
+      
+        Error Responses
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#endpoints">
+<span class="md-ellipsis">
+      
+        Endpoints
+      
+    </span>
+</a>
+<nav aria-label="Endpoints" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#health">
+<span class="md-ellipsis">
+      
+        Health
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#runs">
+<span class="md-ellipsis">
+      
+        Runs
+      
+    </span>
+</a>
+<nav aria-label="Runs" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#create-run">
+<span class="md-ellipsis">
+      
+        Create run
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#get-run-by-id">
+<span class="md-ellipsis">
+      
+        Get run by id
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#list-runs">
+<span class="md-ellipsis">
+      
+        List runs
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#github-webhook">
+<span class="md-ellipsis">
+      
+        GitHub Webhook
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#analytics">
+<span class="md-ellipsis">
+      
+        Analytics
+      
+    </span>
+</a>
+<nav aria-label="Analytics" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#aggregate-metrics">
+<span class="md-ellipsis">
+      
+        Aggregate metrics
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#export-metrics">
+<span class="md-ellipsis">
+      
+        Export metrics
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#admin-token-required">
+<span class="md-ellipsis">
+      
+        Admin (token required)
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#sequence-diagrams-mermaid">
+<span class="md-ellipsis">
+      
+        Sequence Diagrams (Mermaid)
+      
+    </span>
+</a>
+<nav aria-label="Sequence Diagrams (Mermaid)" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#run-creation">
+<span class="md-ellipsis">
+      
+        Run creation
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#webhook-handling-issue_comment-only">
+<span class="md-ellipsis">
+      
+        Webhook handling (issue_comment only)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#metrics-aggregation">
+<span class="md-ellipsis">
+      
+        Metrics aggregation
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<h1 id="api-reference">API Reference<a class="headerlink" href="#api-reference" title="Permanent link">¶</a></h1>
+<p>This document summarizes all HTTP endpoints, schemas, authentication, rate limits, errors, and key flows for the service.</p>
+<h2 id="base-url">Base URL<a class="headerlink" href="#base-url" title="Permanent link">¶</a></h2>
+<ul>
+<li>Default host/port: http://localhost:3000 (from service config defaults)</li>
+<li>API prefix: /api</li>
+<li>Health check has no /api prefix: /health</li>
+</ul>
+<h2 id="authentication">Authentication<a class="headerlink" href="#authentication" title="Permanent link">¶</a></h2>
+<ul>
+<li>Admin API: require a shared token from ADMIN_API_TOKEN.</li>
+<li>Preferred: Authorization: Bearer <token></token></li>
+<li>Also accepted: X-Admin-API-Token: <token></token></li>
+<li>GitHub Webhook signature: HMAC-SHA256 using the configured webhook secret.</li>
+<li>Required headers: X-Hub-Signature-256: sha256=<hex>, X-GitHub-Event, X-GitHub-Delivery</hex></li>
+<li>Only issue_comment events are processed; others return { status: "ignored", reason: "unsupported_event" }.</li>
+</ul>
+<h2 id="rate-limiting">Rate Limiting<a class="headerlink" href="#rate-limiting" title="Permanent link">¶</a></h2>
+<ul>
+<li>Global IP-based limit (middleware createRateLimitMiddleware):</li>
+<li>Max requests: 5 per 60 seconds by default (configurable via serviceConfig.rateLimit).</li>
+<li>Key: client IP.</li>
+<li>Exceeding the limit returns HTTP 429 via Fastify rate-limit plugin.</li>
+<li>Repository-level webhook limit: the issue comment handler also enforces a per-repo limit (returns HTTP 429 with RATE_LIMITED when exhausted).</li>
+</ul>
+<h2 id="error-responses">Error Responses<a class="headerlink" href="#error-responses" title="Permanent link">¶</a></h2>
+<p>Standard envelope: { "error": { "code": string, "message": string, "details"?: any } }
+- 400 VALIDATION_ERROR – Zod or custom validation failures
+- 401 UNAUTHORIZED – missing/invalid admin token or webhook signature
+- 403 FORBIDDEN
+- 404 NOT_FOUND
+- 429 RATE_LIMITED – includes resetAt (ISO) and remaining
+- 500 INTERNAL_SERVER_ERROR</p>
+<h2 id="endpoints">Endpoints<a class="headerlink" href="#endpoints" title="Permanent link">¶</a></h2>
+<p>Use BASE_URL=http://localhost:3000 unless configured otherwise.</p>
+<h3 id="health">Health<a class="headerlink" href="#health" title="Permanent link">¶</a></h3>
+<ul>
+<li>GET /health</li>
+<li>Auth: none</li>
+<li>Response: { status, timestamp, uptime, version?, components: { database: { status, latency?, error? }, redis: { status, latency?, error? } } }</li>
+<li>Example:
+  <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>curl<span class="w"> </span>-sS<span class="w"> </span><span class="s2">"</span><span class="nv">$BASE_URL</span><span class="s2">/health"</span>
+</code></pre></div></li>
+</ul>
+<h3 id="runs">Runs<a class="headerlink" href="#runs" title="Permanent link">¶</a></h3>
+<h4 id="create-run">Create run<a class="headerlink" href="#create-run" title="Permanent link">¶</a></h4>
+<ul>
+<li>POST /api/runs</li>
+<li>Schema: createRunRequestSchema (payloadSchema)</li>
+<li>Fields: run_id (string), source ("pr"|"web"), repo { full_name, clone_url }, comment_body, comment_raw_body,
+    pr (required when source="pr": { number, comment_id, head_ref, head_sha, base_ref }),
+    web (required when source="web": { web_conversation_id, user_id }).</li>
+<li>Response 201 (createRunResponseSchema): { run_id, status, created_at, artifacts_path, timestamp }</li>
+<li>Example (PR source):
+  <div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>curl<span class="w"> </span>-sS<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$BASE_URL</span><span class="s2">/api/runs"</span><span class="w"> </span><span class="se">\</span>
+<a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{</span>
+<a href="#__codelineno-1-4" id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="s1">    "run_id": "2026-01-07-abc123",</span>
+<a href="#__codelineno-1-5" id="__codelineno-1-5" name="__codelineno-1-5"></a><span class="s1">    "source": "pr",</span>
+<a href="#__codelineno-1-6" id="__codelineno-1-6" name="__codelineno-1-6"></a><span class="s1">    "repo": {"full_name": "org/repo", "clone_url": "https://github.com/org/repo.git"},</span>
+<a href="#__codelineno-1-7" id="__codelineno-1-7" name="__codelineno-1-7"></a><span class="s1">    "comment_body": "/tinker please",</span>
+<a href="#__codelineno-1-8" id="__codelineno-1-8" name="__codelineno-1-8"></a><span class="s1">    "comment_raw_body": "/tinker please",</span>
+<a href="#__codelineno-1-9" id="__codelineno-1-9" name="__codelineno-1-9"></a><span class="s1">    "pr": {"number": 42, "comment_id": 1001, "head_ref": "feature", "head_sha": "deadbeef", "base_ref": "main"}</span>
+<a href="#__codelineno-1-10" id="__codelineno-1-10" name="__codelineno-1-10"></a><span class="s1">  }'</span>
+</code></pre></div></li>
+</ul>
+<h4 id="get-run-by-id">Get run by id<a class="headerlink" href="#get-run-by-id" title="Permanent link">¶</a></h4>
+<ul>
+<li>GET /api/runs/:id</li>
+<li>Response 200 (getRunResponseSchema): run metadata including status, repo, timestamps, artifacts_path, summary, exit_code.</li>
+<li>Example:
+  <div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a>curl<span class="w"> </span>-sS<span class="w"> </span><span class="s2">"</span><span class="nv">$BASE_URL</span><span class="s2">/api/runs/2026-01-07-abc123"</span>
+</code></pre></div></li>
+</ul>
+<h4 id="list-runs">List runs<a class="headerlink" href="#list-runs" title="Permanent link">¶</a></h4>
+<ul>
+<li>GET /api/runs?repo_full_name&amp;status&amp;limit&amp;offset</li>
+<li>Query schema: listRunsQuerySchema (coerces numbers)</li>
+<li>Response 200 (listRunsResponseSchema): { runs: [...], total, limit, offset }</li>
+<li>Example:
+  <div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a>curl<span class="w"> </span>-sS<span class="w"> </span><span class="s2">"</span><span class="nv">$BASE_URL</span><span class="s2">/api/runs?repo_full_name=org/repo&amp;status=queued&amp;limit=20&amp;offset=0"</span>
+</code></pre></div></li>
+</ul>
+<h3 id="github-webhook">GitHub Webhook<a class="headerlink" href="#github-webhook" title="Permanent link">¶</a></h3>
+<ul>
+<li>POST /api/github/webhook</li>
+<li>Headers: X-GitHub-Event, X-Hub-Signature-256, X-GitHub-Delivery; body is raw buffer.</li>
+<li>Supported event: issue_comment only. Others return 200 ignored.</li>
+<li>Responses:</li>
+<li>202 { status: "queued", run_id } when enqueued</li>
+<li>429 RATE_LIMITED when repo limit hit</li>
+<li>401 UNAUTHORIZED for bad signature</li>
+<li>200 { status: "ignored", reason } for non-PR/missing prefix/unsupported event</li>
+<li>Example (signature placeholder):
+  <div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>curl<span class="w"> </span>-sS<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"</span><span class="nv">$BASE_URL</span><span class="s2">/api/github/webhook"</span><span class="w"> </span><span class="se">\</span>
+<a href="#__codelineno-4-2" id="__codelineno-4-2" name="__codelineno-4-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<a href="#__codelineno-4-3" id="__codelineno-4-3" name="__codelineno-4-3"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">"X-GitHub-Event: issue_comment"</span><span class="w"> </span><span class="se">\</span>
+<a href="#__codelineno-4-4" id="__codelineno-4-4" name="__codelineno-4-4"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">"X-GitHub-Delivery: test-delivery"</span><span class="w"> </span><span class="se">\</span>
+<a href="#__codelineno-4-5" id="__codelineno-4-5" name="__codelineno-4-5"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">"X-Hub-Signature-256: sha256=&lt;computed&gt;"</span><span class="w"> </span><span class="se">\</span>
+<a href="#__codelineno-4-6" id="__codelineno-4-6" name="__codelineno-4-6"></a><span class="w">  </span>-d<span class="w"> </span>@webhook-payload.json
+</code></pre></div></li>
+</ul>
+<h3 id="analytics">Analytics<a class="headerlink" href="#analytics" title="Permanent link">¶</a></h3>
+<h4 id="aggregate-metrics">Aggregate metrics<a class="headerlink" href="#aggregate-metrics" title="Permanent link">¶</a></h4>
+<ul>
+<li>GET /api/analytics/metrics?metricName&amp;aggregation&amp;startDate&amp;endDate</li>
+<li>Query schema: metricsQuerySchema</li>
+<li>metricName: one of duration_ms, exit_code, tokens_used, files_changed, cost_usd</li>
+<li>aggregation: sum|avg|min|max|count</li>
+<li>startDate, endDate: optional ISO strings</li>
+<li>Response 200: { metric, aggregation, value, startDate?, endDate? }</li>
+<li>Example:
+  <div class="highlight"><pre><span></span><code><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a>curl<span class="w"> </span>-sS<span class="w"> </span><span class="s2">"</span><span class="nv">$BASE_URL</span><span class="s2">/api/analytics/metrics?metricName=duration_ms&amp;aggregation=avg&amp;startDate=2026-01-01T00:00:00Z"</span>
+</code></pre></div></li>
+</ul>
+<h4 id="export-metrics">Export metrics<a class="headerlink" href="#export-metrics" title="Permanent link">¶</a></h4>
+<ul>
+<li>GET /api/analytics/export?metricName&amp;startDate&amp;endDate&amp;limit&amp;format</li>
+<li>Query schema: exportQuerySchema; format default json, limit &lt;= 10000.</li>
+<li>Responses:</li>
+<li>JSON: { metricName, startDate?, endDate?, metrics: [{ id, run_id, metric_name, metric_value, recorded_at }] }</li>
+<li>CSV: sets Content-Type: text/csv</li>
+<li>Example (CSV):
+  <div class="highlight"><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a>curl<span class="w"> </span>-sS<span class="w"> </span><span class="s2">"</span><span class="nv">$BASE_URL</span><span class="s2">/api/analytics/export?metricName=duration_ms&amp;format=csv&amp;limit=100"</span>
+</code></pre></div></li>
+</ul>
+<h3 id="admin-token-required">Admin (token required)<a class="headerlink" href="#admin-token-required" title="Permanent link">¶</a></h3>
+<p>All admin routes require Authorization: Bearer <admin_api_token> (or X-Admin-API-Token).</admin_api_token></p>
+<ul>
+<li>Pause repo: POST /api/admin/repos/:repoFullName/pause</li>
+<li>Body (pauseRepoSchema): { reason?: string, pausedUntil?: ISO datetime }</li>
+<li>Response: 204</li>
+<li>Unpause repo: POST /api/admin/repos/:repoFullName/unpause</li>
+<li>Response: 204</li>
+<li>List paused repos: GET /api/admin/repos/paused</li>
+<li>Response: array of { repo_full_name, paused_until|null, reason|null }</li>
+<li>Pause user for a repo: POST /api/admin/users/:userId/pause</li>
+<li>Body (pauseUserSchema): { repoFullName, reason?: string, pausedUntil?: ISO datetime }</li>
+<li>Response: 204</li>
+<li>Unpause user for a repo: POST /api/admin/users/:userId/unpause</li>
+<li>Body (unpauseUserSchema): { repoFullName }</li>
+<li>Response: 204</li>
+<li>List paused users: GET /api/admin/users/paused?repoFullName&amp;userId</li>
+<li>Query (pausedUsersQuerySchema)</li>
+<li>Response: array with paused_until normalized to ISO or null</li>
+</ul>
+<h2 id="sequence-diagrams-mermaid">Sequence Diagrams (Mermaid)<a class="headerlink" href="#sequence-diagrams-mermaid" title="Permanent link">¶</a></h2>
+<h3 id="run-creation">Run creation<a class="headerlink" href="#run-creation" title="Permanent link">¶</a></h3>
+<pre class="mermaid"><code>sequenceDiagram
+  participant Client
+  participant Fastify
+  participant RunsRoute as /api/runs
+  participant RunController
+  participant RunsUC as Runs Usecases
+  participant DB
+  Client-&gt;&gt;Fastify: POST /api/runs (payload)
+  Fastify-&gt;&gt;RunsRoute: validate body (zod)
+  RunsRoute-&gt;&gt;RunController: createRunHandler
+  RunController-&gt;&gt;RunsUC: createRun
+  RunsUC-&gt;&gt;DB: insert run
+  DB--&gt;&gt;RunsUC: row
+  RunsUC--&gt;&gt;RunController: run
+  RunController-&gt;&gt;RunsUC: startRun (async fire-and-forget)
+  RunController--&gt;&gt;Client: 201 CreateRunResponse</code></pre>
+<h3 id="webhook-handling-issue_comment-only">Webhook handling (issue_comment only)<a class="headerlink" href="#webhook-handling-issue_comment-only" title="Permanent link">¶</a></h3>
+<pre class="mermaid"><code>sequenceDiagram
+  participant GitHub
+  participant Fastify
+  participant WebhookGate as preValidation
+  participant GHRoute as /api/github/webhook
+  participant GHController
+  participant Verify
+  participant Handle
+  participant DB
+  GitHub-&gt;&gt;Fastify: POST webhook (raw body + headers)
+  Fastify-&gt;&gt;WebhookGate: header checks (event, signature, delivery)
+  WebhookGate--&gt;&gt;Fastify: ok or 400
+  Fastify-&gt;&gt;GHRoute: raw body parser
+  GHRoute-&gt;&gt;GHController: webhookHandler
+  GHController-&gt;&gt;Verify: verifyWebhook(secret, signature, body)
+  alt invalid signature
+    GHController--&gt;&gt;GitHub: 401 UNAUTHORIZED
+  else issue_comment
+    GHController-&gt;&gt;Handle: handleIssueComment
+    alt repo rate limited
+      Handle--&gt;&gt;GHController: rate_limited
+      GHController--&gt;&gt;GitHub: 429 RATE_LIMITED
+    else queued
+      Handle-&gt;&gt;DB: create run
+      Handle-&gt;&gt;Handle: startRun async
+      GHController--&gt;&gt;GitHub: 202 {status: queued, run_id}
+    end
+  else unsupported event
+    GHController--&gt;&gt;GitHub: 200 {status: ignored}
+  end</code></pre>
+<h3 id="metrics-aggregation">Metrics aggregation<a class="headerlink" href="#metrics-aggregation" title="Permanent link">¶</a></h3>
+<pre class="mermaid"><code>sequenceDiagram
+  participant Client
+  participant Fastify
+  participant AnalyticsRoute as /api/analytics/metrics
+  participant AnalyticsCtrl
+  participant MetricsUC
+  participant MetricsRepo
+  participant DB
+  Client-&gt;&gt;Fastify: GET metrics query
+  Fastify-&gt;&gt;AnalyticsRoute: zod query validation
+  AnalyticsRoute-&gt;&gt;AnalyticsCtrl: getMetricsHandler
+  AnalyticsCtrl-&gt;&gt;MetricsUC: aggregateMetrics
+  MetricsUC-&gt;&gt;MetricsRepo: aggregate
+  MetricsRepo-&gt;&gt;DB: SQL aggregation
+  DB--&gt;&gt;MetricsRepo: value
+  MetricsRepo--&gt;&gt;MetricsUC: value
+  MetricsUC--&gt;&gt;AnalyticsCtrl: result
+  AnalyticsCtrl--&gt;&gt;Client: 200 JSON</code></pre>
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+</body>
+</html>
